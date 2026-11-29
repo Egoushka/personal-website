@@ -41,7 +41,8 @@ const FAQ: { q: string; a: string }[] = [
   { q: "Do you need production data?", a: "No. Read-only access to code, a staging copy or anonymised query statistics is enough." },
   { q: "Is this a hire?", a: "No. It is a report with a fixed deliverable and a fixed date. You buy the report, not my time." },
   { q: "What if you find fewer than 10 findings?", a: "You are refunded in full." },
-  { q: "Why this price?", a: "It is 1,500 USD flat. I am at the low end because I am new at selling this. I estimate about 14 hours of work per review; that is an estimate, not a measurement." },
+  { q: "Why is this paid?", a: "A review of code and a database I have not seen takes about 14 senior hours (an estimate), and the result is a report a lead, investor or auditor can rely on because a third party wrote it. The checklist alone is free." },
+  { q: "Why this price?", a: "It is 1,500 USD flat. I'm at the low end because I'm new at this. I estimate about 14 hours of work per review; that is an estimate, not a measurement." },
   { q: "Can you fix it?", a: "The top three come as patches. Anything beyond that is a separate quote." },
 ];
 
@@ -58,7 +59,8 @@ export default function Review() {
           </p>
           <p className="lede">
             <strong>Draft.</strong> This page is not open for orders yet; the order form and terms are still being
-            checked.
+            checked, the terms have not been read by a lawyer, and the sample report and the free checklist will be linked here
+            before it opens. Not legal advice.
           </p>
         </div>
       </header>
@@ -97,8 +99,8 @@ export default function Review() {
       <section className="pn" aria-labelledby="free-h">
         <div className="pn-head"><h2 id="free-h">Free first</h2></div>
         <p className="p-4">
-          The checklist of EF Core and SQL Server query smells, with the scripts to find them, is free, so a team can
-          start alone. The review is for when you want a second pair of eyes and a report a lead can hand to anyone.
+          The checklist of EF Core and SQL Server query smells, with the scripts to find them, will be free and public
+          before this page opens, so a team can start alone. The review is for when you want a second pair of eyes and a report a lead can hand to anyone.
         </p>
       </section>
 
