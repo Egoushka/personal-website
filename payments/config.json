@@ -1,11 +1,11 @@
 {
   "environment": "sandbox",
-  "clientToken": null,
+  "clientToken": "test_PASTE_CLIENT_TOKEN",
   "products": [
     {
       "id": "mira-pack",
       "name": "Mira's AI Automation Starter Pack",
-      "priceId": null
+      "priceId": "pri_PASTE_PRICE_ID"
     }
   ]
 }

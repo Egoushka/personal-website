@@ -9,3 +9,9 @@ test("checkoutReady needs both a token and a price id", () => {
   assert.equal(checkoutReady({ ...p, priceId: "pri_1" }, cfg(null)), false);
   assert.equal(checkoutReady({ ...p, priceId: "pri_1" }, cfg("test_x")), true);
 });
+
+test("payments/config.json holds real values, not paste placeholders", async () => {
+  const { payments } = await import("../lib/payments.ts");
+  assert.doesNotMatch(String(payments.clientToken), /PASTE/);
+  for (const p of payments.products) assert.doesNotMatch(String(p.priceId), /PASTE/);
+});
