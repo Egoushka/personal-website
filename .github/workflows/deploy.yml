@@ -145,8 +145,10 @@ jobs:
         run: |
           deadline=$((SECONDS + 360))
           build_id=$(cat .next/BUILD_ID)
-          until [ "$(curl -fsS --max-time 10 "$SITE/build.txt?cb=$GITHUB_SHA-$SECONDS" 2>/dev/null)" = "$GITHUB_SHA" ] &&
-            curl -fsS --max-time 10 "$SITE/?cb=$GITHUB_SHA-$SECONDS" 2>/dev/null | grep -qF -- "$build_id"; do
+          # The page goes into a variable, not a pipe into grep -q: grep quits at its first match, curl then dies on SIGPIPE and
+          # pipefail turns a match into a failure.
+          page_has_build() { local page; page=$(curl -fsS --max-time 10 "$SITE/?cb=$GITHUB_SHA-$SECONDS" 2>/dev/null) || return 1; grep -qF -- "$build_id" <<<"$page"; }
+          until [ "$(curl -fsS --max-time 10 "$SITE/build.txt?cb=$GITHUB_SHA-$SECONDS" 2>/dev/null)" = "$GITHUB_SHA" ] && page_has_build; do
             if [ "$SECONDS" -ge "$deadline" ]; then
               echo "::error title=The box did not pull this build::$SITE/build.txt does not name $GITHUB_SHA after 6 minutes. Check /var/log/website-pull.log on the VPS."
               exit 1
