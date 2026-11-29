@@ -309,6 +309,22 @@ for (const { file, html, url } of pages.filter((p) => /^\/writing\/(?:[^/]+\/)?$
   if (inputs.some((a) => a.type === "checkbox")) fail("N-05", file, "the form has a second field: one field is the point");
 }
 
+// ── Demand-test waitlists (W-01..W-03): one unlisted page and one listmonk list per product, lib/waitlist.ts ──
+{
+  const wl = read(path.join(ROOT, "lib", "waitlist.ts"));
+  for (const [, slug, uuid] of wl.matchAll(/slug: "([^"]+)",[\s\S]*?uuid: "([^"]+)"/g)) {
+    const page = pages.find((p) => p.url === `/${slug}/`);
+    if (!page) { fail("W-01", ROOT, `no page /${slug}/`); continue; }
+    if (page.indexable) fail("W-01", page.file, "a waitlist page is noindex: it is reached by link only");
+    const form = [...page.html.matchAll(/<form\b[^>]*>([\s\S]*?)<\/form>/gi)].find((m) => attrs(m[0]).action === "/subscription/form");
+    if (!form) { fail("W-02", page.file, "no form posting to /subscription/form"); continue; }
+    const inputs = [...form[1].matchAll(/<input\b[^>]*>/gi)].map((m) => attrs(m[0]));
+    if (!inputs.some((a) => a.name === "l" && a.value === uuid)) fail("W-02", page.file, "the form does not carry this product's list UUID");
+    if (!inputs.some((a) => a.name === "email" && a.type === "email" && "required" in a && a.id)) fail("W-02", page.file, "no required email input with an id");
+    if (!/data-umami-event="waitlist-submit"/.test(form[1])) fail("W-03", page.file, "the submit button carries no data-umami-event");
+  }
+}
+
 for (const { file, html, url } of pages.filter((p) => /^\/writing\/[^/]+\/$/.test(p.url))) {
   for (const pre of html.match(/<pre\b[^>]*>/gi) ?? []) {
     if (attrs(pre).tabindex !== "0") fail("R-17", file, `a <pre> is not keyboard-scrollable (no tabindex="0")`);
