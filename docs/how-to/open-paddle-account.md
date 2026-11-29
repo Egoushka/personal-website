@@ -1,8 +1,7 @@
 # Open the Paddle account (owner-only, about 20 minutes)
 
 Paddle is the merchant of record for the $19 Mira pack ([PAYMENTS.md](../PAYMENTS.md)). The account needs his identity, so
-an agent cannot do it. Everything after the paste is prepared: draft PR "Mira checkout: paste Paddle values" (CI stays red
-until the two placeholders are replaced).
+an agent cannot do it. After it, the flip is two values in `payments/config.json` (see PAYMENTS.md "Go live").
 
 Status 2026-11-29: no account (UNKNOWN whether one was started after 2026-11-22). Ukraine is not on Paddle's unsupported
 list (only Crimea, Donetsk, Kherson, Luhansk, Zaporizhzhia), but no Paddle page states Ukrainian payouts; the only evidence is a
@@ -19,7 +18,7 @@ Fee 5% + $0.50, payout by wire or Payoneer, monthly, $100 threshold. Not legal o
    `transaction.completed`. Copy the destination secret to the paddle-fulfil SOPS file only (never into chat or git).
 6. **Developer tools > Authentication > API keys**: a read-only key (customers), same SOPS file.
 
-Paste into the draft PR `payments/config.json`: `clientToken` = the `test_...` token, `priceId` = the `pri_...` id. Then
+Put into `payments/config.json`: `clientToken` = the `test_...` token, `priceId` = the `pri_...` id. Then
 `paddle-fulfil/products.json` gets the same price id (see PAYMENTS.md "Go live").
 
 ## 2. Live (identity check, then the same steps)
