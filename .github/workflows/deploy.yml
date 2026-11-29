@@ -136,11 +136,17 @@ jobs:
       # The box polls every 2 minutes and installs build.txt in its last pass,
       # so this commit's build.txt means the whole build has landed. The query
       # string misses the edge cache, which holds .txt for up to 10 minutes.
+      # The scheduled run rebuilds a commit that is already live: build.txt
+      # names it before the box pulls, so the page must also carry this build's
+      # id (the same check caddy-test makes) or the verify step races the pull
+      # and fails (13 scheduled runs red, 2026-11-15..28).
       - name: Wait for the box to pull this build
         id: landed
         run: |
           deadline=$((SECONDS + 360))
-          until [ "$(curl -fsS --max-time 10 "$SITE/build.txt?cb=$GITHUB_SHA-$SECONDS" 2>/dev/null)" = "$GITHUB_SHA" ]; do
+          build_id=$(cat .next/BUILD_ID)
+          until [ "$(curl -fsS --max-time 10 "$SITE/build.txt?cb=$GITHUB_SHA-$SECONDS" 2>/dev/null)" = "$GITHUB_SHA" ] &&
+            curl -fsS --max-time 10 "$SITE/?cb=$GITHUB_SHA-$SECONDS" 2>/dev/null | grep -qF -- "$build_id"; do
             if [ "$SECONDS" -ge "$deadline" ]; then
               echo "::error title=The box did not pull this build::$SITE/build.txt does not name $GITHUB_SHA after 6 minutes. Check /var/log/website-pull.log on the VPS."
               exit 1
