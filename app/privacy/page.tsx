@@ -49,6 +49,19 @@ export default function Privacy() {
           ),
         },
         {
+          heading: "Waitlists",
+          body: (
+            <p>
+              A few pages (for example <code>/postbox/</code>, <code>/cooking-journal/</code> and <code>/oura/</code>) have
+              a waitlist, one list per product, on the same server and under the same rules as the email list, with
+              two differences: there is no confirmation mail, because you agree on the form, and I write to you once,
+              when the product is ready to try or when I stop. The optional “what would you pay” answer is not sent
+              to the list. It goes to my own analytics as free text with the product name, so please put no personal
+              details in it. It is stored separately from your email, not linked to it by me.
+            </p>
+          ),
+        },
+        {
           heading: "The one optional cookie",
           body: (
             <p>
