@@ -52,8 +52,8 @@ export function waitlistProduct(slug: WaitlistProduct["slug"]): WaitlistProduct 
   return p;
 }
 
-/** The optional "what would you pay" answer: control characters out, trimmed and capped before it is sent to Umami. */
+/** The optional "what would you pay" answer: control characters and anything shaped like an email out, trimmed and capped before it is sent to Umami. */
 export const PAY_MAX = 200;
 export function cleanPay(raw: string): string {
-  return raw.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, PAY_MAX);
+  return raw.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\S+@\S+/g, "[email removed]").trim().slice(0, PAY_MAX);
 }

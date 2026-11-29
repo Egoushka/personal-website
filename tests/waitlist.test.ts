@@ -31,4 +31,5 @@ test("the optional price answer is cleaned and capped", () => {
   assert.equal(cleanPay("  about 5 a month\n\u0000 "), "about 5 a month");
   assert.equal(cleanPay("x".repeat(PAY_MAX + 50)).length, PAY_MAX);
   assert.equal(cleanPay(""), "");
+  assert.equal(cleanPay("5 a month, me@example.com"), "5 a month, [email removed]");
 });

@@ -20,7 +20,7 @@ export default function Page() {
         "Find an entry again by the words you remember or by what it was about. It converts a temperature to your oven dial and says so when a setting has not been measured. An AI assistant can read and write the journal too.",
       ]}
       who="Home cooks who keep changing a recipe and lose what they learned."
-      status="It works today: I use it myself, and it is open source. The waitlist is for a version that is easy to set up without running a server."
+      status="It works today: I use it myself, and it is open source. If enough people want it, I may build a version that needs no server of your own."
       links={[{ href: "https://github.com/Egoushka/recipes", label: "The code on GitHub (MIT)" }]}
       mock={
         <div className="space-y-3">

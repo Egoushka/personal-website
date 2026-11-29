@@ -8,7 +8,7 @@ paths:
 
 ## Client components — justify each one
 
-Seventeen files carry `"use client"` (`grep -rl '"use client"' components lib app`):
+Eighteen files carry `"use client"` (`grep -rl '"use client"' components lib app`):
 
 | File | Why it needs the browser |
 |---|---|
@@ -25,6 +25,7 @@ Seventeen files carry `"use client"` (`grep -rl '"use client"' components lib ap
 | [Measured.tsx](components/Measured.tsx) | measured editor-time share beside a skill |
 | [SkillsBoard.tsx](components/SkillsBoard.tsx) | skills search box, measured shares |
 | [Journey.tsx](components/Journey.tsx) | hover/focus selection, below-the-fold draw-in |
+| [WaitlistForm.tsx](components/WaitlistForm.tsx) | the demand-test waitlist pages: `fetch` to the listmonk form endpoint; the optional price answer goes to Umami only |
 | [MiraForm.tsx](components/MiraForm.tsx) | `/mira/` signup: `fetch` to the listmonk form endpoint so the download links replace the form |
 | [SubscribeForm.tsx](components/SubscribeForm.tsx) | end of each post and `/writing/`: `fetch` to the listmonk form endpoint so the confirm-your-inbox note replaces the form; posts natively without JS |
 | [PaddleCheckout.tsx](components/PaddleCheckout.tsx) | loads Paddle.js on the first click and opens the overlay on `/mira/pack/` (ADR 0012) |

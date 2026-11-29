@@ -41,7 +41,7 @@ export default function Page() {
           <div className="rounded-md border p-3">
             <p className="font-medium">Proposed send, waiting for you</p>
             <p className="mt-1 text-muted-foreground">To: a supplier. Subject: Re: invoice 118. Draft by the agent.</p>
-            <p className="mt-2 font-mono text-xs text-muted-foreground">[ Approve ] [ Edit ] [ Reject ]</p>
+            <p className="mt-2 font-mono text-xs text-muted-foreground">Nothing is sent until you decide.</p>
           </div>
         </div>
       }

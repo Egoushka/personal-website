@@ -17,7 +17,7 @@ function track(name: string, data: Record<string, string>) {
  * form posts natively (listmonk then also receives the optional `pay` field,
  * which it ignores) and shows its own confirmation page. The price answer
  * never goes to listmonk from the script: it is an Umami event with the
- * product and the text only, so it cannot be tied to an email address.
+ * product and the text only, so it is stored apart from the email address.
  */
 export default function WaitlistForm({ product }: { product: Pick<WaitlistProduct, "name" | "uuid" | "event"> }) {
   const [state, setState] = useState<State>("idle");
@@ -71,7 +71,7 @@ export default function WaitlistForm({ product }: { product: Pick<WaitlistProduc
         </label>
         <input id={`${id}-pay`} className={field} type="text" name="pay" maxLength={PAY_MAX} autoComplete="off" placeholder="A number, a range, or why not" />
         <p className="mt-1.5 text-sm text-muted-foreground">
-          Only a guess to help me decide, not a price and not a promise. It is stored on its own, not tied to your email.
+          Only a guess to help me decide, not a price and not a promise. It is kept in my analytics, separate from your email. Please put no personal details in it.
         </p>
       </div>
       <div className="flex items-start gap-3">
@@ -96,7 +96,7 @@ export default function WaitlistForm({ product }: { product: Pick<WaitlistProduc
         </p>
       )}
       <p className="text-sm text-muted-foreground">
-        Privacy: your email is stored on my own server, not sold or shared, and deleted when you unsubscribe or ask me to.
+        Privacy: your email is stored on my own server, not sold or shared, and kept only as an unsubscribed marker if you unsubscribe, and deleted if you ask me to.
       </p>
     </form>
   );

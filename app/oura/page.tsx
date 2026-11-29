@@ -26,7 +26,7 @@ export default function Page() {
         "Ask an AI assistant for a trend and get a chart back in the chat.",
       ]}
       who="Oura Ring owners who want their history and longer trends outside the app, and people who already run their own servers."
-      status="The self-hosted version works today: I run it for myself, and the code is open source. It needs you to register your own Oura app and run a few containers, so the waitlist is for a version that does not."
+      status="The self-hosted version works today: I run it for myself, and the code is open source. It needs you to register your own Oura app and run a few containers, so if enough people want it, I may build a version that does not."
       links={[
         { href: "https://github.com/Egoushka/oura-platform", label: "The warehouse on GitHub (Apache-2.0)" },
         { href: "https://github.com/Egoushka/oura-mcp-app", label: "The trend chart for AI assistants on GitHub (Apache-2.0)" },
