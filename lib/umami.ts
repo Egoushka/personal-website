@@ -33,7 +33,7 @@ export const UMAMI_EVENTS =
   "var shown={},sec=0,page=location.pathname;" +
   "setInterval(function(){if(location.pathname!==page){page=location.pathname;sec=0}" +
   "if(document.visibilityState!=='visible')return;sec++;" +
-  "[15,60,180].forEach(function(m){var id=page+m;if(sec===m&&!shown[id]){shown[id]=1;t('time-'+m)}})},1000)})()";
+  "[15,60,180].forEach(function(m){var id=page+m;if(sec===m&&!shown[id]){shown[id]=1;t('time-'+m)}})},1000)})();";
 
 /** The opt-in cookie: a random id, set only when a visitor clicks "Remember me" in the footer. */
 export const VISITOR_COOKIE = "visitor-id";
