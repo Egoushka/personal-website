@@ -28,7 +28,7 @@
     "@shikijs/rehype": "^4.6.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "elkjs": "^0.12.1",
+    "elkjs": "^0.12.2",
     "feed": "^6.0.0",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
@@ -48,11 +48,11 @@
     "unified": "^11.0.5"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
-    "@types/node": "^22.20.5",
-    "@types/react": "^19.3.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "pagefind": "^1.6.0",
     "playwright": "1.65.1",
