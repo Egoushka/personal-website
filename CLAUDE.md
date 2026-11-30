@@ -61,7 +61,7 @@ internal links carry the slash (`/writing/foo/`). Every dynamic segment has
   the `deploy-site` release, which the box pulls every 2 min and installs in three passes
   (homelab-gitops `host/website-pull.sh`: `/_next/` additive → Caddyfile in place → the
   rest with `--delete`), a wait for the live `build.txt`, optional Cloudflare purge, then
-  `caddy-test` live. Get explicit approval before pushing to `main`.
+  `caddy-test` live. Merge through `ws ship` once the fast tier passes, then verify live with `caddy-test`.
 - Nothing here reaches the VPS: no SSH key, no deploy user. **No `caddy reload` or
   `docker compose up -d`** — Caddy `--watch` reloads within a second, and a file that
   fails to load keeps the old config. The pull writes the Caddyfile in place: it is a
