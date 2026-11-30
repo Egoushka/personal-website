@@ -3,6 +3,13 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # /now/ is counted from GitHub and NuGet at build time (scripts/now.mjs), so
+  # it only moves when a build runs. A daily run of this same gated pipeline
+  # keeps it within a day of the facts; a separate workflow would need its own
+  # copy of the gates or a token to dispatch this one. Scheduled runs use the
+  # default branch, which the `if` below also requires.
+  schedule:
+    - cron: "17 5 * * *"
   workflow_dispatch:
     inputs:
       indexnow_all:
@@ -129,11 +136,19 @@ jobs:
       # The box polls every 2 minutes and installs build.txt in its last pass,
       # so this commit's build.txt means the whole build has landed. The query
       # string misses the edge cache, which holds .txt for up to 10 minutes.
+      # The scheduled run rebuilds a commit that is already live: build.txt
+      # names it before the box pulls, so the page must also carry this build's
+      # id (the same check caddy-test makes) or the verify step races the pull
+      # and fails (13 scheduled runs red, 2026-11-15..28).
       - name: Wait for the box to pull this build
         id: landed
         run: |
           deadline=$((SECONDS + 360))
-          until [ "$(curl -fsS --max-time 10 "$SITE/build.txt?cb=$GITHUB_SHA-$SECONDS" 2>/dev/null)" = "$GITHUB_SHA" ]; do
+          build_id=$(cat .next/BUILD_ID)
+          # The page goes into a variable, not a pipe into grep -q: grep quits at its first match, curl then dies on SIGPIPE and
+          # pipefail turns a match into a failure.
+          page_has_build() { local page; page=$(curl -fsS --max-time 10 "$SITE/?cb=$GITHUB_SHA-$SECONDS" 2>/dev/null) || return 1; grep -qF -- "$build_id" <<<"$page"; }
+          until [ "$(curl -fsS --max-time 10 "$SITE/build.txt?cb=$GITHUB_SHA-$SECONDS" 2>/dev/null)" = "$GITHUB_SHA" ] && page_has_build; do
             if [ "$SECONDS" -ge "$deadline" ]; then
               echo "::error title=The box did not pull this build::$SITE/build.txt does not name $GITHUB_SHA after 6 minutes. Check /var/log/website-pull.log on the VPS."
               exit 1

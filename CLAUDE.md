@@ -40,13 +40,13 @@ No ESLint. **Test the build the way production serves it**: `serve:prod` (`SITE_
 has none. Re-run it after every build — the container keeps the deleted `out/` mounted.
 `BASE_URL=https://hrabovskyi.online npm run caddy-test` tests the live site.
 
-CI ([ci.yml](.github/workflows/ci.yml)), every PR and every branch but `main`: validate
+CI ([ci.yml](.github/workflows/ci.yml)), only for fork and bot pull requests (an owner PR is gated by the `fast-tier` status `ws ship` posts after the local fast tier): validate
 → typecheck → test → build → check → caddy validate → caddy-test → smoke → lychee.
 Post-build steps run even after one fails, so one red run lists every failing gate.
 
 ## Hard constraint: `output: "export"`
 
-No Node runtime in production. No server actions, middleware, ISR, `revalidate`, or
+This repo stays a static export; `/api` and `/admin` are served by the private app `Egoushka/personal-website-app`, which Caddy routes to ([ADR 0011](docs/adr/0011-the-site-may-be-an-app.md)). So this section holds as written for this repo: no Node runtime in production. No server actions, middleware, ISR, `revalidate`, or
 rewrites/redirects/`headers` in `next.config` — those go in [deploy/Caddyfile](deploy/Caddyfile).
 Route handlers (the feeds) and `opengraph-image.tsx` need `export const dynamic =
 "force-static"`; `next/og` is flexbox only, 500 KB max. No runtime env vars: `SITE_URL`
@@ -68,3 +68,9 @@ internal links carry the slash (`/writing/foo/`). Every dynamic segment has
   single-file bind mount.
 
 Area rules load on demand from [.claude/rules/](.claude/rules/): client components, pages and data, posts and figures, docs, styling, Caddy and Cloudflare.
+
+## CI gate
+
+The only required status check is `fast-tier`. `ws ship` posts it after the local fast tier; a fork or Dependabot PR runs the full CI instead. The full suite also runs once on push to main.
+
+- **A private repo means metered Actions.** On 2026-11-27 making this repo private stopped every Deploy run within seconds ("recent account payments have failed or your spending limit needs to be increased"). Keep it public, or move CI to a self-hosted runner first. Deploys are a GitHub release (`deploy-site`) the box pulls, so a build made elsewhere can be uploaded there.

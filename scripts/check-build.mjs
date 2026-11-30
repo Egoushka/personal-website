@@ -152,6 +152,12 @@ else {
   }
 }
 
+// The flying-website easter egg: its module is shipped, and the loader that fetches it is in the home page.
+{
+  if (!fs.existsSync(at("flying.js"))) fail("R-42", "flying.js", "missing");
+  else if (!read(at("index.html")).includes("/flying.js")) fail("R-42", "index.html", "no loader for /flying.js");
+}
+
 // WebMCP: the tool data is built from the posts, and the registrar is shipped.
 {
   const f = at("webmcp.json");
@@ -288,6 +294,37 @@ for (const { file, html } of detail) {
   if (!mailto) fail("R-08", file, `no byline with ${email} as the visible text of a mailto: link`);
 }
 
+// ── Subscribe block a plain double opt-in form on every post and on /writing/ ─
+const NEWSLETTER_UUID = read(path.join(ROOT, "lib", "newsletter.ts")).match(/NEWSLETTER_LIST_UUID = "([^"]+)"/)?.[1];
+for (const { file, html, url } of pages.filter((p) => /^\/writing\/(?:[^/]+\/)?$/.test(p.url))) {
+  const form = [...html.matchAll(/<form\b[^>]*>([\s\S]*?)<\/form>/gi)].find((m) => attrs(m[0]).action === "/subscription/form");
+  if (!form) { fail("N-01", file, "no subscribe form posting to /subscription/form"); continue; }
+  if (attrs(form[0]).method?.toLowerCase() !== "post") fail("N-01", file, "the subscribe form does not use method=post");
+  const inputs = [...form[1].matchAll(/<input\b[^>]*>/gi)].map((m) => attrs(m[0]));
+  if (!inputs.some((a) => a.name === "l" && a.value === NEWSLETTER_UUID)) fail("N-02", file, "the subscribe form does not carry the list UUID of lib/newsletter.ts");
+  if (!inputs.some((a) => a.name === "email" && a.type === "email" && "required" in a && a.id)) fail("N-03", file, "no required email input with an id");
+  const id = inputs.find((a) => a.name === "email")?.id;
+  if (id && !new RegExp(`<label\\b[^>]*for="${id}"`).test(form[1])) fail("N-03", file, "the email input has no label");
+  if (!/data-umami-event="subscribe"/.test(form[1])) fail("N-04", file, "the submit button carries no data-umami-event");
+  if (inputs.some((a) => a.type === "checkbox")) fail("N-05", file, "the form has a second field: one field is the point");
+}
+
+// ── Demand-test waitlists (W-01..W-03): one unlisted page and one listmonk list per product, lib/waitlist.ts ──
+{
+  const wl = read(path.join(ROOT, "lib", "waitlist.ts"));
+  for (const [, slug, uuid] of wl.matchAll(/slug: "([^"]+)",[\s\S]*?uuid: "([^"]+)"/g)) {
+    const page = pages.find((p) => p.url === `/${slug}/`);
+    if (!page) { fail("W-01", ROOT, `no page /${slug}/`); continue; }
+    if (page.indexable) fail("W-01", page.file, "a waitlist page is noindex: it is reached by link only");
+    const form = [...page.html.matchAll(/<form\b[^>]*>([\s\S]*?)<\/form>/gi)].find((m) => attrs(m[0]).action === "/subscription/form");
+    if (!form) { fail("W-02", page.file, "no form posting to /subscription/form"); continue; }
+    const inputs = [...form[1].matchAll(/<input\b[^>]*>/gi)].map((m) => attrs(m[0]));
+    if (!inputs.some((a) => a.name === "l" && a.value === uuid)) fail("W-02", page.file, "the form does not carry this product's list UUID");
+    if (!inputs.some((a) => a.name === "email" && a.type === "email" && "required" in a && a.id)) fail("W-02", page.file, "no required email input with an id");
+    if (!/data-umami-event="waitlist-submit"/.test(form[1])) fail("W-03", page.file, "the submit button carries no data-umami-event");
+  }
+}
+
 for (const { file, html, url } of pages.filter((p) => /^\/writing\/[^/]+\/$/.test(p.url))) {
   for (const pre of html.match(/<pre\b[^>]*>/gi) ?? []) {
     if (attrs(pre).tabindex !== "0") fail("R-17", file, `a <pre> is not keyboard-scrollable (no tabindex="0")`);
@@ -331,6 +368,24 @@ for (const { file, html } of pages) {
     } catch (e) {
       fail("R-39", file, `a JSON-LD block does not parse: ${e.message}`);
     }
+  }
+}
+
+// ── /now/ (public signals only, each row dated and sourced) ──────────────────
+{
+  const file = at("now", "index.html");
+  if (!fs.existsSync(file)) fail("NOW-1", file, "missing");
+  else {
+    const html = read(file);
+    for (const sec of html.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)) {
+      if (!/<time\b[^>]*datetime="\d{4}-\d\d-\d\d"/i.test(sec[1])) fail("NOW-2", file, "a group has no dated <time>");
+    }
+    const rows = [...html.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]).filter((r) => r.includes("data-umami-event=\"now-click\""));
+    for (const row of rows) {
+      const href = row.match(/href="([^"]+)"/)?.[1] ?? "";
+      if (!/^(\/writing\/|https:\/\/github\.com\/Egoushka\/|https:\/\/www\.nuget\.org\/packages\/)/.test(href)) fail("NOW-3", file, `a row links outside my public sources: ${href}`);
+    }
+    if (rows.length === 0 && !/No source answered/.test(html)) fail("NOW-4", file, "no rows and no empty-state wording");
   }
 }
 

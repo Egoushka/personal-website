@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Bricolage_Grotesque } from "next/font/google";
 import { site, feedTypes, isPrelive } from "@/lib/site";
-import { UMAMI_BEFORE_SEND } from "@/lib/umami";
+import { UMAMI_BEFORE_SEND, UMAMI_EVENTS, UMAMI_REMEMBER, UMAMI_TRAITS, UMAMI_ERRORS } from "@/lib/umami";
+import { FLYING_LOADER } from "@/lib/flying";
 import "./globals.css";
 
 // Downloaded and self-hosted at build time — no request to Google from the
@@ -107,6 +108,12 @@ export default function RootLayout({
           }}
         />
         {/*
+          A hidden toy: five quick theme-toggle clicks load /flying.js, which lets
+          the page's blocks be dragged around. Until then this is one click
+          listener and nothing is fetched. See lib/flying.ts.
+        */}
+        <script dangerouslySetInnerHTML={{ __html: FLYING_LOADER }} />
+        {/*
           Umami, self-hosted. Served first-party via the edge Traefik router, NOT from
           umami.lab.hrabovskyi.online — that name resolves to 100.64.0.2 and is reachable
           only on the tailnet, so visitors would get nothing. Going through /s/script.js
@@ -146,14 +153,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              UMAMI_BEFORE_SEND +
-              "(function(){function t(n,d){if(window.umami)window.umami.track(n,d)}" +
-              "document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;" +
-              "if(a.origin!==location.origin)t('outbound',{url:a.href});" +
-              "else if(/\\.(xml|json|pdf)$/.test(a.pathname))t('download',{file:a.pathname})},true);" +
-              "var seen={};addEventListener('scroll',function(){var d=document.documentElement,h=d.scrollHeight;if(h<innerHeight*2)return;" +
-              "var p=(scrollY+innerHeight)/h,k=location.pathname;" +
-              "[50,90].forEach(function(m){var id=k+m;if(p*100>=m&&!seen[id]){seen[id]=1;t('scroll-'+m)}})},{passive:true})})()",
+              UMAMI_BEFORE_SEND + UMAMI_EVENTS + UMAMI_REMEMBER + UMAMI_TRAITS + UMAMI_ERRORS,
           }}
         />
       </body>
