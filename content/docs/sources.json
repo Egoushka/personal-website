@@ -3,7 +3,7 @@
     "repo": "Egoushka/agent-skills",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "4ee5262d488356c8a07004ff55557a52f85f555e",
+    "commit": "38fb650b827f02cf0af026227f63496ff2d0a968",
     "pulled": "2026-12-02"
   },
   "attest": {
@@ -45,7 +45,7 @@
     "repo": "Egoushka/oura-mcp-app",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "b59fc611a7fef649f3b8f720282f71d8de43f3c5",
+    "commit": "424b3fc35e64cd8789cb797b77ff036b3f96c5a4",
     "pulled": "2026-12-02"
   },
   "oura-platform": {
