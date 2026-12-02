@@ -516,14 +516,14 @@ export const projects: Project[] = [
     summary:
       "Shows an agent five tools instead of hundreds, and makes every one that writes wait for a tap on my phone. Measured: 82.9% fewer tokens on 10 recorded tasks.",
     description:
-      "One MCP front door to every tool behind my gateway. An agent connected to all of them reads hundreds of tool definitions before it reads the task; through switchboard it sees five meta-tools (search, describe, read, write, more) plus run(code), a code mode that chains calls in one step, and looks up the one it needs. MIT licensed, v1.1.2. Whether a tool reads or writes is decided by config, never by the tool's own description of itself: a server with no entry is all write, and a destructive hint always forces write. Every write waits for Approve or Deny from a Telegram bot that shows every argument, with zero-width and bidi characters printed as visible escapes, because an approval prompt that can hide text is not an approval. Approvals are single-use, bound to exactly the arguments shown, denied on timeout and refused when Telegram cannot be reached. Results are trimmed before the model sees them: nulls dropped, an optional JMESPath query applied, the first page capped at 6k characters.",
+      "One MCP front door to every tool behind my gateway. An agent connected to all of them reads hundreds of tool definitions before it reads the task; through switchboard it sees five meta-tools (search, describe, read, write, more) plus run(code), a code mode that chains calls in one step, and looks up the one it needs. MIT licensed, v1.2.0. `switchboard measure` reads your MCP client config and prints what its tools cost an agent before it does anything, against the same tools behind switchboard. Whether a tool reads or writes is decided by config, never by the tool's own description of itself: a server with no entry is all write, and a destructive hint always forces write. Every write waits for Approve or Deny from a Telegram bot that shows every argument, with zero-width and bidi characters printed as visible escapes, because an approval prompt that can hide text is not an approval. Approvals are single-use, bound to exactly the arguments shown, denied on timeout and refused when Telegram cannot be reached. Results are trimmed before the model sees them: nulls dropped, an optional JMESPath query applied, the first page capped at 6k characters.",
     topics: ["python", "mcp", "self-hosting"],
     readings: [
       { label: "Tools an agent sees", value: "5, instead of hundreds", source: "one MCP app per scope; the README" },
       { label: "Writes", value: "approved per call, single-use", source: "Telegram, 50 s default, denied on timeout or outage" },
       { label: "First page", value: "6k characters at most", source: "the result trimmer", ref: "Egoushka/switchboard@36fb488:README.md#L13" },
       { label: "Tokens", value: "82.9% fewer, 10 recorded tasks", source: "switchboard benchmark; the scripts mirror the recorded calls, they are not live agent runs" },
-      { label: "Version, licence", value: "v1.1.2, MIT", source: "the repository release and LICENSE" },
+      { label: "Version, licence", value: "v1.2.0, MIT", source: "the repository release and LICENSE" },
       { label: "Users", value: "1 — me", source: "counted" },
     ],
   },
@@ -537,7 +537,7 @@ export const projects: Project[] = [
     lang: "JavaScript", shape: "MCP server",
     href: "https://github.com/Egoushka/devbox-mcp",
     summary:
-      "Let an assistant run a project's real test suite and a SonarQube scan without handing it a shell or the Docker socket. Retired 2026-11-01: a month of gateway logs showed no tool calls.",
+      "Let an assistant run a project's real test suite and a SonarQube scan without handing it a shell or the Docker socket. Archived 2026-11-01: nothing called it after the migration check on 2026-10-31.",
     description:
       "An MCP server that runs a project's own test suite — dotnet, npm or pytest — in a throwaway container with the repository mounted read-only, and a SonarQube scan against the same checkout. The design is mostly about what it is not given. A mounted Docker socket is root on the host, so it talks to a docker-socket-proxy that allows creating and starting containers and pulling images, with exec, networks and volumes switched off. It accepts only a project name its own listing returned, which is the whole defence against a prompt-injected path. Its README says in as many words that this narrows the damage a compromised instance can do and is not a sandbox. SonarQube was set to stop after twenty idle minutes, so a scan woke it first; a cold start measured 33 seconds.",
     topics: ["mcp", "docker"],
@@ -618,7 +618,7 @@ export const projects: Project[] = [
     visibility: "public",
     tech: ["C#", ".NET 10", "ASP.NET Core", "MCP", "SQLite", "xUnit"],
     phase:
-      "Archived on 2026-11-01 and folded into chargehand. It ran four months and never showed that a learned prompt beat a fixed one; the labels needed to promote a winner never arrived. The two fixed briefs live on as static text.",
+      "Archived on 2026-11-01 and folded into chargehand. Created 2026-10-02 and archived 2026-11-01, it never showed that a learned prompt beat a fixed one; the labels needed to promote a winner never arrived. The two fixed briefs live on as static text.",
     status: "paused",
     name: "whetstone",
     lang: "C#", shape: "prompt enhancer",
@@ -746,7 +746,7 @@ export const projects: Project[] = [
     visibility: "private",
     tech: ["Python", "FastAPI", "python-stdnum", "Docker"],
     phase:
-      "v0, parked since 2026-09. The five identifier types and the address joining work, and 13 more were added for the Slavic-language states; names are untouched, and the better model measured for them will not load in the upstream image. The upstream, PasteGuard, is being replaced by my own guard in the gateway.",
+      "v0, parked since 2026-09. The address joining works, and the code recognises 15 identifier types for the Slavic-language states; names are untouched, and the better model measured for them will not load in the upstream image. The upstream, PasteGuard, is being replaced by my own guard in the gateway.",
     status: "paused",
     name: "Oberih",
     lang: "Python", shape: "detector",
