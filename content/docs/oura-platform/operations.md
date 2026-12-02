@@ -31,20 +31,7 @@ Context__Calendars__0__ExcludeContaining__1=out of office
 
 A second feed is `Context__Calendars__1__*`. Nothing validates this section at startup, so a feed with an empty `Url` shows up only as an import error in the log.
 
-> [!WARNING]
-> `docker-compose.yml` passes no `Context__*` variable to any container. Compose reads `.env` to fill in the compose file, and the `ingest` service's environment is only the `x-dotnet-env` block. Setting the variables in `.env` alone does nothing.
-
-Add them to the `ingest` service yourself. Compose merges a `docker-compose.override.yml` next to `docker-compose.yml` into it, and the URL can stay in `.env`:
-
-```yaml title="docker-compose.override.yml"
-services:
-  ingest:
-    environment:
-      Context__Calendars__0__Name: "work"
-      Context__Calendars__0__Url: "${Context__Calendars__0__Url}"
-      Context__Calendars__0__Kind: "meeting"
-      Context__Calendars__0__ExcludeContaining__0: "birthday"
-```
+`docker-compose.yml` loads `.env` into the `ingest` container (`env_file`), so these variables reach the importer. Uncomment the `Context__Calendars__0__*` block in your `.env`; it is commented out by default because a feed with an empty `Url` is logged as an error on every run.
 
 Then run `docker compose up -d`. The recreated ingest runs a cycle as soon as it starts and logs `Calendar 'work': {Written} event(s) upserted, {Pruned} no longer in the feed removed.`
 
@@ -56,20 +43,22 @@ What the importer does with a feed:
 - Rows of that source inside the window that the feed no longer lists are deleted: a cancelled meeting simply stops appearing in a feed ([ContextRepository.cs](../../src/OuraPlatform.Storage/ContextRepository.cs)).
 - A feed that answers with something other than iCalendar, such as the HTML page a revoked Google address returns, fails with `did not return parseable iCalendar data`. A failing feed logs `Calendar '<Name>' failed to import; continuing.` and stops neither the other feeds nor the Oura ingest ([IngestWorker.cs](../../src/OuraPlatform.Ingest/IngestWorker.cs)).
 
-The import runs once per ingest cycle, after the reconcile, so every `Ingest:ReconcileInterval` (6 hours). `Context:Interval` in `.env.example` is read by nothing. The cycle starts only once an Oura token exists, so feeds are not read before you authorize.
+The import runs once per ingest cycle, after the reconcile, so every `Ingest:ReconcileInterval` (6 hours). There is no separate interval setting. The cycle starts only once an Oura token exists, so feeds are not read before you authorize.
 
 > [!NOTE]
-> `context_daily` computes each day and its `last_end_hour` in `Europe/Kyiv`, written into the view in [0004_context_identity.sql](../../db/migrations/0004_context_identity.sql). `Context:TimeZone` is declared but read by nothing. In another time zone, that view's days and hours are still Kyiv's, and changing it takes a new migration: applied migrations are never edited ([CLAUDE.md](../../CLAUDE.md#conventions)).
+> `context_daily` computes each day and its `last_end_hour` in `Europe/Kyiv`, written into the view in [0004_context_identity.sql](../../db/migrations/0004_context_identity.sql). `Context:TimeZone` is declared in the code but read by nothing. In another time zone, that view's days and hours are still Kyiv's, and changing it takes a new migration: applied migrations are never edited ([CLAUDE.md](../../CLAUDE.md#conventions)).
 
 Oura's own tags need no configuration. Every cycle, the tag importer copies each stored `enhanced_tag` into `context` with the source `oura_tag`. It strips the prefixes `tag_generic_`, `generic_` and `tag_` from the tag code, so `generic_alcohol` becomes the kind `alcohol` ([OuraTagContextImporter.cs](../../src/OuraPlatform.Ingest/OuraTagContextImporter.cs)).
 
 ## Install the Grafana dashboards
 
-The stack runs no Grafana. The dashboards are meant for one you already run ([README](../../README.md#6-grafana)).
+Run the bundled Grafana with `docker compose --profile grafana up -d`. It provisions the datasource ([timescaledb.yml](../../grafana/provisioning/datasources/timescaledb.yml)), a dashboard provider ([dashboards.yml](../../grafana/provisioning/dashboards/dashboards.yml)) and the three dashboards in [grafana/dashboards/](../../grafana/dashboards/). Log in at `http://localhost:${GRAFANA_PORT}` (default 3000) as `GRAFANA_ADMIN_USER` with `GRAFANA_ADMIN_PASSWORD`.
+
+To use a Grafana you already run instead:
 
 1. Provision the datasource from [timescaledb.yml](../../grafana/provisioning/datasources/timescaledb.yml). It defines a Postgres datasource with the uid `oura-timescaledb` at `timescaledb:5432`, and fills `${POSTGRES_DB}`, `${POSTGRES_USER}` and `${POSTGRES_PASSWORD}` from Grafana's environment. Grafana therefore needs a route to the `timescaledb` service and those three variables.
-2. Copy the three JSON files in [grafana/dashboards/](../../grafana/dashboards/) into the directory your Grafana provisions dashboards from. The repository ships no dashboard provider file, so that provider comes from your Grafana's own configuration. Every panel queries the datasource by the uid `oura-timescaledb`.
-3. From the repository root, run every panel's query through Grafana:
+2. Copy the three JSON files into the directory your Grafana provisions dashboards from, with a provider like [dashboards.yml](../../grafana/provisioning/dashboards/dashboards.yml). Every panel queries the datasource by the uid `oura-timescaledb`.
+Then, from the repository root, run every panel's query through Grafana:
 
 ```bash
 GRAFANA_ADMIN_PASSWORD=... ./grafana/verify-dashboards.py
@@ -108,10 +97,10 @@ The projector reads only stored payloads. After you change `DocumentProjector`, 
 
 ```bash
 docker compose stop ingest
-docker compose build ingest
-docker compose run --rm ingest --reproject                   # every ingested collection
-docker compose run --rm ingest --reproject sleep daily_spo2  # named collections only
-docker compose up -d ingest
+docker compose -f docker-compose.yml -f compose.build.yml build ingest
+docker compose -f docker-compose.yml -f compose.build.yml run --rm ingest --reproject                   # every ingested collection
+docker compose -f docker-compose.yml -f compose.build.yml run --rm ingest --reproject sleep daily_spo2  # named collections only
+docker compose -f docker-compose.yml -f compose.build.yml up -d ingest
 ```
 
 `--reproject` applies pending migrations and projects every stored document of each collection again. It re-imports Oura tags into `context` when you name no collection or name `enhanced_tag`. It then logs `Nothing was fetched from Oura.` and exits 0 without starting the ingest loop ([ReprojectCommand.cs](../../src/OuraPlatform.Ingest/ReprojectCommand.cs), [Program.cs](../../src/OuraPlatform.Ingest/Program.cs)).
@@ -146,6 +135,14 @@ Restore before you authorize the new host. The dump holds rows only, so it colli
 > [!CAUTION]
 > Stop the ingest on the old host before the new one runs, and leave it stopped. The refresh token is single-use: two ingests against one Oura application race to spend it, and the loser holds a token Oura has already invalidated ([README](../../README.md#moving-to-another-host)).
 
+### Check that a dump restores
+
+```bash
+./scripts/verify-restore.sh oura-warehouse-<date>.sql.gz --prev-count <count from the last check>
+```
+
+It loads the dump into a scratch TimescaleDB (same image as `docker-compose.yml`, no network, no volume), applies the migrations, and fails unless the newest `daily_*` day in `oura_raw` is at most 36 hours old and the raw document count is not below `--prev-count`. The live warehouse is never touched. The last line, `OK <n> raw documents, newest day <date>`, gives the count to pass next time. For the box's nightly `pg_dumpall` dump (schema included) add `--full` and set `OURA_RESTORE_IMAGE` to the image the dump came from; the migrations are skipped. Wiring it into the box's restore-test job lives in the homelab repository.
+
 ## Publish images
 
 For a host that pulls images instead of building them from source:
@@ -156,7 +153,7 @@ For a host that pulls images instead of building them from source:
 
 [publish.sh](../../scripts/publish.sh) refuses a dirty working tree and runs `dotnet test tests/OuraPlatform.Oura.Tests` first, which needs the .NET SDK locally; the storage suite does not run. It then builds `oura-api`, `oura-ingest` and `oura-mcp` for `linux/amd64` with `docker buildx`, labels each with the commit, version and source, pushes them to `OURA_REGISTRY` (default `ghcr.io/egoushka`) and prints each digest. Log in to the registry first.
 
-The repository's `docker-compose.yml` builds from source and has no variant that pulls these images.
+Pushing a `v*` tag runs [release-images.yml](../../.github/workflows/release-images.yml), which builds the same three images for `linux/amd64` and `linux/arm64` and pushes them to GHCR as `X.Y.Z`, `X.Y` and `latest`. `docker-compose.yml` pulls them (`OURA_VERSION` picks the tag, default `latest`); `compose.build.yml` is the override that builds from source instead.
 
 ## Read the logs
 

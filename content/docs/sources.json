@@ -3,15 +3,15 @@
     "repo": "Egoushka/agent-skills",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "84211d1f7fcb0f93f34c850bf9e306a2d0ba68f4",
-    "pulled": "2026-09-29"
+    "commit": "4ee5262d488356c8a07004ff55557a52f85f555e",
+    "pulled": "2026-12-02"
   },
   "attest": {
     "repo": "Egoushka/attest",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "ff0e5306bceafc42653f91b94612e2142bfbe6e3",
-    "pulled": "2026-09-29"
+    "commit": "57fabd3cca9ae8170fb644434426fe473bc170cf",
+    "pulled": "2026-12-02"
   },
   "chargehand": {
     "repo": "Egoushka/chargehand",
@@ -38,22 +38,22 @@
     "repo": "nytka-app/server",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "08c205b9ccb25dfcf425a1e2584ad20201c1e9b3",
-    "pulled": "2026-10-05"
+    "commit": "90df7531479f3c7d4c4cd09b49560a815f4549c0",
+    "pulled": "2026-12-02"
   },
   "oura-mcp-app": {
     "repo": "Egoushka/oura-mcp-app",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "720de9c639c913a92576b1c418489131422b7eaf",
-    "pulled": "2026-09-29"
+    "commit": "b59fc611a7fef649f3b8f720282f71d8de43f3c5",
+    "pulled": "2026-12-02"
   },
   "oura-platform": {
     "repo": "Egoushka/oura-platform",
     "path": "docs/guide",
     "ref": "master",
-    "commit": "9454d578613b9ed7685b6f1dc38843159122f885",
-    "pulled": "2026-09-29"
+    "commit": "e1ee66aaa84121d6a212a9a443471380b219d119",
+    "pulled": "2026-12-02"
   },
   "switchboard": {
     "repo": "Egoushka/switchboard",
@@ -66,7 +66,7 @@
     "repo": "Egoushka/whetstone",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "38d04cbdf6e0c44c9cbabd2ab5cd266d1677c2e0",
-    "pulled": "2026-10-05"
+    "commit": "811fd6108a3956cd0fd928cb5b158c24191d7362",
+    "pulled": "2026-12-02"
   }
 }
