@@ -6,6 +6,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 6
+      semver-major-days: 10
     groups:
       npm:
         patterns: ["*"]
@@ -18,6 +21,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 6
     groups:
       github-actions:
         patterns: ["*"]
