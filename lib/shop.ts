@@ -9,10 +9,10 @@
  */
 
 /** When the figures below were read. */
-export const READ_AT = "2026-12-02T02:55:00Z";
+export const READ_AT = "2026-12-02T02:36:00Z";
 export const READ_DATE = "2026-12-02";
 
-export type ProductState = "coming" | "building" | "rebuilding";
+export type ProductState = "coming" | "building" | "rebuilding" | "parked";
 
 export type Product = {
   id: string;
@@ -46,7 +46,7 @@ export const PRODUCTS: Product[] = [
     id: "webmcp",
     name: "WebMCP for ASP.NET and Blazor",
     host: "NuGet library",
-    state: "building",
+    state: "parked",
     usage: "0 installs · public preview, not on NuGet",
     free: "The whole library",
     paid: "nothing paid planned",
@@ -124,9 +124,9 @@ export const PRODUCTS: Product[] = [
     paid: "nothing paid planned",
     body: "Self-hosted: OAuth ingestion into Postgres with TimescaleDB, three Grafana dashboards the Oura app cannot draw, and an MCP server over the warehouse.",
     last: {
-      label: "oura-platform/commit/108b81c ci: call the shared reusables (Egoushka/ci@v1)",
-      href: commitUrl("oura-platform", "108b81c"),
-      at: "2026-12-02T00:55:01Z",
+      label: "oura-platform/commit/e1ee66a docs: give the MCP guide page its own order",
+      href: commitUrl("oura-platform", "e1ee66a"),
+      at: "2026-12-02T02:02:45Z",
     },
     key: { label: "Open", href: "/projects/oura-platform/" },
   },
@@ -135,12 +135,13 @@ export const PRODUCTS: Product[] = [
 export const STATE_COUNTS = {
   rebuilding: PRODUCTS.filter((p) => p.state === "rebuilding").length,
   building: PRODUCTS.filter((p) => p.state === "building").length,
+  parked: PRODUCTS.filter((p) => p.state === "parked").length,
   coming: PRODUCTS.filter((p) => p.state === "coming").length,
 };
-export const STATE_NOTE = `${STATE_COUNTS.rebuilding} rebuilding, ${STATE_COUNTS.building} building, ${STATE_COUNTS.coming} coming`;
+export const STATE_NOTE = `${STATE_COUNTS.rebuilding} rebuilding, ${STATE_COUNTS.building} building, ${STATE_COUNTS.parked} parked, ${STATE_COUNTS.coming} coming`;
 
 /** The box's figures as last read, shown until /status.json answers or when it cannot. */
-export const BOX_FALLBACK = { generated: READ_AT, containers: 177, unhealthy: 1, uptimeDays: 0 };
+export const BOX_FALLBACK = { generated: READ_AT, containers: 178, unhealthy: 0, uptimeDays: 0 };
 
 /** Coding time as last read; the file does not state a period, so none is claimed. */
 export const CODING_FALLBACK = {
@@ -165,10 +166,10 @@ export type FeedItem = { repo: string; sha: string; message: string; at: string 
 
 /** Public commits, newest first, read on READ_DATE. */
 export const FEED: FeedItem[] = [
-  { repo: "x402-mcp-dotnet", sha: "147cb80", message: "ci: keep skipping owner PRs in agent-checks", at: "2026-12-02T01:03:20Z" },
-  { repo: "oura-platform", sha: "108b81c", message: "ci: call the shared reusables (Egoushka/ci@v1)", at: "2026-12-02T00:55:01Z" },
-  { repo: "attest", sha: "57fabd3", message: "ci: call the shared reusables (Egoushka/ci@v1)", at: "2026-12-02T00:49:08Z" },
+  { repo: "oura-platform", sha: "e1ee66a", message: "docs: give the MCP guide page its own order", at: "2026-12-02T02:02:45Z" },
   { repo: "chargehand", sha: "94898a7", message: "ci: pin CodeQL actions to one version, retry the NuGet push, add Dependabot cooldown", at: "2026-12-02T01:30:35Z" },
+  { repo: "x402-mcp-dotnet", sha: "147cb80", message: "ci: keep skipping owner PRs in agent-checks", at: "2026-12-02T01:03:20Z" },
+  { repo: "attest", sha: "57fabd3", message: "ci: call the shared reusables (Egoushka/ci@v1)", at: "2026-12-02T00:49:08Z" },
   { repo: "chargehand", sha: "8e2c622", message: "chore: night shift: an off-hours slot in the issue sweep schedule", at: "2026-12-01T23:45:12Z" },
   { repo: "chargehand", sha: "4583a0c", message: "feat(bench): bench-arms/v1 file and --arms, unbuilt arms listed not faked", at: "2026-12-01T16:01:58Z" },
 ];

@@ -8,6 +8,7 @@ import { ArrowUpRight, Plus } from "@/components/ui/icons";
 const CHIP: Record<ProductState, string> = {
   coming: "chip chip-plan",
   building: "chip chip-warn",
+  parked: "chip chip-plan",
   rebuilding: "chip chip-live",
 };
 
@@ -32,6 +33,7 @@ export default function ProductList({ full = false }: { full?: boolean }) {
               ["all", `All ${PRODUCTS.length}`],
               ["rebuilding", `rebuilding ${STATE_COUNTS.rebuilding}`],
               ["building", `building ${STATE_COUNTS.building}`],
+              ["parked", `parked ${STATE_COUNTS.parked}`],
               ["coming", `coming ${STATE_COUNTS.coming}`],
             ] as [Filter, string][]
           ).map(([id, label]) => (
