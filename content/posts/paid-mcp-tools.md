@@ -67,7 +67,7 @@ The public testnet facilitator at x402.org answered my first real call with a 40
 
 No real money has moved, not even test money. The run on Base Sepolia, Coinbase's test network, waits for test USDC: one faucet locked my machine out, and I have not claimed from the other yet.
 
-Only a fixed price per call exists. A tool backed by a language model would rather charge by usage, which x402 calls `upto`. And whether an MCP host pays a 402 on its own is up to that host; today the paying side is code you write.
+Only a fixed price per call exists. A tool backed by a language model would rather charge by usage, which x402 calls `upto`. And whether an MCP host pays a 402 on its own is up to that host; the package ships a paying client with per-call, per-day and per-server spend limits, and any other paying side is code you write.
 
 The market is small, and how small depends on who counts. The x402.org front page shows 75.41M transactions and $24.24M under "Last 30 Days", with no date beside them. In March 2026, CoinDesk, as reported by PANews, put real commerce at about $28,000 a day, about half the transactions wash trading, and the average payment about $0.20. The two are seven months apart and count different things, so I would not divide one by the other.
 

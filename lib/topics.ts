@@ -124,9 +124,9 @@ export const TOPICS = {
     blurb: "Ubuntu, unattended upgrades, and nothing installed by hand.",
   },
   hetzner: {
-    name: "Hetzner VPS",
+    name: "Dedicated server",
     kind: "technology",
-    blurb: "One shared-vCPU box in Nuremberg. Everything else runs on it.",
+    blurb: "One OVH RISE-3 in Warsaw, called nickel. Most of the lab runs on it; it replaced a Hetzner VPS in Nuremberg.",
   },
   python: {
     name: "Python",

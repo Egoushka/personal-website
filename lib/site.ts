@@ -42,7 +42,7 @@ export const site = {
    */
   intro: "I write .NET backends and fix the ones that fail quietly.",
   description:
-    "Backend services in .NET and ASP.NET Core, a homelab on one box in Nuremberg, and writing about the parts that went wrong.",
+    "Backend services in .NET and ASP.NET Core, a homelab on one dedicated box in Warsaw, and writing about the parts that went wrong.",
   locale: "en_US",
   location: "Kyiv, Ukraine",
   /** Kyiv's offset, winter and summer. Printed beside the location on /about/. */
@@ -302,7 +302,7 @@ export const projects: Project[] = [
     visibility: "public",
     tech: ["C#", ".NET 10", "ASP.NET Core", "MCP", "Claude Code", "OpenCode", "OpenTelemetry", "Langfuse", "xUnit", "Docker"],
     phase:
-      "0.8.4, before 1.0. It runs from the CLI, over HTTP and over MCP, and the code preset edits a clone, runs the repository's tests in a sandbox and returns a branch. Driven sessions, one draft pull request each, are built but off by default, and the usage bars for 0.5 and 0.7 are not met.",
+      "0.19.38, before 1.0. It runs from the CLI, over HTTP and over MCP, and the code preset edits a clone, runs the repository's tests in a sandbox and returns a branch. Driven sessions, one draft pull request each, run on my box; a shared profile keeps them off.",
     status: "running",
     name: "chargehand",
     lang: "C#", shape: "orchestrator",
@@ -314,15 +314,15 @@ export const projects: Project[] = [
     summary:
       "Runs a question about a codebase on coding agents and returns an answer whose every citation is checked against a pinned commit.",
     description:
-      "An orchestrator for coding agents. A program that calls an agent gets prose back and has nothing to check it against; chargehand turns the request into a typed task, runs it on Claude Code or OpenCode sessions reading the repository at a pinned commit, and returns a result contract in which every claim carries its evidence — a file at that commit, a diff, a session message or an input the caller sent. A resolver checks that each citation resolves at that commit, and a claim whose evidence does not resolve is moved to open questions instead of being reported. Since 0.8.0 each claim is also judged for support against the text it cites, and a result can be signed and verified offline. Budgets, retries and the task graph live in code rather than in a prompt. It is measured before it is believed, and the measurements are not flattering: the first version lost a blind comparison to a plain agent session, 0.333 to 0.667. A prompt fix won it back at 28% more cost, until an ablation moved that cost onto how much the preset told it to read, and the gap closed. Splitting a question across parallel agents cost 1.53× for a score of 0.967 against 0.950, so the decision record now limits splits to questions one session cannot cover; the intake prompt does not do that yet. Prompt CI, which gates prompt changes on paired evals, let both deliberately planted regressions through; once its score learned to count missing claims it caught one of them, and the other still passes.",
+      "An orchestrator for coding agents. A program that calls an agent gets prose back and has nothing to check it against; chargehand turns the request into a typed task, runs it on Claude Code or OpenCode sessions reading the repository at a pinned commit, and returns a result contract in which every claim carries its evidence — a file at that commit, a diff, a session message or an input the caller sent. A resolver checks that each citation resolves at that commit, and a claim whose evidence does not resolve is moved to open questions instead of being reported. A result can be signed and verified offline. Checking that the cited text supports the claim is planned, not built. Budgets, retries and the task graph live in code rather than in a prompt. It is measured before it is believed, and the measurements are not flattering: the first version lost a blind comparison to a plain agent session, 0.333 to 0.667. A prompt fix won it back at 28% more cost, until an ablation moved that cost onto how much the preset told it to read, and the gap closed. Splitting a question across parallel agents cost 1.53× for a score of 0.967 against 0.950, so the decision record now limits splits to questions one session cannot cover; the intake prompt does not do that yet. Prompt CI, which gates prompt changes on paired evals, let both deliberately planted regressions through; once its score learned to count missing claims it caught one of them, and the other still passes.",
     resumeLine:
       "Orchestrator for coding agents in .NET 10: typed tasks run on Claude Code or OpenCode at a pinned commit, every citation checked against the commit before it is returned; CLI, HTTP and MCP; benchmarked blind against a plain agent session.",
     topics: ["dotnet", "architecture", "mcp"],
     readings: [
-      { label: "Releases", value: "14 tagged, 0.1.0 → 0.8.4", source: "git tags and CHANGELOG.md, 2026-09-27 to 10-05" },
+      { label: "Releases", value: "79 tagged, 0.1.0 → 0.19.38", source: "git tags and CHANGELOG.md, 2026-09-27 to 12-02" },
       { label: "Against a plain session", value: "0.333 → 0.556 blind", source: "phase 3 exit and its rerun, model-judged blind; docs/benchmarks.md", ref: "Egoushka/chargehand@b566890:docs/benchmarks.md#L104-130" },
       { label: "Splitting", value: "1.53× the cost for 0.967 vs 0.950", source: "phase 4 exit; ADR 0017 limits splits because of it", ref: "Egoushka/chargehand@b566890:docs/adr/0017-split-runs-forked-siblings-and-merge.md#L48" },
-      { label: "Decisions", value: "40 ADRs", source: "docs/adr, 0001 to 0041; there is no 0038" },
+      { label: "Decisions", value: "103 ADRs", source: "docs/adr at 94898a7, 0001 to 0104" },
       { label: "Users", value: "1 — me", source: "counted" },
     ],
   },
@@ -335,13 +335,13 @@ export const projects: Project[] = [
     visibility: "public",
     tech: ["Python", "FastAPI", "Postgres", "pgvector", "MCP", "BGE-M3", "ONNX Runtime", "pymorphy3", "Docker"],
     name: "Chronicle",
-    status: "running",
+    status: "paused",
     lang: "Python", shape: "event store",
     href: "https://github.com/Egoushka/chronicle",
     summary:
-      "Makes seven years of chat history searchable by an assistant, by refusing to index the 65% of it that says “ok”.",
+      "Makes seven and a half years of chat history searchable by an assistant, by refusing to index the 65% of it that says “ok”.",
     description:
-      "A personal event store that makes seven years of chat history searchable by an assistant. I measured the archive before touching it rather than guessing at it, and the measurement is the whole story: 681,331 messages across 487 chats, of which 65% are under twenty characters. My previous setup embedded every one of them, so roughly 442,000 vectors stood for “ок”, “+1” and “да” — crowding out the 1.5% that carry an actual proposition. Chronicle groups events into segments using a time gap fitted per conversation, which turns 685,401 events into 51,044 segments and improves retrieval at the same time. It serves the result over MCP, so the assistant queries it directly — and the first version of that query path was 45× slower than it had to be, because a CTE hid the full-text index from the planner. It is scored against the obvious alternative, grep, on questions written from memory: the first run lost, 48.2% to 62.8%; the recall fixes brought it level at 63.5%; on 71 questions, with grep’s keywords held to the question’s own words, it found 71.1% against grep’s 54.2%, or 68.4% if grep may use the answer’s words; and once the segment size was measured instead of assumed, and the archive rebuilt at 15 events a segment rather than 30, it finds 75.4%.",
+      "A personal event store that makes seven and a half years of chat history searchable by an assistant. I measured the archive before touching it rather than guessing at it, and the measurement is the whole story: 681,331 messages across 487 chats, of which 65% are under twenty characters. My previous setup embedded every one of them, so roughly 442,000 vectors stood for “ок”, “+1” and “да” — crowding out the 1.5% that carry an actual proposition. Chronicle groups events into segments using a time gap fitted per conversation, which turns 685,401 events into 51,044 segments and improves retrieval at the same time. It serves the result over MCP, so the assistant queries it directly — and the first version of that query path was 45× slower than it had to be, because a CTE hid the full-text index from the planner. It is scored against the obvious alternative, grep, on questions written from memory: the first run lost, 48.2% to 62.8%; the recall fixes brought it level at 63.5%; on 71 questions, with grep’s keywords held to the question’s own words, it found 71.1% against grep’s 54.2%, or 68.4% if grep may use the answer’s words; and once the segment size was measured instead of assumed, and the archive rebuilt at 15 events a segment rather than 30, it finds 75.4%.",
     cyrillic: { "ок": "ru", "да": "ru" },
     resumeLine:
       "Event store over a 681k-message archive. Aggregates events into segments before indexing — 13.4× fewer units, 75.4% against grep’s 54.2% on 71 of its owner’s questions — served over MCP.",
@@ -350,8 +350,8 @@ export const projects: Project[] = [
       { label: "Archive", value: "681,331 messages · 487 chats", source: "counted, not sampled, before any embedding ran", ref: "Egoushka/chronicle@741dbb1:README.md#L16" },
       { label: "Noise", value: "65% under 20 characters", source: "same pass over the same archive", ref: "Egoushka/chronicle@741dbb1:README.md#L20" },
       { label: "Index", value: "13.4× fewer units", source: "685,401 events into 51,044 segments, measured on the reference deployment", ref: "Egoushka/chronicle@741dbb1:README.md#L30-31" },
-      { label: "Against grep", value: "75.4% vs 54.2%", source: "make eval, 71 questions, 2026-09-29, grep’s keywords the question’s own words, after the archive was rebuilt at 15 events a segment; chronicle CHANGELOG 0.4.0. Before the rebuild it was 71.1% (0.3.0); the first run, 37 questions, scored 48.2%, and after the fixes 63.5% against grep’s 62.8% on those 37", ref: "Egoushka/chronicle@37ea771:CHANGELOG.md#L86" },
-      { label: "Retrieval", value: "5,694 → 120–255 ms", source: "hybrid_search, measured before and after the CTE that hid the FTS index", ref: "Egoushka/chronicle@741dbb1:CLAUDE.md#L331" },
+      { label: "Against grep", value: "75.4% vs 54.2%", source: "make eval, 71 questions, 2026-09-29, grep’s keywords the question’s own words, after the archive was rebuilt at 15 events a segment; chronicle CHANGELOG 0.4.0. Before the rebuild it was 71.1% (0.3.0); the first 37-question run ended at 63.5% against grep’s 62.8%", ref: "Egoushka/chronicle@37ea771:CHANGELOG.md#L86" },
+      { label: "Retrieval", value: "5,694 → 120–255 ms", source: "hybrid_search, measured before and after the CTE that hid the FTS index; from the project notes, not re-run 2026-12-02" },
       { label: "Users", value: "1 — me", source: "counted" },
     ],
   },
@@ -363,22 +363,22 @@ export const projects: Project[] = [
     visibility: "private",
     tech: ["Python", "FastAPI", "Postgres", "Hindsight", "LiteLLM", "Docker"],
     phase:
-      "Reading, classification, grounding and the nightly sweep run on the box. apply is deliberately not scheduled and every scope ships closed, so nothing is retired without me saying so.",
-    status: "running",
+      "Parked on 2026-11-25. Hindsight now keeps only what I said, so there is no stale-claim queue to review. The containers are gone and the database is kept. Until then, apply was deliberately not scheduled and every scope shipped closed.",
+    status: "paused",
     name: "Synapse",
     lang: "Python", shape: "control plane",
     href: "",
     summary:
-      "Decides what my assistant’s memory should stop believing — 5,369 stored claims, not one of which had ever been marked wrong.",
+      "Decides what my assistant’s memory should stop believing — 5,357 stored claims, not one of which had ever been marked wrong.",
     description:
-      "A memory control plane. It stores no knowledge of its own: it governs claims held in other systems — Hindsight first — deciding which are still true, which have been superseded and which should stop being recalled, so dropping its database loses decisions rather than knowledge. The census that started it is the argument for it: 5,369 claims, every one marked valid, 97% asserted exactly once and never corroborated, 99.8% older than thirty days, in a backend that has the columns to mark a memory wrong and had never written to one. Five rules are database CHECK constraints rather than application code, because the failure this exists to fix is policy written as prose that the engine quietly ignores — identity claims are never auto-superseded, a closed scope cannot be opened by editing policy, anything a model judged waits for a human, a flagged finding never reaches a backend, and nothing is ever destroyed. One claim has been retired so far, then reversed through the UI, then re-applied, with all four events in the ledger.",
+      "A memory control plane. It stores no knowledge of its own: it governs claims held in other systems — Hindsight first — deciding which are still true, which have been superseded and which should stop being recalled, so dropping its database loses decisions rather than knowledge. The census that started it is the argument for it: 5,357 claims, every one marked valid, 97% asserted exactly once and never corroborated, 99.8% older than thirty days, in a backend that has the columns to mark a memory wrong and had never written to one. Five rules are database CHECK constraints rather than application code, because the failure this exists to fix is policy written as prose that the engine quietly ignores — identity claims are never auto-superseded, a closed scope cannot be opened by editing policy, anything a model judged waits for a human, a flagged finding never reaches a backend, and nothing is ever destroyed. While it ran, one claim was retired, then reversed through the UI, then re-applied, with all four events in the ledger.",
     resumeLine:
-      "Memory control plane in Python over 5.4k agent-memory claims: nightly classification and grounding, five invariants enforced as database constraints, every model-judged change human-gated.",
+      "Memory control plane in Python over 5.4k agent-memory claims: nightly classification and grounding while it ran, five invariants enforced as database constraints, every model-judged change human-gated.",
     topics: ["python", "architecture", "retrieval", "postgres"],
     readings: [
-      { label: "Claims governed", value: "5,369", source: "first census of the live backend, 2026-09-22" },
-      { label: "Ever marked wrong", value: "0, before this", source: "the backend’s own state column: valid=5,369" },
-      { label: "Nightly model bill", value: "$0.237 → $0.092, projected", source: "the whole nightly bill at its limits, not a measured night: a cheap classifier with a Claude Haiku second opinion; ADR 0004" },
+      { label: "Claims governed", value: "5,357", source: "first census of the live backend, 2026-09-22" },
+      { label: "Ever marked wrong", value: "0, before this", source: "the backend’s own state column: valid=5,357" },
+      { label: "Nightly model bill", value: "$0.237 → $0.092, projected, while it ran", source: "the whole nightly bill at its limits, not a measured night: a cheap classifier with a Claude Haiku second opinion; ADR 0004" },
       { label: "Applied automatically", value: "0", source: "every scope ships closed; findings wait as proposals" },
     ],
   },
@@ -386,11 +386,11 @@ export const projects: Project[] = [
     slug: "baseline",
     side: true,
     visibility: "private",
-    tech: ["Flutter", "Dart", "Drift", "SQLite", "SQLCipher", "AES-GCM", "ASP.NET Core"],
+    tech: ["Flutter", "Dart", "Drift", "SQLite"],
     phase:
-      "Encryption at rest, multi-device sync over an op-log the relay cannot read, and an Android home-screen widget all ship.",
+      "The Android home-screen widget ships. Encrypted storage and multi-device sync are written on a branch and not merged. No product change since July 2026; I use it as a notebook.",
     name: "Baseline",
-    status: "running",
+    status: "paused",
     lang: "Flutter", shape: "instrument",
     href: "",
     summary:
@@ -403,7 +403,7 @@ export const projects: Project[] = [
     readings: [
       { label: "Break", value: "7-day gap", source: "the threshold in the app's source" },
       { label: "Scale", value: "none, deliberately", source: "there is no global score to read" },
-      { label: "Tests", value: "194 passing", source: "the suite in the repo; dart analyze clean" },
+      { label: "Tests", value: "71 test cases on master", source: "counted with git grep over test( and testWidgets( on 2026-12-02; not run" },
       { label: "Users", value: "1 — me", source: "counted" },
     ],
   },
@@ -422,12 +422,12 @@ export const projects: Project[] = [
     summary:
       "Pulls Oura Ring data into a database I own, so it can be joined against everything Oura will never see.",
     description:
-      "A self-hosted health warehouse. Oura's own app will show you last night's sleep; it will never show you last night's sleep against the meetings in the calendar, the training load, the CO₂ in the bedroom or the glucose curve, because it does not have any of those. This pulls the ring's data out over OAuth into Postgres with TimescaleDB, on the same box as everything else, where SQL and Grafana can ask questions across all of it. Two processes, one database, no Kubernetes. Stages 1, 2 and 4 of 8 are done — ingestion, three dashboards the Oura app cannot draw, the calendar and tag importers that put meetings beside sleep, and an MCP server so the assistant reads the warehouse directly. Stage 3’s webhooks are skipped on purpose rather than pending: they are a latency optimisation on a pipeline that already works, and the night’s data lands mid-morning either way. What is missing is the other half of every question — the room, the chest strap, the glucose curve.",
+      "A self-hosted health warehouse. Oura's own app will show you last night's sleep; it will never show you last night's sleep against the meetings in the calendar, the training load, the CO₂ in the bedroom or the glucose curve, because it does not have any of those. This pulls the ring's data out over OAuth into Postgres with TimescaleDB, on the same box as everything else, where SQL and Grafana can ask questions across all of it. Three small services, one database, no Kubernetes. Stages 1, 2 and 4 of 8 are done — ingestion, three dashboards the Oura app cannot draw, the calendar and tag importers that put meetings beside sleep, and an MCP server so the assistant reads the warehouse directly. Stage 3’s webhooks are skipped on purpose rather than pending: they are a latency optimisation on a pipeline that already works, and the night’s data lands mid-morning either way. What is missing is the other half of every question — the room, the chest strap, the glucose curve.",
     resumeLine:
-      "Self-hosted health warehouse in .NET: OAuth ingestion of wearable data into Postgres/TimescaleDB on a single VPS, joined against calendar and environment data.",
+      "Self-hosted health warehouse in .NET: OAuth ingestion of wearable data into Postgres/TimescaleDB on a single box, joined against calendar and environment data.",
     topics: ["dotnet", "postgres", "self-hosting", "mcp"],
     readings: [
-      { label: "Stage", value: "1, 2 and 4 of 8", source: "the staged plan in the repo; 3 is skipped deliberately, 5–8 are unbuilt", ref: "Egoushka/oura-platform@9454d57:README.md#L9" },
+      { label: "Stage", value: "1, 2 and 4 of 8", source: "the staged plan in the repo (docs/guide/status.md); 3 is skipped deliberately, 5–8 are unbuilt; v0.4.0 runs on my box" },
       { label: "Storage", value: "Postgres + TimescaleDB", source: "hypertables, on the same box as the rest of the lab" },
       { label: "Read path", value: "Grafana + MCP", source: "three provisioned dashboards and an MCP server over the same database" },
       { label: "Users", value: "1 — me", source: "counted" },
@@ -439,8 +439,8 @@ export const projects: Project[] = [
     visibility: "public",
     tech: ["TypeScript", "MCP Apps", "Express", "Vite", "Postgres"],
     phase:
-      "One tool and one chart. It runs on the box beside the warehouse, reachable only over the tailnet, and Claude Desktop on my laptop is its one client.",
-    status: "building",
+      "One tool and one chart. It runs on the box beside the warehouse, reachable only over the tailnet, with no login of its own.",
+    status: "running",
     name: "Oura MCP App",
     lang: "TypeScript", shape: "MCP app",
     href: "https://github.com/Egoushka/oura-mcp-app",
@@ -472,12 +472,12 @@ export const projects: Project[] = [
     description:
       `The whole homelab as a git repository: one directory per Docker Compose stack, secrets committed as SOPS+age encrypted files with the plaintext gitignored, and Traefik at the edge deciding what the internet is allowed to reach. The point of doing it this way is falsifiable — if the box disappeared, this repository is what would rebuild it, and the only way to know that is that it has had to. It is also the reason the writing on this site exists: the deploy that shipped nothing for ${inWords(silentDays)} days was found because the state of the machine is supposed to be reconstructable from here, and for ${inWords(silentDays)} days it was not.`,
     resumeLine:
-      "Single-VPS homelab defined entirely in git: Compose stacks per service, SOPS+age encrypted secrets, Traefik edge, rebuildable from the repository.",
+      "Single-box homelab defined entirely in git: Compose stacks per service, SOPS+age encrypted secrets, Traefik edge, rebuildable from the repository.",
     topics: ["self-hosting", "infrastructure", "docker", "sops"],
     readings: [
-      { label: "Host", value: "one cx53, 32 GB", source: "the repo's own README; tailnet address, not a public one" },
+      { label: "Host", value: "one OVH RISE-3 in Warsaw, 24 cores, 64 GB", source: "homelab bootstrap/hosts/nickel.vars and the node exporter; it replaced a Hetzner VPS" },
       { label: "Secrets", value: "encrypted in git", source: "*.enc committed, plaintext gitignored — checkable in the tree" },
-      { label: "Stacks", value: "62, one directory each", source: "FACTS.md, regenerated by CI so the count cannot drift from the tree" },
+      { label: "Stacks", value: "91, one directory each", source: "the README count, generated from the stacks/ tree so it cannot drift" },
     ],
   },
   {
@@ -486,22 +486,21 @@ export const projects: Project[] = [
     visibility: "private",
     tech: ["Python", "nautilus_trader", "ccxt", "polars", "DuckDB", "Parquet"],
     phase:
-      "Phase 4 of 7, closed on 2026-09-22. Six hypotheses registered and none survived: the cross-asset book passed its in-sample gate, failed its pre-registered criterion, and added −0.021 Sharpe over holding its components. Forward paper trading ran one session before it was stopped; no live order has ever been placed.",
+      "Archived on 2026-09-23. Eight hypotheses registered and none survived: the cross-asset book passed its in-sample gate, failed its pre-registered criterion, and added −0.021 Sharpe over holding its components. Forward paper trading ran one session before it was stopped; no live order was ever sent. The hourly collector still runs.",
     status: "paused",
     name: "Trader",
     lang: "Python", shape: "backtesting",
     href: "",
     summary:
-      "A systematic crypto trading system whose result is six pre-registered hypotheses, none of which survived, and no order ever placed.",
+      "A systematic crypto trading system whose result is eight pre-registered hypotheses, none of which survived, and no order ever placed.",
     description:
-      "Trend following and funding-carry capture on crypto perpetuals, built in the order that makes the answer trustworthy rather than the order that gets to a chart fastest: hypotheses pre-registered before the data was touched, a conservative cost model every strategy has to route through, a second-source reconciliation against another exchange, and Deflated Sharpe and PBO reporting on top of walk-forward selection. The gate is that at least one candidate survives all of it. Across six hypotheses none has — the known-bad control is correctly rejected at Sharpe −0.43 and PBO 0.82, trend on an 87-symbol point-in-time basket returned +0.045, and the cross-asset book passed its in-sample gate, failed its pre-registered criterion, and added −0.021 Sharpe over holding its components. What ended the search is a measurement rather than a mood: 87 crypto perpetuals carry 1.90 independent bets between them, eighteen cross-asset ETFs carry 5.02, so a crypto-only book cannot diversify its way to an edge no matter how many symbols it holds. The search is closed, the collectors keep running, and the reopening conditions are written down. A backtest that finds an edge on the first try has usually found a bug, and the expensive version of that lesson is paid for with real money.",
+      "Trend following and funding-carry capture on crypto perpetuals, built in the order that makes the answer trustworthy rather than the order that gets to a chart fastest: hypotheses pre-registered before the data was touched, a conservative cost model every strategy has to route through, a second-source reconciliation against another exchange, and Deflated Sharpe and PBO reporting on top of walk-forward selection. The gate is that at least one candidate survives all of it. Across eight hypotheses none has — the known-bad control is correctly rejected at Sharpe −0.43 and PBO 0.82, and the cross-asset book passed its in-sample gate, failed its pre-registered criterion, and added −0.021 Sharpe over holding its components. The best strategy lost to equal-weight buy and hold, Sharpe 0.821 against 0.842, so nothing here beats holding the assets. The search is closed, the collectors keep running, and the reopening conditions are written down. A backtest that finds an edge on the first try has usually found a bug, and the expensive version of that lesson is paid for with real money.",
     resumeLine:
-      "Systematic trading research in Python: pre-registered hypotheses, conservative cost model, cross-exchange reconciliation, walk-forward with Deflated Sharpe/PBO. Six hypotheses tested, none survived, no capital ever at risk.",
+      "Systematic trading research in Python: pre-registered hypotheses, conservative cost model, cross-exchange reconciliation, walk-forward with Deflated Sharpe/PBO. Eight hypotheses tested, none survived, no capital ever at risk.",
     topics: ["python", "architecture"],
     readings: [
-      { label: "Phase", value: "4 of 7, closed", source: "the phase gates in the repo's plan, which are not skippable" },
-      { label: "Hypotheses", value: "6 registered, 0 survived", source: "the research log, which records the failures too" },
-      { label: "Effective bets", value: "1.90 of 87", source: "mean pairwise correlation across the crypto basket; 18 cross-asset ETFs give 5.02" },
+      { label: "State", value: "archived 2026-09-23", source: "the repository README" },
+      { label: "Hypotheses", value: "8 registered, 0 survived", source: "the research log, which records the failures too" },
       { label: "Capital at risk", value: "none", source: "testnet only; there are no live orders" },
     ],
   },
@@ -515,14 +514,16 @@ export const projects: Project[] = [
     lang: "Python", shape: "MCP front door",
     href: "https://github.com/Egoushka/switchboard",
     summary:
-      "Shows an agent five tools instead of hundreds, and makes every one that writes wait for a tap on my phone.",
+      "Shows an agent five tools instead of hundreds, and makes every one that writes wait for a tap on my phone. Measured: 82.9% fewer tokens on 10 recorded tasks.",
     description:
-      "One MCP front door to every tool behind my gateway. An agent connected to all of them reads hundreds of tool definitions before it reads the task; through switchboard it sees five — search, describe, read, write and more — and looks up the one it needs. Whether a tool reads or writes is decided by config, never by the tool's own description of itself: a server with no entry is all write, and a destructive hint always forces write. Every write waits for Approve or Deny from a Telegram bot that shows every argument, with zero-width and bidi characters printed as visible escapes, because an approval prompt that can hide text is not an approval. Approvals are single-use, bound to exactly the arguments shown, denied on timeout and refused when Telegram cannot be reached. Results are trimmed before the model sees them: nulls dropped, an optional JMESPath query applied, the first page capped at 6k characters.",
+      "One MCP front door to every tool behind my gateway. An agent connected to all of them reads hundreds of tool definitions before it reads the task; through switchboard it sees five meta-tools (search, describe, read, write, more) plus run(code), a code mode that chains calls in one step, and looks up the one it needs. MIT licensed, v1.1.2. Whether a tool reads or writes is decided by config, never by the tool's own description of itself: a server with no entry is all write, and a destructive hint always forces write. Every write waits for Approve or Deny from a Telegram bot that shows every argument, with zero-width and bidi characters printed as visible escapes, because an approval prompt that can hide text is not an approval. Approvals are single-use, bound to exactly the arguments shown, denied on timeout and refused when Telegram cannot be reached. Results are trimmed before the model sees them: nulls dropped, an optional JMESPath query applied, the first page capped at 6k characters.",
     topics: ["python", "mcp", "self-hosting"],
     readings: [
       { label: "Tools an agent sees", value: "5, instead of hundreds", source: "one MCP app per scope; the README" },
       { label: "Writes", value: "approved per call, single-use", source: "Telegram, 50 s default, denied on timeout or outage" },
       { label: "First page", value: "6k characters at most", source: "the result trimmer", ref: "Egoushka/switchboard@36fb488:README.md#L13" },
+      { label: "Tokens", value: "82.9% fewer, 10 recorded tasks", source: "switchboard benchmark; the scripts mirror the recorded calls, they are not live agent runs" },
+      { label: "Version, licence", value: "v1.1.2, MIT", source: "the repository release and LICENSE" },
       { label: "Users", value: "1 — me", source: "counted" },
     ],
   },
@@ -531,14 +532,14 @@ export const projects: Project[] = [
     side: true,
     visibility: "public",
     tech: ["JavaScript", "Node.js", "MCP", "Express", "zod", "Docker", "docker-socket-proxy", "SonarQube"],
-    status: "running",
+    status: "paused",
     name: "devbox-mcp",
     lang: "JavaScript", shape: "MCP server",
     href: "https://github.com/Egoushka/devbox-mcp",
     summary:
-      "Lets an assistant run a project's real test suite and a SonarQube scan without handing it a shell or the Docker socket.",
+      "Let an assistant run a project's real test suite and a SonarQube scan without handing it a shell or the Docker socket. Retired 2026-11-01: a month of gateway logs showed no tool calls.",
     description:
-      "An MCP server that runs a project's own test suite — dotnet, npm or pytest — in a throwaway container with the repository mounted read-only, and a SonarQube scan against the same checkout. The design is mostly about what it is not given. A mounted Docker socket is root on the host, so it talks to a docker-socket-proxy that allows creating and starting containers and pulling images, with exec, networks and volumes switched off. It accepts only a project name its own listing returned, which is the whole defence against a prompt-injected path. Its README says in as many words that this narrows the damage a compromised instance can do and is not a sandbox. SonarQube on the box stops after twenty idle minutes, so a scan wakes it first; a cold start measured 33 seconds.",
+      "An MCP server that runs a project's own test suite — dotnet, npm or pytest — in a throwaway container with the repository mounted read-only, and a SonarQube scan against the same checkout. The design is mostly about what it is not given. A mounted Docker socket is root on the host, so it talks to a docker-socket-proxy that allows creating and starting containers and pulling images, with exec, networks and volumes switched off. It accepts only a project name its own listing returned, which is the whole defence against a prompt-injected path. Its README says in as many words that this narrows the damage a compromised instance can do and is not a sandbox. SonarQube was set to stop after twenty idle minutes, so a scan woke it first; a cold start measured 33 seconds.",
     topics: ["mcp", "docker"],
     readings: [
       { label: "Toolchains", value: "dotnet, npm, pytest", source: "detected per project by list_projects" },
@@ -559,11 +560,11 @@ export const projects: Project[] = [
     summary:
       "Agent skills for Claude Code, OpenCode and Codex, each upstream one pinned to a commit and each showing what it costs in context.",
     description:
-      "A curated set of agent skills — my own and upstream ones I have read — that installs into Claude Code, OpenCode, Codex and anything else that reads SKILL.md. It treats skills the way a lockfile treats packages, because that is what they are: instructions and scripts handed to an agent that runs with my permissions. Every vendored skill is pinned to a commit, CI fails if it differs from upstream at that commit, plus its recorded local patch, by a single byte, and upstream changes arrive only as pull requests whose review report flags changed allowed-tools, new scripts, new URLs and edited descriptions, since a description decides when a skill fires. The catalog prints what each skill costs: all 36 together take about 3.7k tokens of every session, and seven have bodies over the 5,000-token guideline.",
+      "A curated set of agent skills — my own and upstream ones I have read — that installs into Claude Code, OpenCode, Codex and anything else that reads SKILL.md. It treats skills the way a lockfile treats packages, because that is what they are: instructions and scripts handed to an agent that runs with my permissions. Every vendored skill is pinned to a commit, CI fails if it differs from upstream at that commit, plus its recorded local patch, by a single byte, and upstream changes arrive only as pull requests whose review report flags changed allowed-tools, new scripts, new URLs and edited descriptions, since a description decides when a skill fires. The catalog prints what each skill costs: all 44 together take about 4.9k tokens of every session, and nine have bodies over the 5,000-token guideline.",
     topics: ["mcp", "python"],
     readings: [
-      { label: "Skills", value: "36", source: "the catalog the README generates from the skills themselves", ref: "Egoushka/agent-skills@84211d1:README.md#L68" },
-      { label: "Always loaded", value: "≈3.7k tokens", source: "names and descriptions, estimated at characters ÷ 4", ref: "Egoushka/agent-skills@84211d1:README.md#L68" },
+      { label: "Skills", value: "44", source: "the catalog the README generates from the skills themselves", ref: "Egoushka/agent-skills@4ee5262:README.md#L76" },
+      { label: "Always loaded", value: "≈4.9k tokens", source: "names and descriptions, estimated at characters ÷ 4", ref: "Egoushka/agent-skills@4ee5262:README.md#L76" },
       { label: "Vendored skills", value: "byte-identical to a pinned commit", source: "make verify, which CI runs" },
     ],
   },
@@ -573,7 +574,7 @@ export const projects: Project[] = [
     visibility: "public",
     tech: ["C#", ".NET 10", "ASP.NET Core", "MCP", "x402", "USDC", "xUnit"],
     phase:
-      "Runs end to end against a mock facilitator. No real payment has settled yet, not even on the test network, and only a fixed price per call exists.",
+      "Runs end to end against a mock facilitator. No real payment has settled and there has been no mainnet run; only a fixed price per call exists. Not on NuGet yet; the package id is Egoushka.X402.Mcp.",
     status: "building",
     name: "x402-mcp-dotnet",
     lang: "C#", shape: "MCP library",
@@ -586,7 +587,7 @@ export const projects: Project[] = [
     topics: ["dotnet", "mcp"],
     readings: [
       { label: "Price of the sample tool", value: "0.001 USDC a call", source: "README.md, in atomic units", ref: "Egoushka/x402-mcp-dotnet@6e758e4:README.md#L42" },
-      { label: "Tests", value: "12, in process, real signatures", source: "CI run 38043282435; the facilitator is a fake" },
+      { label: "Tests", value: "in process, real signatures", source: "the tests/ project; the facilitator is a fake; the count is not restated because the 2026-10 figure (12) is out of date" },
       { label: "Real payments settled", value: "none yet", source: "the README's Limits section" },
     ],
   },
@@ -596,7 +597,7 @@ export const projects: Project[] = [
     tech: ["C#", ".NET 10", "Roslyn source generator", "xUnit"],
     phase:
       "Works from a clean clone. Not on NuGet yet, and the sample lock came from a scripted stand-in, not a real model, so how often a real model's body differs from a hand-written one is not measured.",
-    status: "building",
+    status: "running",
     name: "implock",
     lang: "C#", shape: "source generator",
     href: "https://github.com/Egoushka/implock",
@@ -607,8 +608,8 @@ export const projects: Project[] = [
       "A partial method marked [Implement] is the spec: its signature, its XML doc comment and optional named tests. `implock generate` pipes a prompt built from it to a model command you name, refuses a body that does not parse or compile, and writes the body to implement.lock, a plain-text file you review and commit. A Roslyn source generator emits the body from the lock and never reads a model. The spec is hashed with SHA-256, so an edited spec makes its entry stale and the build fails with a diagnostic (IMPL001 to IMPL004). `implock report` compares a hand-written body with a generated one and lists the input classes where the original rejects and the generated body accepts. It has no API client, no network code and no keys.",
     topics: ["dotnet", "architecture"],
     readings: [
-      { label: "Tests", value: "97, 0 failed", source: "dotnet test on the commit", ref: "Egoushka/implock@ae87abb:README.md#L85" },
-      { label: "On NuGet", value: "not yet", source: "the README's Why and What it does sections", ref: "Egoushka/implock@ae87abb:README.md#L44" },
+      { label: "Tests", value: "97, 0 failed", source: "dotnet test on the commit", ref: "Egoushka/implock@e47a367:README.md#L85" },
+      { label: "On NuGet", value: "not yet", source: "the README's Why and What it does sections", ref: "Egoushka/implock@e47a367:README.md#L44" },
     ],
   },
   {
@@ -617,22 +618,19 @@ export const projects: Project[] = [
     visibility: "public",
     tech: ["C#", ".NET 10", "ASP.NET Core", "MCP", "SQLite", "xUnit"],
     phase:
-      "0.1.0 is tagged; the store that remembers is merged and untagged. Nothing is learned yet: no retrieval, no templates, no model rewrite, and no held-out share to tell whether a rewrite would help.",
-    status: "building",
+      "Archived on 2026-11-01 and folded into chargehand. It ran four months and never showed that a learned prompt beat a fixed one; the labels needed to promote a winner never arrived. The two fixed briefs live on as static text.",
+    status: "paused",
     name: "whetstone",
     lang: "C#", shape: "prompt enhancer",
     href: "https://github.com/Egoushka/whetstone",
     summary:
-      "A prompt enhancer meant to learn from my own past prompts; today it returns the prompt unchanged and remembers each call with the secrets taken out.",
+      "A prompt enhancer meant to learn from my own past prompts. It never got the labels to promote a winner, so I archived it.",
     description:
-      "A personal service behind two MCP tools, enhance and feedback. The idea is that a client sends a prompt before running it, gets back a better one built from my own earlier prompts that went well, and reports afterwards what happened, so the outcome is what it learns from. That is the plan, not the state. Today enhance answers with the same prompt every time, and says so in its reason field. What exists is the contract, a server over stdio and HTTP that returns the original prompt if the enhancer is late or fails, and a SQLite store, one file per user. Each call is stored with secret-shaped text replaced before anything is written, and export and forget are terminal commands rather than tools, so an agent with whetstone in its tool list cannot read or delete the store. The redactor matches patterns, so a secret written in words survives it, and so does an unlabelled 40-character hex string that reads as a git sha. The bar for the store is a week of my own use with a clean gitleaks pass over the export; that week is not recorded yet.",
+      "A personal service behind two MCP tools, enhance and feedback. The idea is that a client sends a prompt before running it, gets back a better one built from my own earlier prompts that went well, and reports afterwards what happened, so the outcome is what it learns from. That was the plan, not the state: enhance answered with the same prompt every time and said so in its reason field. What exists is the contract, a server over stdio and HTTP that returns the original prompt if the enhancer is late or fails, and a SQLite store, one file per user. Each call is stored with secret-shaped text replaced before anything is written, and export and forget are terminal commands rather than tools, so an agent with whetstone in its tool list cannot read or delete the store. The redactor matches patterns, so a secret written in words survives it, and so does an unlabelled 40-character hex string that reads as a git sha. The bar for the store is a week of my own use with a clean gitleaks pass over the export; that week is not recorded yet.",
     resumeLine:
-      "Prompt enhancer behind two MCP tools in .NET 10: per-user SQLite store with secrets redacted before the write, export and delete as terminal-only commands; pass-through so far, no learning yet.",
+      "Prompt enhancer behind two MCP tools in .NET 10: per-user SQLite store with secrets redacted before the write, export and delete as terminal-only commands; pass-through, no learning; archived.",
     topics: ["dotnet", "mcp"],
     readings: [
-      { label: "Releases", value: "0.1.0, the only tag", source: "git tags and CHANGELOG.md; the memory store is listed under Unreleased", ref: "Egoushka/whetstone@d25757f:CHANGELOG.md#L16" },
-      { label: "Redactor corpus", value: "31 secret shapes, 20 look-alikes", source: "CHANGELOG.md; the look-alikes must be kept, not redacted", ref: "Egoushka/whetstone@d25757f:CHANGELOG.md#L11" },
-      { label: "Decisions", value: "3 ADRs", source: "docs/adr, 0001 to 0003" },
     ],
   },
   {
@@ -641,7 +639,7 @@ export const projects: Project[] = [
     visibility: "private",
     tech: ["C#", ".NET 10", "ASP.NET Core", "MCP", "PostgreSQL", "Dapper", "Loki", "ntfy", "Testcontainers", "xUnit", "Docker", "GitHub Actions"],
     phase:
-      "v1, merged 2026-10-05 and not deployed. Nothing has run against the real router, NetFlow or Wakapi output, and the week of spot checks that decides whether it works has not started. Away-from-home context does not exist, so leaving the house at night with the phone reads as dozing off.",
+      "v0.1.5, running on my homelab since 2026-11-01. It has run against the real router, NetFlow and Wakapi output, and early checks found and fixed misses; the week of spot checks is not signed off. Away-from-home context does not exist, so leaving the house at night with the phone reads as dozing off.",
     status: "building",
     name: "senses",
     lang: "C#", shape: "perception layer",
@@ -649,16 +647,16 @@ export const projects: Project[] = [
     summary:
       "Turns the router, network flow records, coding heartbeats and a sleep ring into four named states, each with the evidence it was decided on.",
     description:
-      "A perception layer for my AI. The AI never sees a raw signal, only a state: home, on a call, in deep work or asleep, with a confidence and the short facts it rests on. Home is one of my devices in the router’s Wi-Fi registration table. A call is a two-way UDP flow of at least 30 kbit/s each way for a one-minute NetFlow bucket, which a download or a stream does not produce. Deep work is Wakapi heartbeats in 20 of the last 25 minutes with no call. Asleep is a night-time guess — home, the phone under 5 kB a minute for twenty minutes, no coding, no call — which the Oura ring replaces with its own bounds once it syncs. A sense that goes down makes its states unknown rather than closing them, because a missing signal is not evidence that I left. Any MCP client can ask what is true now or what happened over a range, and every change is published to ntfy. It has not been deployed. Every fixture is synthetic, written from documentation, and I have not yet checked whether NetFlow carries my LAN addresses or post-NAT ones; if it is the latter, calls will read as inactive.",
+      "A perception layer for my AI. The AI never sees a raw signal, only a state: home, on a call, in deep work or asleep, with a confidence and the short facts it rests on. Home is one of my devices in the router’s Wi-Fi registration table. A call is a two-way UDP flow of at least 30 kbit/s each way for a one-minute NetFlow bucket, which a download or a stream does not produce. Deep work is Wakapi heartbeats in 20 of the last 25 minutes with no call. Asleep is a night-time guess — home, the phone under 5 kB a minute for twenty minutes, no coding, no call — which the Oura ring replaces with its own bounds once it syncs. A sense that goes down makes its states unknown rather than closing them, because a missing signal is not evidence that I left. Any MCP client can ask what is true now or what happened over a range, and every change is published to ntfy. It has run on my homelab since 1 November. The first fixtures were synthetic, written from documentation; a NetFlow LAN-export action was added after a format bug showed up on real output.",
     resumeLine:
-      "Perception layer in .NET 10: router, NetFlow, Wakapi and Oura signals reduced to four evidenced states, served over MCP and ntfy; 65 tests, not yet deployed.",
+      "Perception layer in .NET 10: router, NetFlow, Wakapi and Oura signals reduced to four evidenced states, served over MCP and ntfy; 232 test methods, running on my homelab.",
     topics: ["dotnet", "mcp", "postgres", "self-hosting"],
     readings: [
       { label: "States", value: "4", source: "home, on_call, deep_work, asleep; the States table in README.md" },
-      { label: "Tests", value: "65 passing", source: "docs/HANDOFF.md, written after the review fixes; the suite needs Docker for a Postgres container, so it was not rerun for this entry" },
+      { label: "Tests", value: "232 test methods", source: "counted with git grep for Fact and Theory on origin/main, 2026-12-02; not run" },
       { label: "Review", value: "6 important findings, all fixed", source: "docs/HANDOFF.md: a model review of the whole branch, no critical findings; each fix written test-first" },
-      { label: "Success bar", value: "9 of 10 spot checks over a week", source: "docs/specs/2026-10-05-senses-design.md; not measured yet" },
-      { label: "Deployed", value: "no", source: "docs/HANDOFF.md, and no stack for it in the deploy repository on 2026-10-05" },
+      { label: "Success bar", value: "9 of 10 spot checks over a week", source: "docs/specs/2026-10-05-senses-design.md; the week is not signed off" },
+      { label: "Deployed", value: "yes, since 1 November", source: "stacks/senses in the homelab repository, image 0.1.5" },
       { label: "Users", value: "1 — me", source: "counted" },
     ],
   },
@@ -668,8 +666,8 @@ export const projects: Project[] = [
     visibility: "private",
     tech: ["TypeScript", "Node.js 26", "AG-UI", "MCP", "Biome", "node:test", "Docker", "GitHub Actions"],
     phase:
-      "0.7.0 of a roadmap to 1.0. Corrections become rules and a request can become a brief for a draft pull request, but no real dev run has happened and the month-6 blind test has no result. Exporting rules to my other agents, Telegram, approvals and grants, and anything proactive do not exist; the Python 0.1 bot still runs until Telegram is rebuilt.",
-    status: "building",
+      "0.8.0-rc.11, last release 2026-11-01. I stopped using it on 2026-11-25 and retired its stacks the next day; kiwi took its place and is porting the audit log and rules. Corrections became rules and a request could become a brief for a draft pull request, but no real dev run happened and the month-6 blind test will not run here. Exporting rules to my other agents, Telegram and anything proactive do not exist; approvals exist only as a tap in the web app.",
+    status: "paused",
     name: "JARVIS",
     lang: "TypeScript", shape: "assistant",
     href: "",
@@ -678,14 +676,14 @@ export const projects: Project[] = [
     description:
       "A personal assistant built to test one claim: that an assistant shaped by how its owner corrects it beats a plain one with the same memory tools. The claim has a kill test written down before the code — a blind A/B of 60 trials against a control arm, 37 wins to pass, at month 6 — so the project can fail on a date it cannot move. What exists is the harness around that claim. Its own agent loop runs any model behind an OpenAI-compatible proxy, with my MCP tools loaded on demand. Every run has a cost read from the proxy, a budget that stops the loop, and a hash-chained audit log, and every reply can say why it said what it said. Memory is recalled at the start of a run and written only through a reviewed path. A mark or veto on any reply is stored as evidence and a model distils it into a rule, a step I measured before trusting: 20 of 20 outputs accepted on 20 corrections against a bar of 16, where the cheaper model scored 19 and its one miss turned a one-off request into a standing rule. 0.7 lets it write a task brief and hand it to chargehand, which opens a draft pull request. JARVIS holds no write tool and never merges. That path is not proven: the sessions that would run a brief are switched off, so no real dev run exists, and no A/B result does either.",
     resumeLine:
-      "Personal AI harness in TypeScript: cost-capped, hash-chain-audited runs, reviewed memory, corrections distilled into rules; 310 tests, with a pre-registered month-6 blind test as the kill criterion.",
+      "Personal AI harness in TypeScript: cost-capped, hash-chain-audited runs, reviewed memory, corrections distilled into rules; 310 tests at v0.7.0, with a pre-registered month-6 blind test as the kill criterion.",
     topics: ["typescript", "mcp", "architecture"],
     readings: [
-      { label: "Releases", value: "8 tagged, v0.1.0 → v0.7.0", source: "git tags: one on 2026-09-28, seven on 4 and 5 October" },
-      { label: "Tests", value: "310 passing", source: "node --test on origin/main at v0.7.0, rerun 2026-10-05" },
+      { label: "Releases", value: "19 tagged, v0.1.0 → v0.8.0-rc.11", source: "git tags, 2026-09-28 to 2026-11-01" },
+      { label: "Tests", value: "310 passing at v0.7.0", source: "node --test on origin/main at v0.7.0, rerun 2026-10-05; not rerun since" },
       { label: "Rule extractor", value: "20 of 20 accepted, bar 16", source: "docs/research/2026-10-05-rule-extractor.md: first prompt, run once; 10 of the 20 corrections invented, 4 meant to be rejected. The cheaper model scored 19" },
       { label: "Recall", value: "10 of 10, bar 8", source: "CHANGELOG.md 0.5.0, scored on the deploy; the questions were drafted from the stored facts, so this shows recall works, not how it does on new wording" },
-      { label: "Blind test", value: "60 trials, 37 wins to pass", source: "docs/JARVIS_Context.md, kill criteria; no result exists" },
+      { label: "Blind test", value: "60 trials, 37 wins to pass", source: "docs/JARVIS_Context.md, kill criteria; no result exists, and none will: the project is retired" },
       { label: "Real dev runs", value: "0", source: "CHANGELOG.md 0.7.0: “Not checked: a real dev run”" },
       { label: "Users", value: "1 — me", source: "counted" },
     ],
@@ -696,7 +694,7 @@ export const projects: Project[] = [
     visibility: "private",
     tech: ["C#", ".NET 10", "ASP.NET Core", "Razor Pages", "htmx", "SQLite", "JSON Schema", "chargehand", "GitHub API", "Docker", "xUnit"],
     phase:
-      "Phase 3 (v0) of a roadmap that runs to phase 5, and its exit is not met: generate, review and publish are built, but no proposal has been approved or applied as a pull request. The website, signal collectors and LinkedIn do not exist, and the claim check is a word-overlap heuristic whose false rejects I have not measured.",
+      "Phase 5 of 5, channels, in progress; the phase 3 and 4 exits are recorded as met. It has drafted and published my GitHub README and website posts through the review queue, and runs on my homelab, tailnet only. Website posts and signal collectors are built, LinkedIn is assisted only, and no channel post has gone out yet.",
     status: "building",
     name: "Plainsight",
     lang: "C#", shape: "content engine",
@@ -704,16 +702,15 @@ export const projects: Project[] = [
     summary:
       "Drafts my public profile from facts I can cite, and rejects any sentence whose claim it cannot trace to one.",
     description:
-      "A self-hosted service that keeps my public presence consistent and turns real work into drafts, with nothing reaching a platform without my approval. It reads a versioned identity file in which each fact carries its evidence, a visibility level and a last-verified date; private facts are dropped before a prompt is built and refused again at the model port. The model returns claims, each citing a fact id, and the engine assembles the text itself. A deterministic lint and a claim check then run: a number has to appear in the cited fact, and so do enough of the claim’s words. Failing drafts are queued anyway, with the findings shown. The first real run showed the check working and the prompt failing: the model merged eleven facts into three claims citing one id each, all three were rejected at 18% to 31% word overlap, and after a prompt rule of one fact per claim four of four were supported. The result is a diff in a review queue, a CLI or a web page, that I approve, edit or reject; approval opens a pull request on the profile README between marker comments, or sets the bio. Platforms whose terms forbid automation are never driven by a browser bot. They get a copy-paste checklist instead. It has published nothing yet.",
+      "A self-hosted service that keeps my public presence consistent and turns real work into drafts, with nothing reaching a platform without my approval. It reads a versioned identity file in which each fact carries its evidence, a visibility level and a last-verified date; private facts are dropped before a prompt is built and refused again at the model port. The model returns claims, each citing a fact id, and the engine assembles the text itself. A deterministic lint and a claim check then run: a number has to appear in the cited fact, and so do enough of the claim’s words. Failing drafts are queued anyway, with the findings shown. The first real run showed the check working and the prompt failing: the model merged eleven facts into three claims citing one id each, all three were rejected at 18% to 31% word overlap, and after a prompt rule of one fact per claim four of four were supported. The result is a diff in a review queue, a CLI or a web page, that I approve, edit or reject; approval opens a pull request on the profile README between marker comments, or sets the bio. Platforms whose terms forbid automation are never driven by a browser bot. They get a copy-paste checklist instead. It has published my profile README and website posts through the review queue; channel posts have not started.",
     resumeLine:
-      "Self-hosted content engine in .NET 10: drafts from a visibility-filtered identity file, a deterministic claim check against cited facts, a review queue, GitHub publishers; 169 tests, nothing published yet.",
+      "Self-hosted content engine in .NET 10: drafts from a visibility-filtered identity file, a deterministic claim check against cited facts, a review queue, GitHub publishers; 581 test methods, no channel post yet.",
     topics: ["dotnet", "architecture", "aspnet"],
     readings: [
-      { label: "Tests", value: "169 passing", source: "dotnet test across six test projects, 2026-10-05" },
+      { label: "Tests", value: "581 test methods", source: "counted with git grep over the 8 test directories, 2026-12-02; not run" },
       { label: "First real run", value: "3 of 3 claims rejected, then 4 of 4 supported", source: "CHANGELOG.md, Unreleased: README intro from 11 facts, before and after the one-fact-per-claim prompt rule" },
       { label: "Spend cap", value: "USD 0.05 per draft", source: "docs/demo-v0.md; generate announces it before any model call" },
-      { label: "Decisions", value: "15 ADRs, 3 still proposed", source: "docs/adr, 0000 to 0014, counted by status line" },
-      { label: "Proposals published", value: "0", source: "the run log in docs/demo-v0.md is empty" },
+      { label: "Decisions", value: "26 ADRs, all accepted", source: "docs/adr, 0000 to 0025, counted by status line, 2026-12-02" },
       { label: "Users", value: "1 — me", source: "counted" },
     ],
   },
@@ -723,7 +720,7 @@ export const projects: Project[] = [
     visibility: "public",
     tech: ["C#", ".NET 10", "ASP.NET Core", "Postgres", "Dapper", "DbUp", "ONNX Runtime", "Silero VAD", "MCP", "Docker", "Kotlin", "xUnit", "Testcontainers"],
     phase:
-      "Server 0.19.0 and app 0.15.0, before 1.0. Capture, transcription, summaries, search, webhooks and MCP run. The week of wear with the official app uninstalled has not been verified, there are no live transcripts, and the app installs from a GitHub APK, not from F-Droid.",
+      "Server 0.36 and app 0.26, before 1.0. Capture, transcription, summaries, search, webhooks and MCP run. The week of wear with the official app uninstalled has not been verified, there are no live transcripts, and the app installs from a GitHub APK or Obtainium, not from F-Droid.",
     status: "building",
     name: "Nytka",
     lang: "C#", shape: "audio warehouse",
@@ -731,15 +728,15 @@ export const projects: Project[] = [
     summary:
       "Keeps an Omi pendant's recordings, transcripts and summaries on a server I run, instead of in the vendor's cloud.",
     description:
-      "A self-hosted server and an Android app for the Omi AI necklace. The app takes the pendant's audio over Bluetooth, queues it on the phone and uploads it; the server drops silence, sends the speech to a transcription endpoint I choose, groups it into conversations by capture time and, with a language model I choose, writes titles, summaries, tasks and memories. Search, webhooks and a read-only MCP endpoint sit on top, so an assistant can read the conversations directly. The choice that shaped it is that times are capture times: the pendant stops sending in silence and Bluetooth drops frames, so a sample index never converts to a time by dividing by the sample rate. What is missing is the proof. A week of wear with the official app uninstalled and no lost audio is the milestone, the server has a coverage report to measure it, and the Bluetooth and sync fixes behind it are not yet verified. Live transcripts, F-Droid and a 1.0 release do not exist.",
+      "A self-hosted server and an Android app for the Omi AI necklace. The app takes the pendant's audio over Bluetooth, queues it on the phone and uploads it; the server drops silence, sends the speech to a transcription endpoint I choose, groups it into conversations by capture time and, with a language model I choose, writes titles, summaries, tasks and memories. Search, webhooks and an MCP endpoint, mostly read-only, sit on top, so an assistant can read the conversations directly. The choice that shaped it is that times are capture times: the pendant stops sending in silence and Bluetooth drops frames, so a sample index never converts to a time by dividing by the sample rate. What is missing is the proof. A week of wear with the official app uninstalled and no lost audio is the milestone, the server has a coverage report to measure it, and the Bluetooth and sync fixes behind it are not yet verified. Live transcripts, F-Droid and a 1.0 release do not exist.",
     resumeLine:
-      "Self-hosted server for the Omi AI necklace in .NET 10 and Postgres: audio to transcripts, summaries and search on my own box, with a read-only MCP endpoint; Android app in Kotlin.",
+      "Self-hosted server for the Omi AI necklace in .NET 10 and Postgres: audio to transcripts, summaries and search on my own box, with an MCP endpoint, mostly read-only; Android app in Kotlin.",
     topics: ["dotnet", "aspnet", "postgres", "self-hosting", "mcp", "docker"],
     readings: [
-      { label: "Releases", value: "0.1.0 → 0.19.0 server, 0.15.0 app", source: "git tags and CHANGELOG.md of each repository, 2026-09-29 to 10-05" },
+      { label: "Releases", value: "0.1.0 → 0.36.10 server, 0.26.5 app", source: "git tags of each repository, read 2026-12-02" },
       { label: "Audio kept", value: "14 days", source: "default of Nytka__Audio__RetentionDays; silence is dropped at once", ref: "nytka-app/server@8984e36:.env.example#L46" },
-      { label: "MCP tools", value: "11, all read-only", source: "the tools under src/Nytka.Server/Mcp and the README table" },
-      { label: "Tests", value: "1,074 Fact and Theory methods", source: "counted with git grep over tests/ at 8984e36" },
+      { label: "MCP tools", value: "22: 19 read, 3 write behind an admin token", source: "the server README table; its ROADMAP counts 16, so the number is the README’s" },
+      { label: "Tests", value: "1,897 Fact and Theory methods", source: "counted with git grep over tests/ on origin/main, 2026-12-02; not run" },
       { label: "Users", value: "1 — me", source: "counted" },
     ],
   },
@@ -749,8 +746,8 @@ export const projects: Project[] = [
     visibility: "private",
     tech: ["Python", "FastAPI", "python-stdnum", "Docker"],
     phase:
-      "v0. The five identifier types and the address joining work; names are untouched, and the better model measured for them will not load in the upstream image.",
-    status: "building",
+      "v0, parked since 2026-09. The five identifier types and the address joining work, and 13 more were added for the Slavic-language states; names are untouched, and the better model measured for them will not load in the upstream image. The upstream, PasteGuard, is being replaced by my own guard in the gateway.",
+    status: "paused",
     name: "Oberih",
     lang: "Python", shape: "detector",
     href: "",
@@ -763,9 +760,8 @@ export const projects: Project[] = [
       "Cyrillic-aware PII detector in Python over PasteGuard: checksum-validated UA/RU identifiers and address assembly, F1 0.773 → 0.890 on a 159-case set.",
     topics: ["python"],
     readings: [
-      { label: "Accuracy", value: "F1 0.773 → 0.890", source: "159-case uk/ru set, run against the production upstream" },
+      { label: "Accuracy", value: "F1 0.773 → 0.890", source: "159-case uk/ru set, run against PasteGuard 0.9.3 in 2026-09; eval/RESULTS.md" },
       { label: "What upstream finds", value: "0 of 36 identifiers", source: "same run; five UA/RU types, none emitted" },
-      { label: "Characters masked", value: "80.6% → 91.2%", source: "same run" },
       { label: "On upstream failure", value: "503, never an empty result", source: "the health rule in the service" },
     ],
   },
@@ -1101,7 +1097,7 @@ export type StackItem = {
 };
 
 /** Bump this when the stack below actually changes. Prints on /about/. */
-export const usesUpdated = "2026-09";
+export const usesUpdated = "2026-12";
 
 /**
  * What I actually run, on /skills/.
@@ -1124,7 +1120,7 @@ export const uses: { group: string; items: StackItem[] }[] = [
   {
     group: "The box",
     items: [
-      { name: "Hetzner VPS", topic: "hetzner", href: "https://www.hetzner.com/cloud", desc: "One cx53 in Nuremberg, 32 GB. Everything below runs on it." },
+      { name: "OVH dedicated server", topic: "hetzner", href: "https://www.ovhcloud.com/en/bare-metal/rise/", desc: "One RISE-3 in Warsaw, called nickel. Most stacks below run on it; it replaced a Hetzner VPS in Nuremberg." },
       { name: "Traefik", href: "https://traefik.io/traefik/", desc: "The public edge. It decides what the internet is allowed to reach." },
       { name: "Caddy", topic: "caddy", href: "https://caddyserver.com", desc: "Behind Traefik, serving this page as plain files." },
       { name: "Tailscale + Headscale", topic: "tailscale", href: "https://headscale.net", desc: "Self-hosted control plane for a private mesh, and the only way in for administration. Public SSH takes only deploy keys that can do nothing but rsync into this site." },
@@ -1156,7 +1152,7 @@ export const uses: { group: string; items: StackItem[] }[] = [
  * justify its own freshness, and nothing here expires in public (ADR 0002).
  */
 export const now = {
-  updated: "2026-09-29",
+  updated: "2026-12-02",
   items: [
     {
       label: "Work",
@@ -1168,7 +1164,7 @@ export const now = {
     },
     {
       label: "Homelab",
-      text: "One Hetzner box, every service defined in git, rebuildable from nothing.",
+      text: "One dedicated box in Warsaw, every service defined in git, rebuildable from nothing.",
     },
     {
       label: "Writing",

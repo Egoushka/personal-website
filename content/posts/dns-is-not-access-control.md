@@ -92,6 +92,6 @@ What I got wrong was treating a **naming** decision as an **access** decision. D
 
 I'd internalised "these are on the tailnet" as a property of the services. It was a property of *how I reached them*. Those are not the same sentence, and the gap between them was four services and a `curl` flag.
 
-I run this lab [on a single VPS](/writing/homelab/) specifically to make mistakes like this somewhere the only person who gets paged is me. That worked exactly as intended. But on 28 and 29 July 2026 it was the second time in two days that the interesting bug was [a working thing that was never doing what I assumed](/writing/silent-deploys/), and I only found it because I went looking for something else entirely.
+I run this lab [on a single box](/writing/homelab/) specifically to make mistakes like this somewhere the only person who gets paged is me. That worked exactly as intended. But on 28 and 29 July 2026 it was the second time in two days that the interesting bug was [a working thing that was never doing what I assumed](/writing/silent-deploys/), and I only found it because I went looking for something else entirely.
 
 I'm starting to think that's not a coincidence. The bugs that survive are the ones your habits can't reach.
