@@ -55,7 +55,7 @@ export default function About() {
                 under load.
               </p>
               <p>
-                Outside work I run one VPS like a production environment, because it
+                Outside work I run one dedicated box like a production environment, because it
                 is the cheapest place I know to break things that are only mine. Most
                 of <Link className="link" prefetch={false} href="/writing/">the writing</Link> comes out of it.
               </p>

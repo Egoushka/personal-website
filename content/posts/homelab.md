@@ -1,14 +1,14 @@
 ---
-title: "Running a homelab on one VPS"
+title: "Running a homelab on one box"
 date: "2026-06-06"
-description: "Tailscale, Traefik, Vaultwarden and GitOps on a single Hetzner box — how my homelab is wired together."
+description: "Tailscale, Traefik, Vaultwarden and GitOps on a single box — how my homelab is wired together."
 kind: build
 project: "homelab-gitops"
 topics: ["infrastructure", "self-hosting"]
-searchTitle: "Homelab on one VPS: Headscale, Traefik, SOPS and GitOps"
+searchTitle: "Homelab on one box: Headscale, Traefik, SOPS and GitOps"
 ---
 
-My homelab is one Hetzner VPS in Nuremberg. No rack, no Raspberry Pi cluster — just a single Ubuntu box I run like a tiny production environment. The goal was never to save money. It was to learn infrastructure the way you only learn it when you're the one who gets paged.
+My homelab is one dedicated server in Warsaw (it started as a Hetzner VPS in Nuremberg and moved in late 2026). No rack, no Raspberry Pi cluster — just a single Ubuntu box I run like a tiny production environment. The goal was never to save money. It was to learn infrastructure the way you only learn it when you're the one who gets paged.
 
 ## The constraints I gave myself
 
@@ -18,7 +18,7 @@ My homelab is one Hetzner VPS in Nuremberg. No rack, no Raspberry Pi cluster —
 
 ## The networking layer
 
-Connectivity runs over **Tailscale**, but with a **self-hosted Headscale** control plane instead of the SaaS. That gives me a private mesh between my devices and the VPS, with `MagicDNS` and a stable internal address space. DNS on the tailnet is handled by **AdGuard Home**, which also filters ads and trackers network-wide.
+Connectivity runs over **Tailscale**, but with a **self-hosted Headscale** control plane instead of the SaaS. That gives me a private mesh between my devices and the box, with `MagicDNS` and a stable internal address space. DNS on the tailnet is handled by **AdGuard Home**, which also filters ads and trackers network-wide.
 
 ## The edge
 

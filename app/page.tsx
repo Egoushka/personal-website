@@ -163,7 +163,7 @@ export default function Home() {
             ))}
           </ul>
           <div className="pn-foot">
-            <span>checker: 0 runs, not deployed</span>
+            <span>Levelset: public repo, not deployed</span>
             <span>hand-recorded, not live</span>
           </div>
         </section>

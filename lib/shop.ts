@@ -9,8 +9,8 @@
  */
 
 /** When the figures below were read. */
-export const READ_AT = "2026-11-11T01:58:08Z";
-export const READ_DATE = "2026-11-11";
+export const READ_AT = "2026-12-02T02:55:00Z";
+export const READ_DATE = "2026-12-02";
 
 export type ProductState = "coming" | "building" | "rebuilding";
 
@@ -34,39 +34,39 @@ export const PRODUCTS: Product[] = [
     id: "checker",
     name: "Agent-ready checker",
     host: "check.hrabovskyi.online",
-    state: "coming",
-    usage: "0 checks run · not deployed",
+    state: "building",
+    usage: "Public repo (Levelset) · not deployed",
     free: "Web check, GitHub Action",
     paid: "API, pay per call over x402 · price not set",
-    body: "Paste an address and see which agent doors the site has open, which are missing, and what each one would take. Runs as a web page, as a GitHub Action on every deploy, and as an API an agent can call and pay for per check.",
+    body: "Paste an address and see which agent doors the site has open, which are missing, and what each one would take. The code is public as Levelset: a web page, an API, an MCP tool and a GitHub Action. No hosted version yet.",
     last: null,
-    key: { label: "Where it will live", href: "https://check.hrabovskyi.online" },
+    key: { label: "Open", href: "https://github.com/Egoushka/levelset" },
   },
   {
     id: "webmcp",
     name: "WebMCP for ASP.NET and Blazor",
     host: "NuGet library",
-    state: "coming",
-    usage: "0 installs · not published",
+    state: "building",
+    usage: "0 installs · public preview, not on NuGet",
     free: "The whole library",
     paid: "nothing paid planned",
-    body: "Mark a page action or a minimal-API endpoint and it shows up as a WebMCP tool the visitor's agent can call, with the schema generated from your C# types.",
+    body: "Mark a C# method and it shows up as a WebMCP tool the visitor's agent can call, with the schema generated from your C# types. The code is public as handrail, a preview.",
     last: null,
-    key: { label: "Where it will live", href: "/shop/#webmcp" },
+    key: { label: "Open", href: "https://github.com/Egoushka/handrail" },
   },
   {
     id: "chargehand",
     name: "chargehand hosted",
     host: "chargehand.hrabovskyi.online",
     state: "coming",
-    usage: "1 user (me) · v0.19.19 self-hosted",
-    free: "Self-hosted, source available",
+    usage: "1 user (me) · v0.19.38 self-hosted",
+    free: "Self-hosted, source available (FSL-1.1-ALv2)",
     paid: "Hosted runs · price not set",
     body: "The orchestrator runs today from the CLI, over HTTP and over MCP. Hosted means the runners, sandboxes and model routing run on my box instead of yours.",
     last: {
-      label: "chargehand/commit/a167640 chore: relicense versions after v0.19.19 to FSL-1.1-ALv2",
-      href: commitUrl("chargehand", "a167640"),
-      at: "2026-11-11T02:02:03Z",
+      label: "chargehand/commit/94898a7 ci: pin CodeQL actions to one version, retry the NuGet push, add Dependabot cooldown",
+      href: commitUrl("chargehand", "94898a7"),
+      at: "2026-12-02T01:30:35Z",
     },
     key: { label: "Where it will live", href: "https://chargehand.hrabovskyi.online" },
   },
@@ -80,9 +80,9 @@ export const PRODUCTS: Product[] = [
     paid: "nothing paid planned",
     body: "Middleware for paid MCP tool calls over HTTP 402. Settlement happens only after the tool succeeds. Conformance runs in CI against x402-conformance-svm 1.6.0.",
     last: {
-      label: "x402-mcp-dotnet/commit/6a0731a ci: run x402-conformance-svm 1.6.0 against the sample server",
-      href: commitUrl("x402-mcp-dotnet", "6a0731a"),
-      at: "2026-11-02T11:09:24Z",
+      label: "x402-mcp-dotnet/commit/147cb80 ci: keep skipping owner PRs in agent-checks",
+      href: commitUrl("x402-mcp-dotnet", "147cb80"),
+      at: "2026-12-02T01:03:20Z",
     },
     key: { label: "Open", href: "/projects/x402-mcp-dotnet/" },
   },
@@ -91,7 +91,7 @@ export const PRODUCTS: Product[] = [
     name: "touchstone",
     host: "touchstone.hrabovskyi.online",
     state: "coming",
-    usage: "0 users · no public repo yet",
+    usage: "0 users · private repo, research stage",
     free: "Core checks, locally",
     paid: "Large schemas, CI reports · price not set",
     body: "A migration that compiles can still answer differently: trailing spaces, collation, rounding, NULL ordering. touchstone replays your queries on both and lists every row that changed.",
@@ -103,14 +103,14 @@ export const PRODUCTS: Product[] = [
     name: "Attest",
     host: "nuget.org/packages/Attest",
     state: "rebuilding",
-    usage: "660 NuGet downloads · v1.2.1",
+    usage: "769 NuGet downloads · v1.2.1",
     free: "The whole library",
     paid: "free, by design",
     body: "A fork of CountryValidator with 197 of its defects fixed. 1.2.1 is on NuGet and works; the next version is being rebuilt from the rules up.",
     last: {
-      label: "attest/commit/6bbffbe ci: fix zizmor findings, add zizmor config",
-      href: commitUrl("attest", "6bbffbe"),
-      at: "2026-10-29T14:16:06Z",
+      label: "attest/commit/57fabd3 ci: call the shared reusables (Egoushka/ci@v1)",
+      href: commitUrl("attest", "57fabd3"),
+      at: "2026-12-02T00:49:08Z",
     },
     key: { label: "Open", href: "https://www.nuget.org/packages/Attest" },
   },
@@ -124,9 +124,9 @@ export const PRODUCTS: Product[] = [
     paid: "nothing paid planned",
     body: "Self-hosted: OAuth ingestion into Postgres with TimescaleDB, three Grafana dashboards the Oura app cannot draw, and an MCP server over the warehouse.",
     last: {
-      label: "oura-platform/commit/1c08844 docs(publish): describe the tag@digest pin the homelab uses",
-      href: commitUrl("oura-platform", "1c08844"),
-      at: "2026-11-06T14:10:48Z",
+      label: "oura-platform/commit/108b81c ci: call the shared reusables (Egoushka/ci@v1)",
+      href: commitUrl("oura-platform", "108b81c"),
+      at: "2026-12-02T00:55:01Z",
     },
     key: { label: "Open", href: "/projects/oura-platform/" },
   },
@@ -140,7 +140,7 @@ export const STATE_COUNTS = {
 export const STATE_NOTE = `${STATE_COUNTS.rebuilding} rebuilding, ${STATE_COUNTS.building} building, ${STATE_COUNTS.coming} coming`;
 
 /** The box's figures as last read, shown until /status.json answers or when it cannot. */
-export const BOX_FALLBACK = { generated: READ_AT, containers: 133, unhealthy: 0, uptimeDays: 0 };
+export const BOX_FALLBACK = { generated: READ_AT, containers: 177, unhealthy: 1, uptimeDays: 0 };
 
 /** Coding time as last read; the file does not state a period, so none is claimed. */
 export const CODING_FALLBACK = {
@@ -156,22 +156,21 @@ export const CODING_FALLBACK = {
   ],
 };
 
-export const ATTEST_FALLBACK = { version: "1.2.1", downloads: 660 };
+export const ATTEST_FALLBACK = { version: "1.2.1", downloads: 769 };
 
 /** GitHub, read by hand on READ_DATE. */
-export const CHARGEHAND = { prs: 857, version: "0.19.19" };
+export const CHARGEHAND = { prs: 787, version: "0.19.38" };
 
 export type FeedItem = { repo: string; sha: string; message: string; at: string };
 
 /** Public commits, newest first, read on READ_DATE. */
 export const FEED: FeedItem[] = [
-  { repo: "chargehand", sha: "a167640", message: "chore: relicense versions after v0.19.19 to FSL-1.1-ALv2", at: "2026-11-11T02:02:03Z" },
-  { repo: "chargehand", sha: "036b34f", message: "feat(runners): preflight the session images against each runner's allowlist", at: "2026-11-11T01:50:31Z" },
-  { repo: "chargehand", sha: "4fafc13", message: "feat(handover): refuse junk branches and rename WIP commits before the push", at: "2026-11-11T01:50:14Z" },
-  { repo: "chargehand", sha: "7042271", message: "fix(runners): let a routed session's container get CLAUDE_CODE_SUBAGENT_MODEL", at: "2026-11-11T01:17:00Z" },
-  { repo: "chargehand", sha: "4f610eb", message: "chore(main): release 0.19.19", at: "2026-11-10T21:48:00Z" },
-  { repo: "chargehand", sha: "3054a0d", message: "feat(console): subscription windows on the cockpit", at: "2026-11-10T21:16:00Z" },
-  { repo: "oura-platform", sha: "1c08844", message: "docs(publish): describe the tag@digest pin the homelab uses", at: "2026-11-06T14:10:48Z" },
+  { repo: "x402-mcp-dotnet", sha: "147cb80", message: "ci: keep skipping owner PRs in agent-checks", at: "2026-12-02T01:03:20Z" },
+  { repo: "oura-platform", sha: "108b81c", message: "ci: call the shared reusables (Egoushka/ci@v1)", at: "2026-12-02T00:55:01Z" },
+  { repo: "attest", sha: "57fabd3", message: "ci: call the shared reusables (Egoushka/ci@v1)", at: "2026-12-02T00:49:08Z" },
+  { repo: "chargehand", sha: "94898a7", message: "ci: pin CodeQL actions to one version, retry the NuGet push, add Dependabot cooldown", at: "2026-12-02T01:30:35Z" },
+  { repo: "chargehand", sha: "8e2c622", message: "chore: night shift: an off-hours slot in the issue sweep schedule", at: "2026-12-01T23:45:12Z" },
+  { repo: "chargehand", sha: "4583a0c", message: "feat(bench): bench-arms/v1 file and --arms, unbuilt arms listed not faked", at: "2026-12-01T16:01:58Z" },
 ];
 
 
@@ -196,7 +195,7 @@ export const SELF_CHECK: CheckRow[] = [
 ];
 
 export const CHANNELS = [
-  { id: "cobuild", icon: "users", name: "Co-build", text: "A co-builder for the checker's GitHub Action or the WebMCP library. Shared repo, shared credit, a written split." },
+  { id: "cobuild", icon: "users", name: "Co-build", text: "A co-builder for the Levelset GitHub Action or the handrail WebMCP library. Shared repo, shared credit, a written split." },
   { id: "integrate", icon: "plug", name: "Integrate", text: "A team with an API that agents should be able to call and pay for. I wire x402 and MCP into it." },
   { id: "distribute", icon: "megaphone", name: "Distribute", text: "Someone who already reaches .NET shops or agent builders. Revenue share per product, agreed first." },
   { id: "use", icon: "message", name: "Use it honestly", text: "Early users of the free tiers who tell me what is wrong. No payment, no contract." },
