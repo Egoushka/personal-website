@@ -32,7 +32,7 @@ servers:                                  # keyed by the gateway's target name
 ```
 
 - `upstream` plus a scope's `upstream_route` is the URL of that scope's session, here `http://agentgateway:3000/mcp/everything`. switchboard sends the value of the scope's `key_env` variable to it as `Authorization: Bearer`.
-- Each scope becomes an MCP endpoint at `/mcp/<scope>`. Two scopes can read the same route with different `writes`; the [README](../../README.md#config) pairs `everything` with a `readonly` scope.
+- Each scope becomes an MCP endpoint at `/mcp/<scope>`. Two scopes can read the same route with different `writes`; the [README](../../README.md#quick-start) pairs `everything` with a `readonly` scope.
 - `about` is the server's line in the `search` catalog, and search matches its words too. Say what the server is for.
 - The file holds variable names, never secret values.
 
@@ -57,9 +57,10 @@ To check the result, call `search` with `{"server": "<target>", "limit": 20}`. E
 | `SWITCHBOARD_CONFIG` | `/config/config.yaml` | the config file's path |
 | `SWITCHBOARD_PORT` | `8000` | the port for MCP and `/healthz` |
 | `SWITCHBOARD_METRICS_PORT` | `9109` | the Prometheus port |
+| `SWITCHBOARD_TELEGRAM_API` | `https://api.telegram.org` | the Bot API server for approvals; set it only for a self-hosted one |
 | each name in a `*_env` key | none | the secret that key names |
 
-[`__main__.py`](../../src/switchboard/__main__.py) reads the first three.
+[`__main__.py`](../../src/switchboard/__main__.py) reads the first four.
 
 ## Run the container
 
@@ -69,7 +70,7 @@ The image runs as user 65534 and starts `switchboard` ([Dockerfile](../../Docker
 docker run -d --name switchboard --network <gateway-network> \
   -v "$PWD/config.yaml:/config/config.yaml:ro" \
   -e SWITCHBOARD_TOKEN -e GATEWAY_KEY \
-  ghcr.io/egoushka/switchboard:0.1.0
+  ghcr.io/egoushka/switchboard:1.1.2
 ```
 
 `<gateway-network>` is a Docker network on which the host in `upstream` resolves and the gateway can reach switchboard on port 8000. [compose.yaml](../../tests/smoke/compose.yaml) does the same with Compose.
