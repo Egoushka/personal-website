@@ -1,6 +1,6 @@
 ---
 title: "MCP reference"
-description: "Connect an AI agent to Nytka over MCP: the endpoint, the token it needs and all eleven read-only tools."
+description: "Connect an AI agent to Nytka over MCP: the endpoint, the token it needs, the fourteen read-only tools and the three write tools an admin token unlocks."
 order: 4
 section: "Reference"
 ---
@@ -27,7 +27,7 @@ Each rule has a test in
 ## Make a token
 
 Make a `read` token per client so you can revoke one without touching the rest. The server shows
-the token once and stores a SHA-256 of it ([README](../../README.md#tokens-and-scopes)).
+the token once and stores a SHA-256 of it ([README](../reference/configuration.md#tokens-and-scopes)).
 
 ```bash title="Create a read token"
 curl -X POST https://<address>/api/v1/tokens \
@@ -66,25 +66,47 @@ way. Behind a reverse proxy, pass `/mcp` and that header through unchanged.
 
 ## Tools
 
-All eleven tools are read-only (`ReadOnly = true` in the source), declare an output schema and
-return structured content plus JSON text. The names below match the `McpServerTool` attributes in
+Thirteen tools are read-only (`ReadOnly = true` in the source), declare an output schema and return
+structured content plus JSON text. The names below match the `McpServerTool` attributes in
 `src/Nytka.Server/Mcp/`.
 
 | Tool | Input |
 |---|---|
 | `list_conversations` | `since?`, `before?`, `tag?`, `limit?` (1 to 50, 20) |
 | `get_conversation` | `id`, `transcript?`, `part?` |
-| `list_tasks` | `status?`, `conversationId?`, `before?`, `limit?` (1 to 200, 50) |
-| `list_memories` | `before?`, `limit?` (1 to 200, 50) |
+| `list_tasks` | `status?`, `conversationId?`, `before?`, `kind?` (`commitment` by default, `idea`, `all`), `limit?` (1 to 200, 50) |
+| `list_notes` | `topic?`, `conversationId?`, `before?`, `limit?` (1 to 200, 50) |
+| `list_memories` | `before?`, `limit?` (1 to 200, 50), `expired?` (false: facts past their end date are left out) |
 | `list_bookmarks` | `before?`, `beforeId?`, `limit?` (1 to 100, 30) |
 | `list_digests` | `before?`, `limit?` (1 to 100, 30) |
 | `search` | `query`, `kinds?`, `tag?`, `limit?` (1 to 30, 10) |
 | `list_people` | `tag?` |
 | `get_person` | `id` or `name` |
+| `get_ledger` | `id` or `name` |
 | `list_tags` | `query?` |
+| `get_quality` | `from?`, `to?` (the last 30 days) |
 | `ask` | `question` (1 to 500 characters) |
 
 Defaults are in parentheses. Times are ISO 8601 with an offset, or a date.
+
+### Write tools (admin only)
+
+Three tools write (Plane NYTKA-81) and need an `admin` token: a `read` token's `tools/list` never
+names them, and calling one with a `read` token is JSON-RPC error `-32600` ("Access forbidden: This
+tool requires authorization."), caught by the MCP host's authorization filters
+(`AddAuthorizationFilters` in `McpExtensions.AddNytkaMcp`) before the tool runs, the same
+[`admin`-or-`read` scope check](../reference/configuration.md#tokens-and-scopes) REST uses.
+
+| Tool | Input | Notes |
+|---|---|---|
+| `create_task` | `text` (1 to 200 characters), `conversationId?`, `kind?` (`commitment` by default, `idea`, `waiting_on`), `personId?`, `due?` (ISO 8601) | A tool error for an unknown conversation or person, or a conversation that already has a task with this text |
+| `complete_task` | `id` | Marks the task done; a tool error for an unknown id |
+| `create_memory` | `text` (1 to 300 characters) | A tool error when a live memory already holds the same fact |
+
+`complete_task`, `create_task` and `create_memory` match their REST counterparts (`PATCH /api/v1/tasks/{id}` for
+completing, `POST /api/v1/memories` for a memory, `POST /api/v1/tasks` for a task; see [Tasks](../explanation/features.md#tasks)). A hand-made task is
+marked `edited`, so a later summary never removes or rewrites it, and `create_task` raises
+`task.created` only for a `commitment`, matching how a summary's tasks do.
 
 ### Paging
 
@@ -93,7 +115,9 @@ List tools return `nextBefore`. Pass it as `before` to read the next page. `sear
 
 ### Transcripts
 
-`get_conversation` writes one line per segment, in UTC: `[HH:mm:ss] Speaker: text`. It cuts the
+`get_conversation` writes one line per segment, in UTC: `[HH:mm:ss] Speaker: text`. The speaker is `Wearer`, a
+person's name, `Media`, `Voice n` for a voice nobody named (never the provider's raw `SPEAKER_n`), or `Unknown`
+for a line with no speaker. It cuts the
 transcript at a line boundary after 60,000 characters into parts. `part` picks one (from 1),
 `parts` counts them and `truncated` is true while a later part exists. Only the first 20 parts
 are read. Pass `transcript: false` for the summary and tasks alone; `transcript` is then null.
@@ -104,7 +128,7 @@ An unknown id is a tool error ("No such conversation."). A malformed id, time, s
 tag is JSON-RPC error `-32602`. `ask` is a tool error when no model is set or it fails.
 
 The REST endpoints behind the tools, and every other route, are in the
-[README API table](../../README.md#api).
+[README API table](../reference/api.md#api).
 
 > [!WARNING]
 > A `read` token reads every transcript. Treat it like the admin token: give each client its own

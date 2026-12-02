@@ -58,7 +58,7 @@ or model value stops it at start with a message naming the variable.
 | `Nytka__User__TimeZone` | `UTC` | edit | IANA zone for prompts and mute windows |
 
 The gap runs from 30 seconds to 1 hour. With `RetentionDays=0`, audio goes once it is
-transcribed ([README](../../README.md#what-it-stores)). Mute windows are a JSON list of at most
+transcribed ([README](../how-to/operations.md#what-it-stores)). Mute windows are a JSON list of at most
 50, such as `[{"days":[1,2,3,4,5],"start":"09:30","end":"10:00"}]`; `days` are ISO weekdays
 (1 Monday to 7 Sunday) and times are local `HH:mm`. Tests:
 [`MuteWindowTests.cs`](../../tests/Nytka.Server.Tests/Pipeline/MuteWindowTests.cs).
@@ -75,7 +75,7 @@ The server sends WAV (16 kHz, mono, 16-bit) as `multipart/form-data` with
 | whisper.cpp server | `http://<host>:<port>/inference` |
 
 OpenAI uses model `whisper-1`; its `gpt-4o-*-transcribe` models answer `json` only and do not
-work. Groq's README example is `whisper-large-v3-turbo` ([README](../../README.md#transcription-endpoints)).
+work. Groq's README example is `whisper-large-v3-turbo` ([README](../reference/configuration.md#transcription-endpoints)).
 
 ## Language model
 
@@ -96,7 +96,7 @@ The model is optional. Without one, conversations keep their transcripts and sho
 Use `JsonMode=object` for an endpoint that rejects `json_schema`. A run makes up to three
 attempts, then the conversation shows `aiStatus: failed` with a one-sentence `aiMessage`. The
 text of each conversation goes to the endpoint you set and nowhere else
-([README](../../README.md#the-language-model)).
+([README](../reference/configuration.md#the-language-model)).
 
 ## Memories, people, tags, digest
 
@@ -108,12 +108,16 @@ text of each conversation goes to the endpoint you set and nowhere else
 | `Nytka__People__Facts` | `true` | edit | Facts about people |
 | `Nytka__People__VoiceMatching` | `false` | edit | Group and match other voices |
 | `Nytka__People__VoiceThreshold` | `0.7` | edit | Similarity to join a group |
+| `Nytka__People__CallNames` | `true` | edit | Name the other voice of a phone call after its contact (needs speaker tracks) |
+| `Nytka__People__CalendarNames` | `false` | edit | Suggest a calendar event's attendees as names of the voices heard in it (needs speaker tracks) |
 | `Nytka__Tags__Suggest` | `true` | edit | Model proposes tags |
+| `Nytka__Summary__Templates__Enabled` | `false` | edit | Summary template by tag (meeting, lecture, doctor, call, in that order) or kind |
+| `Nytka__Summary__Templates__Default`, `__Meeting`, `__Lecture`, `__Doctor`, `__Call` | built-in | edit | Text of a summary template |
 | `Nytka__Digest__Enabled` | `false` | edit | Daily digest |
 | `Nytka__Digest__Hour` | `21` | edit | Local hour after which it is made |
 
-These need the language model. Several are checked when first used, so a bad value in `.env`
-fails at that point, not at start ([README](../../README.md#configuration)).
+These need the language model. Most are checked when first used (`Nytka__Memories__Enabled` is checked at start), so a bad value in `.env`
+fails at that point, not at start ([README](../reference/configuration.md#configuration)).
 `Nytka__People__VoiceMatching=true` is refused with `400` until your own voice is enrolled.
 
 ## Your voice
@@ -131,11 +135,29 @@ The image carries the TitaNet-small speaker model. The learn threshold may not b
 threshold. The thresholds are starting values; the README gives a procedure for choosing them
 from your own recordings ([spec](../../docs/specs/your-voice.md#how-we-measure-it)).
 
+## Speech kind
+
+| Variable | Default | App | Meaning |
+|---|---|---|---|
+| `Nytka__Speech__Mode` | `shadow` | edit | `off`, `shadow` or `on`: whether a line is guessed to be media or a call, only shown, or applied |
+| `Nytka__Speech__MediaThreshold` | `0.94` | edit | Score, 0.5 to 0.99, at or above which a guess is media |
+
+Your own marks on lines apply in every mode. A change of either setting works the stored guesses out
+again in the background ([README](../explanation/features.md#speech-kind)).
+
 ## Search and calendar
 
 | Variable | Default | App | Meaning |
 |---|---|---|---|
 | `Nytka__Search__Dictionary` | `simple` | edit | `simple` or `uk_hunspell` |
+| `Nytka__Embeddings__BaseUrl` | | edit | OpenAI-compatible embeddings base URL; turns on vector search |
+| `Nytka__Embeddings__ApiKey` | | env only | Bearer token; omit for a local server |
+| `Nytka__Embeddings__Model` | | edit | Sent as `model` |
+| `Nytka__Embeddings__Dimensions` | | edit | Vector size, 1 to 2000; unset is the model's own |
+| `Nytka__Embeddings__QueryPrefix` | empty | env only | Put before questions only |
+| `Nytka__Embeddings__MaxDistance` | `0.5` | env only | Largest cosine distance of a vector hit |
+| `Nytka__Embeddings__TimeoutSeconds` | `30` | env only | Wait per embeddings request |
+| `Nytka__Embeddings__BatchSize` | `16` | env only | Texts per indexing request |
 | `Nytka__Calendar__IcsUrl` | | env only | Read-only ICS feed for briefs |
 | `Nytka__Calendar__BriefMinutes` | `30` | edit | Minutes before a meeting; 5 to 240 |
 
@@ -144,6 +166,11 @@ from your own recordings ([spec](../../docs/specs/your-voice.md#how-we-measure-i
 not ship it ([vision](../../docs/vision.md#key-decisions),
 [script](../../scripts/fetch-uk-dictionary.sh)). The calendar address usually carries a token, so
 the API shows only `isSet` and no log repeats it.
+
+Vector search needs pgvector in Postgres (the `pgvector/pgvector:0.8.7-pg17` image instead of
+`postgres:17-alpine`) and an embeddings endpoint such as Text Embeddings Inference with `BAAI/bge-m3`.
+Without either, search stays full-text and nothing else changes
+([vector search](../reference/configuration.md#vector-search)).
 
 ## Compose
 
