@@ -7,6 +7,7 @@ import BoxPanel from "@/components/BoxPanel";
 import CodingPanel from "@/components/CodingPanel";
 import FeedPanel from "@/components/FeedPanel";
 import ProductList from "@/components/ProductList";
+import StatsPanel from "@/components/StatsPanel";
 import StatusFig from "@/components/StatusFig";
 import { ArrowRight, Check, X, Users, Plug, Megaphone, MessageSquare } from "@/components/ui/icons";
 import { site } from "@/lib/site";
@@ -167,6 +168,8 @@ export default function Home() {
             <span>hand-recorded, not live</span>
           </div>
         </section>
+
+        <StatsPanel />
 
         <section className="pn" style={{ "--c": 6 } as React.CSSProperties} aria-labelledby="posts-h">
           <div className="pn-head">

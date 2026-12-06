@@ -112,3 +112,4 @@ Decisions Yehor approved. A refinement may not weaken any of them (`ui-design` c
 ## Changelog
 
 - 2026-11-11: this PR supersedes the content of #89 (merged, its branch deleted). The hex tokens and the amber `brand` there are replaced by the OKLCH mission-control tokens above. The 2026-11-11 Kept-on-purpose entries from #89 are unchanged, and the "24 px or more" chip height is now about 26 px.
+- 2026-12-06 (stats panel PR): the homepage gains one wide panel, "What people pull": public counts only (NuGet and release downloads, stars) in the existing KPI tile and bar styles. Traffic and referrers are the owner's and never reach the public file.
