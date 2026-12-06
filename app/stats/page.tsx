@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "Every public repository of mine with its GitHub views, unique visitors, clones, stars and downloads, summed from daily snapshots so the count outlives GitHub's 14-day window. Private repositories are not listed.";
+  "Every public repository of mine with its GitHub views, visitor-days, clones, stars and downloads, summed from daily snapshots so the count outlives GitHub's 14-day window. Private repositories are not listed.";
 
 export const metadata: Metadata = pageMetadata({ title: "Repository stats", description, path: "/stats/" });
 
@@ -75,12 +75,17 @@ export default function StatsPage() {
                         <>
                           <td>{fmt(r.views)}</td>
                           <td>{fmt(r.visitors)}</td>
-                          <td>{fmt(r.clones)}</td>
+                          <td>{r.clones === null ? `no data: ${r.clones_no_data}` : fmt(r.clones)}</td>
                         </>
                       )}
                       <td>{fmt(r.stars)}</td>
-                      <td title={r.packages.map((p) => `${p.id} (${p.registry}) ${fmt(p.downloads)}`).join(", ") || undefined}>
+                      <td>
                         {dl > 0 ? fmt(dl) : "none published"}
+                        {r.packages.length > 0 && (
+                          <small className="block text-muted-foreground">
+                            {r.packages.map((p) => `${p.id} ${fmt(p.downloads)}`).join(", ")}
+                          </small>
+                        )}
                       </td>
                       <td>{r.since ?? "no traffic yet"}</td>
                     </tr>

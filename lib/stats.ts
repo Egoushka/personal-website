@@ -27,8 +27,10 @@ export type RepoStats = {
   packages: { id: string; registry: string; downloads: number }[];
   views: number;
   visitors: number;
-  clones: number;
-  cloners: number;
+  /** null with clones_no_data when the clones read failed: zero would be a claim. */
+  clones: number | null;
+  cloners: number | null;
+  clones_no_data?: string;
   since: string | null;
   no_data?: string;
 };

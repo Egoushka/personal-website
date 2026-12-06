@@ -22,3 +22,11 @@ test("per-repo traffic is accepted, or a stated reason instead of figures", () =
   assert.equal(validStats({ ...full, all_repos: [bare] }), false);
   assert.equal(validStats({ ...full, all_repos: [{ ...repo, views: -1 }] }), false);
 });
+
+test("a bad forks list, since or clones reason falls back instead of building", () => {
+  assert.equal(validStats({ ...full, forks: [{ name: 3 }] }), false);
+  assert.equal(validStats({ ...full, since: 5 }), false);
+  assert.equal(validStats({ ...full, all_repos: [{ ...repo, since: 5 }] }), false);
+  assert.equal(validStats({ ...full, all_repos: [{ ...repo, clones: null, cloners: null, clones_no_data: "refused" }] }), true);
+  assert.equal(validStats({ ...full, all_repos: [{ ...repo, clones: null }] }), false);
+});
