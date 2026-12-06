@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getStats } from "@/lib/stats";
 import { BarChart3 } from "@/components/ui/icons";
 
@@ -5,7 +6,8 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 
 /**
  * Public counts from `ws stats`, the one GitHub collector: stars, NuGet and release downloads.
- * Traffic and referrers are the owner's and are not in the file this reads.
+ * Views are the repo views GitHub reports (14-day window), summed from the daily snapshots; referrers and paths are the
+ * owner's and are not in the file this reads. The full per-repo table is /stats/.
  */
 export default function StatsPanel() {
   const s = getStats();
@@ -21,7 +23,16 @@ export default function StatsPanel() {
         <span className="chip">read {day}</span>
       </div>
       <div className="pn-body">
-        <div className="kpis kpis-3">
+        <div className={`kpis ${s.views === undefined ? "kpis-3" : "kpis-4"}`}>
+          {s.views !== undefined && (
+            <div className="kpi">
+              <span>repo views</span>
+              <span className="figv">{fmt(s.views)}</span>
+              <em>
+                {fmt(s.visitors ?? 0)} visitor-days since {s.since ?? "the first snapshot"}
+              </em>
+            </div>
+          )}
           <div className="kpi">
             <span>NuGet downloads</span>
             <span className="figv">{fmt(s.package_downloads)}</span>
@@ -52,9 +63,19 @@ export default function StatsPanel() {
       </div>
       <div className="pn-foot">
         <span>NuGet and GitHub, public repositories, read {day}</span>
-        <a href="https://github.com/Egoushka" rel="noopener">
-          all activity
-        </a>
+        <span>
+          {s.all_repos && (
+            <>
+              <Link href="/stats/" prefetch={false}>
+                every repo
+              </Link>
+              {" · "}
+            </>
+          )}
+          <a href="https://github.com/Egoushka" rel="noopener">
+            all activity
+          </a>
+        </span>
       </div>
     </section>
   );
