@@ -28,6 +28,7 @@ export function pageMetadata({
   type = "website",
   ownCard = false,
   markdown,
+  atomFeeds = [],
 }: {
   title: string | { absolute: string };
   description: string;
@@ -37,12 +38,17 @@ export function pageMetadata({
   ownCard?: boolean;
   /** Root-relative URL of this page as Markdown (lib/agent-docs.mjs), advertised as an alternate. */
   markdown?: string;
+  /** Atom feeds of this page's own, listed beside the site's. */
+  atomFeeds?: { url: string; title: string }[];
 }): Metadata {
   const images = ownCard ? {} : { images: [CARD] };
+  const types = atomFeeds.length
+    ? { ...feedTypes, "application/atom+xml": [...feedTypes["application/atom+xml"], ...atomFeeds] }
+    : feedTypes;
   return {
     title,
     description,
-    alternates: { canonical: path, types: { ...feedTypes, ...(markdown && { "text/markdown": markdown }) } },
+    alternates: { canonical: path, types: { ...types, ...(markdown && { "text/markdown": markdown }) } },
     openGraph: { type, url: path, siteName: site.name, locale: site.locale, ...images },
     twitter: { card: "summary_large_image", ...images },
   };

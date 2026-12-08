@@ -8,6 +8,11 @@ import RememberMe from "@/components/RememberMe";
  * The footer carries what is not a section: the journey, how to reach me, the
  * feed and the source. /journey/ and /lab/ and /radar/ are here because nothing else links to them, and a
  * finished page nobody can navigate to is the same as a missing one.
+ *
+ * Below xl the links sit in a grid whose column count depends on the viewport alone, so the
+ * number of rows, and with it the footer's height, is the same before and after the web font
+ * arrives. A wrapping flex row re-wraps when Inter replaces a fallback whose metrics differ
+ * (any system without Arial), which moved everything below the content by a row or two.
  */
 const LINKS = [
   { href: "/journey/", label: "Journey", internal: true },
@@ -15,6 +20,7 @@ const LINKS = [
   { href: "/lab/", label: "Lab", internal: true },
   { href: "/radar/", label: "Radar", internal: true },
   { href: "/writing/", label: "Writing", internal: true },
+  { href: "/changelog/", label: "What's new", internal: true },
   { href: "/about/#contact", label: "Contact", internal: true },
   { href: `mailto:${site.email}`, label: "Email" },
   { href: "/feed.xml", label: "RSS" },
@@ -27,7 +33,7 @@ export default function Footer({ width = "default" }: { width?: Width }) {
     <footer className="site-footer mt-24 border-t" data-pagefind-ignore>
       <div
         className={cn(
-          "mx-auto flex flex-col gap-3 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between",
+          "mx-auto flex flex-col gap-3 py-8 text-sm text-muted-foreground xl:flex-row xl:items-center xl:justify-between",
           WIDTHS[width],
           GUTTER,
         )}
@@ -37,7 +43,7 @@ export default function Footer({ width = "default" }: { width?: Width }) {
           <span aria-hidden="true"> · </span>
           <span>{site.domain}</span>
         </p>
-        <ul className="-mx-2 flex flex-wrap items-center gap-1">
+        <ul className="-mx-2 grid grid-cols-3 items-center gap-x-1 sm:grid-cols-4 md:grid-cols-6 xl:flex xl:flex-wrap xl:gap-1">
           {LINKS.map((l) => (
             <li key={l.href}>
               {l.internal ? (

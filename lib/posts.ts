@@ -1,3 +1,4 @@
+import { formatDay } from "./dates";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -144,15 +145,7 @@ export function inWords(x: number): string {
 
 /** `2026-07-28` → `28 July 2026`. Written out, because the site reads like a person. */
 export function formatDate(iso: string): string {
-  if (!iso) return "";
-  const d = new Date(`${iso}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  return formatDay(iso);
 }
 
 /**

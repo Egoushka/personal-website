@@ -10,14 +10,21 @@
 export type CyrillicLang = "uk" | "ru";
 
 /**
+ * A single term's language. Release notes quote identifiers from other
+ * countries (Macedonian `МК`, Belarusian letters) and test strings in no
+ * language at all, for which BCP 47 has `und`, undetermined.
+ */
+export type TermLang = CyrillicLang | "be" | "mk" | "und";
+
+/**
  * One language for every Cyrillic run (a post's `cyrillic` frontmatter), or the
  * language of each term (a project's `cyrillic`, where one sentence can name a
  * Ukrainian identifier beside two Russian ones).
  */
-export type LangSpec = CyrillicLang | Readonly<Record<string, CyrillicLang>>;
+export type LangSpec = CyrillicLang | Readonly<Record<string, TermLang>>;
 
 /** The language a run is marked with, or undefined when the spec does not name it. */
-export function langOf(run: string, spec: LangSpec | undefined): CyrillicLang | undefined {
+export function langOf(run: string, spec: LangSpec | undefined): TermLang | undefined {
   return typeof spec === "string" ? spec : spec?.[run];
 }
 
@@ -53,9 +60,9 @@ type HastNode = {
  * Code blocks are left alone: a `<pre>` is code, and Shiki owns its markup.
  * Inline code is tagged, because `ок` in backticks is still a word.
  */
-export function rehypeCyrillic(lang: CyrillicLang | undefined) {
+export function rehypeCyrillic(spec: LangSpec | undefined) {
   return () => (tree: HastNode) => {
-    if (!lang) return;
+    if (!spec) return;
     const visit = (node: HastNode) => {
       if (!node.children || node.tagName === "pre") return;
       node.children = node.children.flatMap((child): HastNode[] => {
@@ -64,12 +71,13 @@ export function rehypeCyrillic(lang: CyrillicLang | undefined) {
           return [child];
         }
         const parts = splitCyrillic(child.value);
-        if (!parts.some((p) => p.cyrillic)) return [child];
-        return parts.map((p) =>
-          p.cyrillic
+        if (!parts.some((p) => p.cyrillic && langOf(p.text, spec))) return [child];
+        return parts.map((p) => {
+          const lang = p.cyrillic ? langOf(p.text, spec) : undefined;
+          return lang
             ? { type: "element", tagName: "span", properties: { lang }, children: [{ type: "text", value: p.text }] }
-            : { type: "text", value: p.text },
-        );
+            : { type: "text", value: p.text };
+        });
       });
     };
     visit(tree);

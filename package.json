@@ -12,6 +12,7 @@
     "readings": "node scripts/readings.mjs",
     "new": "node scripts/new-post.mjs",
     "newsletter": "node scripts/newsletter.mjs",
+    "changelog": "node --import tsx scripts/changelog.mjs",
     "docs:pull": "node scripts/docs.mjs pull",
     "docs:verify": "node scripts/docs.mjs verify",
     "docs:check": "node scripts/docs.mjs check",

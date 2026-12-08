@@ -10,7 +10,7 @@ import { hasPicture } from "@/lib/pictures";
 import { highlighter, shikiOptions } from "@/lib/highlight";
 import { rehypeCyrillic } from "@/lib/lang";
 import { rehypeTables } from "@/lib/tables";
-import type { CyrillicLang } from "@/lib/lang";
+import type { LangSpec } from "@/lib/lang";
 import { ChartFigure, DiagramFigure } from "@/components/Figure";
 import Picture from "@/components/Picture";
 
@@ -36,13 +36,22 @@ export default async function Prose({
   resolveHref,
   figures: withFigures = false,
   island,
+  headingsFrom,
 }: {
   markdown: string;
-  cyrillic?: CyrillicLang;
+  /** One language for every Cyrillic run, or one per term (a project's `cyrillic`). */
+  cyrillic?: LangSpec;
   resolveHref?: (href: string) => string;
   figures?: boolean;
   /** Mounted when the body has a figure. Passed in, not imported: a client component imported here would sit in every route that renders Prose, docs included. */
   island?: React.ReactNode;
+  /**
+   * For a body nested under the page's own headings (release notes under an
+   * entry's `<h3>`): its top heading becomes this level, the rest keep their
+   * distance, and headings get no ids or permalinks, since many bodies on one
+   * page would repeat "Features" and "Bug fixes".
+   */
+  headingsFrom?: 2 | 3 | 4 | 5 | 6;
 }) {
   const figures = withFigures ? await prepareFigures(markdown) : [];
   /*
@@ -144,10 +153,11 @@ export default async function Prose({
         remarkPlugins={[
           remarkGfm,
           remarkCallouts,
+          ...(headingsFrom ? [shiftHeadings(headingsFrom)] : []),
           ...(withFigures ? [remarkFigures({ block: (_b, i) => ({ hName: "figure", hProperties: { "data-block": i } }) })] : []),
         ]}
         rehypePlugins={[
-          rehypeSlug,
+          ...(headingsFrom ? [] : [rehypeSlug]),
           rehypeTables,
           [rehypeShikiFromHighlighter, highlighter, shikiOptions],
           rehypeCyrillic(cyrillic),
@@ -179,4 +189,21 @@ function extractLang(
   const cls = (child as { props?: { className?: string } })?.props?.className ?? "";
   const hit = /language-([\w-]+)/.exec(cls);
   return hit && hit[1] !== "text" ? hit[1] : null;
+}
+
+type MdNode = { type: string; depth?: number; children?: MdNode[] };
+
+/** Moves every heading so the shallowest sits at `from`, capped at `<h6>`. */
+function shiftHeadings(from: number) {
+  return () => (tree: MdNode) => {
+    const found: MdNode[] = [];
+    const walk = (n: MdNode) => {
+      if (n.type === "heading") found.push(n);
+      n.children?.forEach(walk);
+    };
+    walk(tree);
+    if (found.length === 0) return;
+    const by = from - Math.min(...found.map((h) => h.depth!));
+    for (const h of found) h.depth = Math.min(6, Math.max(1, h.depth! + by));
+  };
 }
