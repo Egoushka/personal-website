@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { getAllPosts } from "./posts";
 import { projects, experience } from "./site";
 import { ALL_TOPICS, type TopicSlug } from "./topics";
@@ -7,9 +5,9 @@ import { ALL_TOPICS, type TopicSlug } from "./topics";
 /**
  * Every counted figure on the site, in one place.
  *
- * **No figure is typed by hand if the build can count it.** Post counts, word
- * counts and the code-to-prose ratio are computed here from `content/posts`,
- * `lib/site.ts` and the source tree, every build. A hand-maintained number is a
+ * **No figure is typed by hand if the build can count it.** Post, word and
+ * project counts are computed here from `content/posts` and `lib/site.ts`,
+ * every build. A hand-maintained number is a
  * claim pretending to be evidence. Counting is what keeps a warm, informal voice
  * from reading as an unserious one (ADR 0002). Figures that genuinely cannot be
  * counted from this repo live beside the thing they describe and name their
@@ -23,32 +21,12 @@ import { ALL_TOPICS, type TopicSlug } from "./topics";
  * from a client component.**
  */
 
-/** Directories whose source counts against the code-to-prose ratio. */
-const SOURCE_DIRS = ["app", "components", "lib"];
-const STYLESHEET = path.join("app", "globals.css");
-
-function walk(dir: string, keep: (file: string) => boolean): string[] {
-  const out: string[] = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...walk(full, keep));
-    else if (keep(entry.name)) out.push(full);
-  }
-  return out;
-}
-
-function countLines(files: string[]): number {
-  return files.reduce((n, f) => n + fs.readFileSync(f, "utf8").split("\n").length, 0);
-}
-
 export type Readings = {
   /** Build date, UTC. */
   builtOn: string;
   posts: number;
   words: number;
   latest?: { slug: string; date: string };
-  codeLines: number;
-  cssLines: number;
   projects: number;
   /** Of those, how many are still running. Counted, so a typed total cannot rot. */
   projectsRunning: number;
@@ -60,19 +38,11 @@ export function getReadings(): Readings {
   const words = posts.reduce((sum, p) => sum + p.wordCount, 0);
   const latest = posts[0];
 
-  const code = SOURCE_DIRS.flatMap((d) =>
-    walk(d, (f) => f.endsWith(".ts") || f.endsWith(".tsx")),
-  );
-  const codeLines = countLines(code);
-  const cssLines = countLines([STYLESHEET]);
-
   return {
     builtOn,
     posts: posts.length,
     words,
     latest: latest && { slug: latest.slug, date: latest.date },
-    codeLines,
-    cssLines,
     projects: projects.length,
     projectsRunning: projects.filter((p) => p.status === "running").length,
   };
