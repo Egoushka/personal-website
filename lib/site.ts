@@ -833,6 +833,28 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "warp-swiftbar",
+    visibility: "public",
+    tech: ["Bash", "SwiftBar", "warp-cli", "jq", "launchctl"],
+    phase:
+      "Version 0.1.0, one script with no release artifacts. I could not run it against a live WARP client while its docs were written, so menu behaviour comes from reading the script and from two offline test scripts. macOS only.",
+    status: "running",
+    name: "warp-swiftbar",
+    lang: "Bash", shape: "menu-bar plugin",
+    href: "https://github.com/Egoushka/warp-swiftbar",
+    summary:
+      "A SwiftBar menu-bar plugin for the Cloudflare WARP client, so the app window can be closed and the tunnel kept.",
+    description:
+      "One shell script that SwiftBar runs every 10 seconds and draws as a menu-bar item. It talks to the WARP daemon through warp-cli, the same way the official app does. It shows a status icon (connected, connecting, disconnected, daemon down), connect and disconnect (hidden when your organization locks the switch), the countdown to your organization’s auto-reconnect after a manual disconnect, the organization, mode and tunnel protocol, a virtual-network switcher, and the split-tunnel list, where a click copies an entry. A red label appears when the network interface that carries Tailscale traffic changes 3 or more times in 5 minutes. Freeze stops and disables the WARP daemon so nothing can reconnect it; that switches off the daemon that enforces an organization’s policy, so it is for a machine where that is yours to decide. It does not override Zero Trust policy, it is not a WARP client (the Cloudflare app must be installed, because the daemon and warp-cli come with it), and it runs on macOS only.",
+    topics: ["tailscale"],
+    readings: [
+      { label: "Release", value: "v0.1.0", source: "the xbar.version line of warp.10s.sh in the repository, read 2026-12-08" },
+      { label: "Refresh", value: "every 10 seconds", source: "the 10s in the file name warp.10s.sh, which is SwiftBar’s convention" },
+      { label: "Flapping rule", value: "3 or more interface changes in 5 minutes", source: "docs/guide/index.md of the repository" },
+      { label: "Tests", value: "2 scripts, run offline", source: "test/flap.sh and test/freeze.sh, counted in the repository on 2026-12-08; not run here" },
+    ],
+  },
+  {
     slug: "oberih",
     side: true,
     visibility: "private",

@@ -90,6 +90,13 @@
     "commit": "13b98bede9b8ebf4c8d7c718eac4bef65bf348c9",
     "pulled": "2026-12-08"
   },
+  "warp-swiftbar": {
+    "repo": "Egoushka/warp-swiftbar",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "b89bbd61c5fa611e075200d528869e1b2d77d95d",
+    "pulled": "2026-12-08"
+  },
   "whetstone": {
     "repo": "Egoushka/whetstone",
     "path": "docs/guide",
