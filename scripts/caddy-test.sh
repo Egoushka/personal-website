@@ -199,12 +199,12 @@ if [ -z "$live" ]; then
   same "a 404 is not cached" "404 no-store" "$code $(hdr cache-control)"
   get /index.txt
   same "an RSC payload caches like HTML" "200 $html" "$code $(hdr cache-control)"
-  get /robots.txt
-  same "robots.txt caches like the feeds" \
-    "200 public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" "$code $(hdr cache-control)"
-  get /changelog.xml
-  same "changelog.xml caches like the feeds" \
-    "200 public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" "$code $(hdr cache-control)"
+  # derive: the @feeds header in deploy/Caddyfile
+  feeds="public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
+  for feed in /robots.txt /changelog.xml; do
+    get "$feed"
+    same "$feed caches like the feeds" "200 $feeds" "$code $(hdr cache-control)"
+  done
 fi
 
 # robots.txt must not shut crawlers out. Cloudflare prepends a managed block
