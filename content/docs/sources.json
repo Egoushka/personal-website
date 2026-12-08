@@ -1,4 +1,11 @@
 {
+  "agent-checks": {
+    "repo": "Egoushka/agent-checks",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "23bf1ae3583ee71f075758a1de18da25b9ff8876",
+    "pulled": "2026-12-08"
+  },
   "agent-skills": {
     "repo": "Egoushka/agent-skills",
     "path": "docs/guide",

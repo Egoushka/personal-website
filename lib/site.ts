@@ -812,6 +812,27 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "agent-checks",
+    visibility: "public",
+    tech: ["Python", "ast-grep", "ruff", "typos", "shellcheck", "lefthook", "GitHub Actions", "Claude Code hooks"],
+    phase:
+      "Version 0.1.6. It is not on PyPI or the GitHub Marketplace yet and installs from a git tag. The change-record format is a draft (v0.1).",
+    status: "running",
+    name: "agent-checks",
+    lang: "Python", shape: "diff checker",
+    href: "https://github.com/Egoushka/agent-checks",
+    summary:
+      "Checks the lines a change adds and fails with a message written to the coding agent that wrote them: what is wrong and what to do instead.",
+    description:
+      "A command line tool in Python (3.11 or newer, standard library only at run time) that runs the same check in four places: on a Claude Code edit as a PostToolUse hook, on git commit through lefthook, on a pull request as a GitHub Action, and by hand or from an orchestrator. It looks only at lines the change adds, so old code never blocks new work. Three passes run in parallel: regular-expression rules on the added lines, structural rules run by ast-grep, and the linters typos, ruff and shellcheck filtered to the added lines. The rules catch skipped, focused or tautological tests, tests with no assertion, fixed sleeps in tests, deleted tests and assertions, empty catches, silenced warnings, weakened quality gates, stubs, to-do markers with no issue, commented-out code, committed private keys and .env files, and a few Docker Compose and .NET mistakes. It is a mechanism for repositories you own, not a prompt file. It is not a formatter, not a linter for old code (check --all is a report, not a gate), and it does not run builds or tests; the one exception is diff coverage, which reads a coverage report your tests already wrote.",
+    topics: ["python", "ci-cd"],
+    readings: [
+      { label: "Release", value: "0.1.6", source: "version in pyproject.toml of the repository, and its git tag v0.1.6, read 2026-12-08" },
+      { label: "Runs in", value: "4 places", source: "counted in docs/guide/index.md of the repository on 2026-12-08: Claude Code hook, git commit, GitHub Action, by hand" },
+      { label: "Distribution", value: "git tag only", source: "docs/guide/index.md of the repository: not on PyPI or the GitHub Marketplace yet" },
+    ],
+  },
+  {
     slug: "oberih",
     side: true,
     visibility: "private",
