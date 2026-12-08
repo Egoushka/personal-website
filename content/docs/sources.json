@@ -104,6 +104,13 @@
     "commit": "d6630d0340560462872a13e851ff2bf7d8c1281e",
     "pulled": "2026-12-08"
   },
+  "recipes": {
+    "repo": "Egoushka/recipes",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "25aea71413bd0e7b33d4f0badb7b52447109400d",
+    "pulled": "2026-12-08"
+  },
   "switchboard": {
     "repo": "Egoushka/switchboard",
     "path": "docs/guide",

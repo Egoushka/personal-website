@@ -969,6 +969,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "recipes",
+    visibility: "public",
+    tech: [".NET 10", "ASP.NET Core", "SQLite", "MCP", "Docker"],
+    phase:
+      "The README marks it Active and the repository has the tag v0.1.0. It serves one owner behind one bearer token. There is no recipe import from a link, no photos or voice, and no cook log with ratings; meaning search needs an embedding endpoint you provide, and without one it answers by text and says so.",
+    status: "running",
+    name: "recipes",
+    lang: "C#", shape: "service with an MCP endpoint",
+    href: "https://github.com/Egoushka/recipes",
+    summary:
+      "A small cooking journal service: versioned entries, text and meaning search, an MCP endpoint and a phone-shell integration.",
+    description:
+      "recipes keeps a cooking journal that an AI assistant can read and write. An entry has a kind (recipe, technique, creation for something you made up, or config for numbers for a tool such as an oven dial), a title, a Markdown body, tags, optional JSON data and an optional source URL. Every save adds a version and old versions stay readable. Search runs by words with SQLite full-text search and by meaning with embeddings from an OpenAI-compatible endpoint you configure, and it combines both rankings. The MCP tools and the shell endpoints for the approvals phone shell call the same journal code, so a save from the phone and a save from an assistant take the same path. The first entry is an oven dial mapping gas marks 1 to 9 to degrees Celsius, flagged as not measured on your oven. It runs as one ASP.NET Core process with one SQLite file, shipped as a container image for linux/amd64 and linux/arm64, so you host it yourself.",
+    topics: ["dotnet", "aspnet", "mcp", "self-hosting", "docker"],
+    readings: [
+      { label: "MCP tools", value: "5", source: "docs/guide/mcp.md of the repository: entry_search, entry_get, entry_save, dial_convert, journal_stats" },
+    ],
+  },
+  {
     slug: "oberih",
     side: true,
     visibility: "private",
