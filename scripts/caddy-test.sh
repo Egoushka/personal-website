@@ -202,6 +202,9 @@ if [ -z "$live" ]; then
   get /robots.txt
   same "robots.txt caches like the feeds" \
     "200 public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" "$code $(hdr cache-control)"
+  get /changelog.xml
+  same "changelog.xml caches like the feeds" \
+    "200 public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" "$code $(hdr cache-control)"
 fi
 
 # robots.txt must not shut crawlers out. Cloudflare prepends a managed block
