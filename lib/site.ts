@@ -949,6 +949,26 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "ghgate",
+    visibility: "public",
+    tech: ["Go", "Docker"],
+    phase:
+      "The README calls this version v0 and tags v0.1.0 and v0.1.1. The Go tests run against a fake upstream; the live check, scripts/e2e.sh, needs a real token. The admin listener has no authentication, so it belongs on a private network. There is no disk cache, no per-client budget, no webhook-fed state and no dashboard.",
+    status: "running",
+    name: "ghgate",
+    lang: "Go", shape: "forward proxy",
+    href: "https://github.com/Egoushka/ghgate",
+    summary:
+      "A GitHub gateway for AI agents: a caching forward proxy that keeps the real GitHub tokens away from the agents that use it.",
+    description:
+      "Agents point gh, git or github-mcp at ghgate, and ghgate forwards their requests to GitHub with real credentials the agents never see. It caches and coalesces reads, so the same read from several agents goes to GitHub once, and it revalidates every hit with an ETag; GitHub does not count a 304 Not Modified against the rate limit. Reads can use a GitHub App's own rate-limit bucket and writes use yours, a personal access token or another App. Each agent gets a client token whose SHA-256 is checked against the config and swapped for the real credential on the way out; a broker mode scopes a client to some repositories and mints short-lived tokens. It is a standard forward proxy, so the client trusts a CA certificate and nothing else changes; each intercepted host has its own CA with name constraints. A stats endpoint counts requests, cache outcomes, upstream calls and refusals per client. It is not a general HTTPS proxy: it intercepts only the hosts in its config, github.com and api.github.com by default. It ships as a static binary with an install script and as a distroless container image. MIT licensed.",
+    topics: ["architecture", "docker"],
+    readings: [
+      { label: "Status", value: "v0", source: "README.md of the repository" },
+      { label: "Tags", value: "v0.1.0 and v0.1.1", source: "git tags of the repository" },
+    ],
+  },
+  {
     slug: "oberih",
     side: true,
     visibility: "private",

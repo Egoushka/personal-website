@@ -55,6 +55,13 @@
     "commit": "b686f171f1a18c813e129f76d3efe3f0097f3095",
     "pulled": "2026-09-29"
   },
+  "ghgate": {
+    "repo": "Egoushka/ghgate",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "a0b7ed04f0db2dd658bc8b568484218e5ee378fc",
+    "pulled": "2026-12-08"
+  },
   "handdesk": {
     "repo": "Egoushka/handdesk",
     "path": "docs/guide",
