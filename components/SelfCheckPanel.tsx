@@ -26,8 +26,8 @@ export default function SelfCheckPanel() {
           <div className="score">
             <b>{l.reading.report.score}/100</b>
             <span className="text-sm text-muted-foreground">
-              grade {l.reading.report.grade}; {counted.filter((r) => r.state === "ok").length} of {counted.length} checks below pass
-              {l.rows.length > counted.length ? ", the rest do not apply here" : ""}
+              grade {l.reading.report.grade}; {counted.filter((r) => r.state === "ok").length} of the {counted.length} checks that apply
+              pass{l.rows.length > counted.length ? `, ${l.rows.length - counted.length} do not apply here` : ""}
             </span>
             <span className="text-xs text-muted-foreground tabular-nums">{utc(l.reading.at)}</span>
           </div>
@@ -41,10 +41,8 @@ export default function SelfCheckPanel() {
                 <b>{c.name}</b>
                 <code className="num truncate text-xs">{c.target}</code>
                 <span className="num text-xs">{c.code}</span>
-                <span className="col-span-4 text-xs text-muted-foreground">
-                  {c.note}
-                  {c.fix ? <> Fix: {c.fix}</> : null}
-                </span>
+                <span className="col-span-4 text-xs text-muted-foreground">{c.note}</span>
+                {c.fix ? <span className="col-span-4 text-xs text-muted-foreground">Levelset&apos;s fix: {c.fix}</span> : null}
               </li>
             ))}
           </ul>
@@ -69,7 +67,7 @@ export default function SelfCheckPanel() {
         </span>
         {l && (
           <span className="tabular-nums">
-            checked the live site {utc(l.reading.at)}
+            checked the live site
             {l.reading.levelset.sha ? ` with ${l.reading.levelset.sha.slice(0, 7)}` : ""}
             {l.reading.run ? (
               <>

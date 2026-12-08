@@ -34,6 +34,7 @@ test("rows come from the check ids of a real report", () => {
 test("a DISC-020 warning fails the Markdown row and carries Levelset's fix", () => {
   const md = row(rowsFrom(trimReport(raw)), "Markdown on request");
   assert.equal(md.code, "DISC-020 warning");
+  assert.match(md.note, /^An agent that asks for Markdown gets the HTML page/);
   assert.match(md.fix, /Content-Type: text\/markdown/);
 });
 
