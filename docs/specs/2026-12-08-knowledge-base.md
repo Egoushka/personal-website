@@ -80,7 +80,7 @@ Known cost of this choice: the access date and full URL (from `Provenance.tsv`) 
 
 ## Sitemap, freshness, internal linking
 
-`app/sitemap.ts` lists only indexable KB pages, with `lastModified` from the manifest and no `priority` or `changeFrequency` for KB entries (Google ignores both). `lastmod` is never build time. One file stays under Google's published limits (50,000 URLs, 50 MB); `KB-03` fails if the file would exceed either, and the fix then is a sitemap index. Links come from data (hub membership, shared source URL, shared country), never from keywords. KB pages carry `data-pagefind-ignore`: the on-site search is for writing and docs, and the index is 3.2 MB already; hubs are searchable.
+`app/sitemap.ts` lists only indexable KB pages, with `lastModified` from the manifest and no `priority` or `changeFrequency` for KB entries (Google ignores both). `lastmod` is never build time. One file stays under Google's published limits (50,000 URLs, 50 MB); `KB-03` fails if the file would exceed either, and the fix then is a sitemap index. Links come from data (hub membership, shared source URL, shared country), never from keywords. KB pages carry `data-pagefind-ignore`: the on-site search is for writing and docs, and the index is 3.2 MB already; hubs are searchable. <!-- derive: Google's published sitemap limits, checked by KB-03 at build -->
 
 ## Public data only, and the private-terms guard
 
@@ -109,11 +109,11 @@ Measured 2026-12-08 on a clean checkout at `fed904a` (24 cores), phases of `npm 
 | images, now, stats | 0 s, 6 s, under 1 s |
 | `next build` | 39 s: compile 18.9 s, static generation 10.9 s for 392 pages with 23 workers |
 | pagefind | 1 s |
-| `out/` | 164 MB: `/projects` 135 MB (260 html, mostly images), `_next` 1.2 MB, `pagefind` 3.2 MB |
+| `out/` | 164 MB: `/projects` 135 MB (260 html, mostly images), `_next` 1.2 MB, `pagefind` 3.2 MB | <!-- derive: measured from a real build at the stated commit -->
 | html files / sitemap URLs / pages with noindex | 336 / 310 / 26 |
 | html outside `/projects` | 76 pages, mean 118,561 bytes |
 
-Earlier research quoted 60 MB, 161 html and 142 sitemap URLs; those predate the current tree and are not used. The deploy workflow took 2m20s to 4m10s on 2026-12-08 (`gh run list --workflow=deploy.yml`), so the build is a small part of it.
+Earlier research quoted 60 MB, 161 html and 142 sitemap URLs; those predate the current tree and are not used. The deploy workflow took 2m20s to 4m10s on 2026-12-08 (`gh run list --workflow=deploy.yml`), so the build is a small part of it. <!-- derive: gh run list --workflow=deploy.yml -->
 
 The budget is a rule over two builds on the same machine, never a typed number. `npm run kb:budget` builds once with `KB_SETS=` (none) and once with the sets enabled, then requires:
 
@@ -148,7 +148,7 @@ Run from a worktree after `npm run kb:pull -- attest <commit>` and `npm run buil
 |---|---|---|
 | 1 | The number of indexable leaves in `out/` equals the number the rule yields on the pinned `COVERAGE.md`, for the enabled kinds | `npm run check`, `KB-01`: its own parser recounts; fails on any difference, and on a hard-coded count in `lib/kb`, `app/kb` or the checks (grep) |
 | 2 | Every KB page has a unique `<title>`, a unique meta description, a canonical equal to its URL, and the source commit that equals the manifest | `KB-02` |
-| 3 | A noindex KB page is absent from `sitemap.xml`; an indexable one is present with `lastmod` equal to its manifest value, and no KB entry carries `priority` or `changefreq`; the file is within 50,000 URLs and 50 MB | `KB-03` (with the existing R-39) |
+| 3 | A noindex KB page is absent from `sitemap.xml`; an indexable one is present with `lastmod` equal to its manifest value, and no KB entry carries `priority` or `changefreq`; the file is within 50,000 URLs and 50 MB | `KB-03` (with the existing R-39) | <!-- derive: Google's published sitemap limits, checked by KB-03 at build -->
 | 4 | No indexable leaf has fewer than the computed evidence fields, none shares a fingerprint, and each field the data holds appears on the page (source rows, gap ids) | `KB-04`, recomputed from `COVERAGE.md` |
 | 5 | JSON-LD parses; every KB graph has BreadcrumbList and the Person `@id`; leaves have TechArticle with `dateModified` equal to `lastmod`; no `FAQPage` anywhere in `out/` | `KB-05` |
 | 6 | No private pattern in `content/kb/` or `out/kb/`; the guard catches a planted string of every class | `KB-06` and `node --import tsx --test tests/kb-guard.test.ts` |
