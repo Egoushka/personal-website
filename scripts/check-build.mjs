@@ -373,6 +373,32 @@ for (const { file, html, url } of pages.filter((p) => /^\/writing\/[^/]+\/$/.tes
   }
 }
 
+// R-28: every #fragment link on every page, in-page or to another page of the site,
+// lands on an id there. The CI link checker (lychee --include-fragments) fails the
+// deploy on the same thing, after the build; this fails it before.
+{
+  const idsOf = new Map(
+    pages.map((p) => [p.url, new Set([...p.html.matchAll(/\b(?:id|name)="([^"]*)"/g)].map((m) => decode(m[1])))]),
+  );
+  for (const { file, html, url } of pages) {
+    for (const [, raw] of html.matchAll(/<a\b[^>]*?\bhref="([^"]*#[^"]*)"/g)) {
+      const href = decode(raw);
+      const hash = href.indexOf("#");
+      const target = href.slice(0, hash);
+      let frag = href.slice(hash + 1);
+      if (!frag) continue;
+      try {
+        frag = decodeURIComponent(frag);
+      } catch {}
+      let ids;
+      if (target === "") ids = idsOf.get(url);
+      else if (target.startsWith("/") && !target.startsWith("//")) ids = idsOf.get(target.endsWith("/") ? target : `${target}/`);
+      else continue;
+      if (ids && !ids.has(frag)) fail("R-28", file, `link ${href} has no matching id`);
+    }
+  }
+}
+
 // Every project with a write-up links to it, and the post links back.
 {
   const pairs = [...siteTs.matchAll(/\bwriteup:\s*"([^"]+)"/g)].map((m) => [
