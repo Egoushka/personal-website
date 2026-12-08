@@ -28,6 +28,8 @@ import { getProjectMethods } from "@/lib/methods";
 import { docSections, docVersion, getDocPages, getDocSource } from "@/lib/docs";
 import { topicName } from "@/lib/topics";
 import { cn } from "@/lib/utils";
+import { getChangelog, latestRelease } from "@/lib/changelog";
+import { formatDay, isoDay } from "@/lib/dates";
 
 type Params = { slug: string };
 
@@ -86,6 +88,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const docs = getDocPages(project.slug);
   const writeup = project.writeup && posts.some((p) => p.slug === project.writeup) ? project.writeup : undefined;
   const repoLabel = project.href.replace(/^https:\/\/(www\.)?/, "");
+  const latest = latestRelease(getChangelog(), project.slug);
 
   return (
     <Shell current="projects">
@@ -117,6 +120,17 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </div>
           <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">{project.name}</h1>
           <p className="mt-5 max-w-2xl text-xl leading-relaxed text-muted-foreground text-pretty">{project.summary}</p>
+          {latest && (
+            <p className="mt-4 flex flex-wrap items-baseline gap-x-2 text-sm text-muted-foreground" data-pagefind-ignore>
+              <span>
+                Latest release <span className="font-mono text-foreground">{latest.tag}</span>,{" "}
+                <time dateTime={isoDay(latest.publishedAt)}>{formatDay(latest.publishedAt)}</time>
+              </span>{" "}
+              <Link prefetch={false} href={`/changelog/${project.slug}/`} className="link">
+                all releases
+              </Link>
+            </p>
+          )}
           <div className="mt-8 flex flex-wrap gap-3" data-pagefind-ignore>
             {docs.length > 0 && (
               <Link prefetch={false} href={docs[0].href} className={buttonVariants({ size: "lg" })}>

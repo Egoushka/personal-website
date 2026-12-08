@@ -422,6 +422,46 @@ for (const { file, html } of pages) {
   }
 }
 
+// ── What's new: /changelog/, a page per product, /changelog.xml, from content/changelog/releases.json ──
+{
+  const log = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "changelog", "releases.json"), "utf8"));
+  const total = log.products.reduce((n, p) => n + p.releases.length, 0);
+  const index = at("changelog/index.html");
+  if (!fs.existsSync(index)) fail("CL-1", index, "missing");
+  else {
+    const articles = (read(index).match(/<article\b/g) ?? []).length;
+    if (articles !== total) fail("CL-1", index, `${articles} <article> rows, releases.json has ${total} releases`);
+  }
+  for (const p of log.products) {
+    const file = at(`changelog/${p.slug}/index.html`);
+    if (!fs.existsSync(file)) {
+      fail("CL-2", file, "missing");
+      continue;
+    }
+    const html = read(file);
+    const articles = (html.match(/<article\b/g) ?? []).length;
+    if (articles !== p.releases.length) fail("CL-2", file, `${articles} <article> rows, expected ${p.releases.length}`);
+    const noindex = /<meta name="robots" content="noindex/.test(html);
+    if (noindex !== (p.releases.length === 0)) fail("CL-2", file, `noindex is ${noindex}, but the product has ${p.releases.length} releases`);
+    const project = at(`projects/${p.slug}/index.html`);
+    if (p.releases[0] && fs.existsSync(project) && !read(project).includes(`href="/changelog/${p.slug}/"`)) {
+      fail("CL-3", project, "no latest-release link to its changelog page");
+    }
+  }
+  const feed = at("changelog.xml");
+  if (!fs.existsSync(feed)) fail("CL-4", feed, "missing");
+  else {
+    const items = [...read(feed).matchAll(/<entry>([\s\S]*?)<\/entry>/g)];
+    if (items.length !== total) fail("CL-4", feed, `${items.length} <entry> elements, releases.json has ${total}`);
+    for (const [, body] of items) {
+      const links = [...body.matchAll(/<link\b[^>]*\bhref="([^"]*)"/g)].map((m) => decode(m[1]).trim());
+      if (links.length === 0) fail("CL-4", feed, "an <entry> has no link");
+      for (const link of links) if (!ABSOLUTE.test(link)) fail("CL-4", feed, `entry link "${link}" is not absolute`);
+      if (RELATIVE_IN_BODY.test(body)) fail("CL-4", feed, `entry ${links[0]} has a root-relative link in its body`);
+    }
+  }
+}
+
 for (const f of failures) console.log(f);
 const byReq = failures.reduce((acc, f) => ((acc[f.split(" ")[0]] = (acc[f.split(" ")[0]] ?? 0) + 1), acc), {});
 console.log(

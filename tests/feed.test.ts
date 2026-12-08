@@ -88,6 +88,8 @@ function withPosts(extra: Record<string, string>) {
       if (!/^kind:\s*note\s*$/m.test(text)) fs.writeFileSync(path.join(into, file), text);
     }
     for (const [slug, text] of Object.entries(extra)) fs.writeFileSync(path.join(into, `${slug}.md`), text);
+    // The sitemap lists the changelog pages from this file.
+    fs.cpSync("content/changelog", path.join(dir, "content", "changelog"), { recursive: true });
     const load = (file: string) => `require(${JSON.stringify(path.resolve(file))})`;
     const run = spawnSync(
       process.execPath,

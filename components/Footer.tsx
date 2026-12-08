@@ -15,6 +15,7 @@ const LINKS = [
   { href: "/lab/", label: "Lab", internal: true },
   { href: "/radar/", label: "Radar", internal: true },
   { href: "/writing/", label: "Writing", internal: true },
+  { href: "/changelog/", label: "What's new", internal: true },
   { href: "/about/#contact", label: "Contact", internal: true },
   { href: `mailto:${site.email}`, label: "Email" },
   { href: "/feed.xml", label: "RSS" },

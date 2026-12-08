@@ -98,3 +98,49 @@ function Release({ entry: r, unfolded, showProduct }: { entry: Entry; unfolded: 
     </article>
   );
 }
+
+/**
+ * Every product with releases, as links to its own page; the current one is
+ * marked. Plain links, not the `/writing/` filter chips: those are hidden
+ * without JavaScript, and these are pages.
+ */
+export function ProductNav({ products, current }: { products: { slug: string; count: number }[]; current?: string }) {
+  return (
+    <nav aria-label="Products" data-pagefind-ignore>
+      <ul className="flex flex-wrap gap-2">
+        <li>
+          <ProductLink href="/changelog/" current={current === undefined}>
+            All products
+          </ProductLink>
+        </li>
+        {products.map((p) => (
+          <li key={p.slug}>
+            <ProductLink href={`/changelog/${p.slug}/`} current={current === p.slug}>
+              {nameOf(p.slug)}{" "}
+              <span className="text-xs text-muted-foreground tabular-nums">{p.count}</span>
+            </ProductLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function ProductLink({ href, current, children }: { href: string; current: boolean; children: React.ReactNode }) {
+  return (
+    <Link
+      prefetch={false}
+      href={href}
+      aria-current={current ? "page" : undefined}
+      className={
+        current
+          ? "inline-flex min-h-8 items-center gap-2 rounded-md border border-brand bg-accent px-3 text-sm font-medium text-brand-text"
+          : "inline-flex min-h-8 items-center gap-2 rounded-md border border-input px-3 text-sm text-foreground transition-colors hover:bg-accent"
+      }
+    >
+      {children}
+    </Link>
+  );
+}
+
+export { nameOf as productName };
