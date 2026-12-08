@@ -1,0 +1,13 @@
+# README system (Egoushka/ci readme-kit): the banner and the promise line are drawn from this file.
+name = "hrabovskyi.online"
+promise = "The source of hrabovskyi.online, my portfolio and blog: a static Next.js site that I test, deploy and host myself."
+kind = "site"
+tags = ["Next.js 16", "TypeScript", "static export", "Caddy"]
+# Real output of `npm run validate` on main.
+specimen = [
+  "$ npm run validate",
+  "13 post(s) + lib/site.ts + 80 docs page(s) + 4 method(s)",
+  "  checked against 22 topics and 20 projects",
+  "  0 error(s), 0 warning(s)",
+  "radar.json: 5 entries valid",
+]
