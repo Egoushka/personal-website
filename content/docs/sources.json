@@ -69,6 +69,13 @@
     "commit": "536b4664beba15f429e8d660927281288f5c1896",
     "pulled": "2026-12-08"
   },
+  "handrail": {
+    "repo": "Egoushka/handrail",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "8a71946aac86c1d3fcd82bb19496dfefc672414f",
+    "pulled": "2026-12-08"
+  },
   "levelset": {
     "repo": "Egoushka/levelset",
     "path": "docs/guide",

@@ -988,6 +988,26 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "handrail",
+    visibility: "public",
+    tech: ["C#", "ASP.NET Core", "Roslyn source generator", "WebMCP"],
+    phase:
+      "The README marks it Parked: it works, and it is not under active change. The current version is 0.1.0-preview.1 and the packages are not published to nuget.org. WebMCP is a draft web standard with early browser support, so expect changes. Not built yet: Blazor components, minimal-API registration, an MCP bridge, a testing package and a paid-tool attribute.",
+    status: "paused",
+    name: "Handrail",
+    lang: "C#", shape: "library",
+    href: "https://github.com/Egoushka/handrail",
+    summary:
+      "Turns C# methods into WebMCP tools for ASP.NET Core, with the JSON Schema and the server-side safety checks generated from one attribute.",
+    description:
+      "You put one attribute, [WebMcpTool], on a C# method. At build time a source generator reads the method and emits a JSON Schema and a typed invoker. At run time a small browser script registers the method as a tool through document.modelContext, so an AI agent in the browser can call it. Every call goes to one endpoint, and before your method runs the server checks the content type, Sec-Fetch-Site, the antiforgery token, [Authorize], a per-user rate limit, the input against the schema and, for a tool that changes state, a one-time confirmation token; a state-changing tool with no explicit confirmation fails the build. It does not defend against script injection into your page, and it is not a general MCP server: it serves the browser, not a stdio or HTTP MCP client. WebMCP is a draft web standard from a Community Group report. Two packages, Handrail and Handrail.AspNetCore, target net8.0 and net10.0.",
+    topics: ["dotnet", "aspnet", "mcp", "architecture"],
+    readings: [
+      { label: "Version", value: "0.1.0-preview.1", source: "VersionPrefix and VersionSuffix in Directory.Build.props of the repository" },
+      { label: "Packages", value: "2", source: "Handrail and Handrail.AspNetCore, each with PackageId in its .csproj in src/" },
+    ],
+  },
+  {
     slug: "oberih",
     side: true,
     visibility: "private",
