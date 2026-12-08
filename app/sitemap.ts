@@ -5,6 +5,7 @@ import { getTopicUsage } from "@/lib/readings";
 import { getDocPages, getDocSources } from "@/lib/docs";
 import { getAllMethods } from "@/lib/methods";
 import { getChangelog, entries } from "@/lib/changelog";
+import { getNow } from "@/lib/now";
 
 export const dynamic = "force-static";
 
@@ -34,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/stats/`, lastModified: "2026-12-06", changeFrequency: "daily", priority: 0.5 },
     { url: `${base}/lab/`, lastModified: "2026-11-12", changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/radar/`, lastModified: "2026-11-19", changeFrequency: "weekly", priority: 0.5 },
+    { url: `${base}/now/`, lastModified: getNow().items[0]?.date, changeFrequency: "daily", priority: 0.6 },
     // What's new, and each product's releases; a product with none is a noindex placeholder, so not here.
     ...(() => {
       const log = getChangelog();
