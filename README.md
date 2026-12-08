@@ -1,14 +1,14 @@
-<!-- readme:header:start -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.svg">
+  <img alt="hrabovskyi.online: The source of hrabovskyi.online, my portfolio and blog: a static Next.js site that I test, deploy and host myself." src=".github/readme/banner-light.svg" width="100%">
+</picture>
+
 <p>
-  <img alt="status: Active" src="https://img.shields.io/badge/status-Active-2ea44f">
   <a href="https://github.com/Egoushka/personal-website/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Egoushka/personal-website/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="last commit" src="https://img.shields.io/github/last-commit/Egoushka/personal-website?label=last%20change">
+  <a href="LICENSE"><img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-5f5a51"></a>
 </p>
-<!-- readme:header:end -->
 
-# hrabovskyi.online
-
-> The source of hrabovskyi.online, my portfolio and blog: a static Next.js site that I test, deploy and host myself.
+The source of hrabovskyi.online, my portfolio and blog: a static Next.js site that I test, deploy and host myself.
 
 <!-- readme:status:start -->
 **Active**. I work on it this month.
@@ -25,7 +25,7 @@ I wanted one place that says what I build and shows the evidence: posts where ev
 pages whose numbers the build computes, and docs for my tools copied from their own repositories. Hosted blog
 platforms and templates give me a theme and a CMS (content management system); they don't check claims, and they
 ship JavaScript to every page. So the site is plain HTML built from Markdown and data in this repository, and the
-checks that keep it honest run on every pull request.
+checks that keep it honest run before every merge.
 
 ## What it does
 
@@ -39,8 +39,9 @@ checks that keep it honest run on every pull request.
 - **Gates before every deploy**: content validation, type check, unit tests, assertions over the built files,
   HTTP header and redirect tests against the real web server config, browser and accessibility tests, a link check.
 
-Not here: a CMS, a Node server in production, analytics that set cookies. Drafts are kept out of the repository
-because it is public.
+Not here: a CMS, a Node server in production. The analytics are self-hosted Umami; its only cookie is a visitor id
+that a click on "Remember me" sets ([ADR 0013](docs/adr/0013-visitor-cookie-is-opt-in.md)). Drafts are kept out of
+the repository because it is public.
 
 ## Quick start
 
@@ -79,7 +80,8 @@ gates and publishes the build as a GitHub release. My server pulls that release,
 nothing pushes into the server, and it has no deploy key for this repository. The workflow then waits until the
 live site names the new commit and tests it again.
 
-The invariant: every page is true without JavaScript. The 15 client components only filter, enhance or add live
+The invariant: every page is true without JavaScript. The client components (`"use client"`, listed with their reasons in
+[the rule file](.claude/rules/client-components.md)) only filter, enhance or add live
 figures, and the static HTML holds the full content. [Deploy and hosting](docs/explanation/deploy.md) follows a
 commit to the live site.
 
@@ -87,11 +89,11 @@ commit to the live site.
 
 | | Value | Source |
 |---|---|---|
-| Published posts | 12 | `content/posts/` |
+| Published posts | 13 | `content/posts/` |
 | Projects with docs on the site | 10 | `content/docs/sources.json` |
-| Architecture decisions recorded | 10 | [docs/adr/](docs/adr/) |
-| Unit test files | 16 | `tests/*.test.ts` |
-| Files with `"use client"` | 15 | the table in [CLAUDE.md](CLAUDE.md) |
+| Architecture decisions recorded | 13 | [docs/adr/](docs/adr/) |
+| Unit test files | 30 | `tests/*.test.ts` |
+| Files with `"use client"` | 26 | `grep -rl '"use client"' components lib app` |
 
 ## Docs
 
@@ -102,6 +104,12 @@ commit to the live site.
 - [Design brief](docs/DESIGN-BRIEF.md) · [Comments backend](docs/comments-backend.md) ·
   [SMTP setup](docs/SETUP-SMTP.md) · [Search Console setup](docs/SETUP-SEARCH-CONSOLE.md)
 - [Architecture decisions](docs/adr/)
+
+## Help and feedback
+
+A bug, a wrong figure or a broken link on the site: [open an issue](https://github.com/Egoushka/personal-website/issues/new/choose).
+Questions and ideas go to [Discussions](https://github.com/Egoushka/personal-website/discussions). A security
+problem: see [SECURITY.md](SECURITY.md).
 
 ## License
 
