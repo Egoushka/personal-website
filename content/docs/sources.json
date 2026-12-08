@@ -17,7 +17,7 @@
     "repo": "Egoushka/attest",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "296a6aa2935da1b777fbd3d75db2edc7955ba4e8",
+    "commit": "051e79694213e672ae7de7df1f43210aad386445",
     "pulled": "2026-12-08"
   },
   "brickyard": {
@@ -94,8 +94,8 @@
     "repo": "nytka-app/server",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "90df7531479f3c7d4c4cd09b49560a815f4549c0",
-    "pulled": "2026-12-02"
+    "commit": "88a496025a61f79e6d9f55b781b3d600dcc909fd",
+    "pulled": "2026-12-08"
   },
   "oura-mcp-app": {
     "repo": "Egoushka/oura-mcp-app",
