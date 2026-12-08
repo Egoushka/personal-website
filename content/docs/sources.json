@@ -10,15 +10,15 @@
     "repo": "Egoushka/agent-skills",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "38fb650b827f02cf0af026227f63496ff2d0a968",
-    "pulled": "2026-12-02"
+    "commit": "d25e91399f3d638da3cef0e2ed71e5169169710c",
+    "pulled": "2026-12-08"
   },
   "attest": {
     "repo": "Egoushka/attest",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "57fabd3cca9ae8170fb644434426fe473bc170cf",
-    "pulled": "2026-12-02"
+    "commit": "ae53470c002acbcc9ebd2ec4f10196dc9188cf01",
+    "pulled": "2026-12-08"
   },
   "brickyard": {
     "repo": "Egoushka/brickyard",
@@ -38,8 +38,8 @@
     "repo": "Egoushka/chronicle",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "37ea771b01df9296be475e4050a352070e21de58",
-    "pulled": "2026-10-05"
+    "commit": "8fa1b9edc9964828acd14c28881457fd133e793c",
+    "pulled": "2026-12-08"
   },
   "claude-mods": {
     "repo": "Egoushka/claude-mods",
@@ -76,6 +76,13 @@
     "commit": "8a71946aac86c1d3fcd82bb19496dfefc672414f",
     "pulled": "2026-12-08"
   },
+  "implock": {
+    "repo": "Egoushka/implock",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "38444fe302ebc28b11959e877cf7f6a0521f837b",
+    "pulled": "2026-12-08"
+  },
   "levelset": {
     "repo": "Egoushka/levelset",
     "path": "docs/guide",
@@ -94,15 +101,15 @@
     "repo": "Egoushka/oura-mcp-app",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "424b3fc35e64cd8789cb797b77ff036b3f96c5a4",
-    "pulled": "2026-12-02"
+    "commit": "9ba08005e32a9fba6fe0f9288e90fd4b2a0bdb14",
+    "pulled": "2026-12-08"
   },
   "oura-platform": {
     "repo": "Egoushka/oura-platform",
     "path": "docs/guide",
     "ref": "master",
-    "commit": "e1ee66aaa84121d6a212a9a443471380b219d119",
-    "pulled": "2026-12-02"
+    "commit": "8c7f350e36a8a6bfe00486e65daacbdfa539c5a3",
+    "pulled": "2026-12-08"
   },
   "periscope": {
     "repo": "Egoushka/periscope",
@@ -129,8 +136,8 @@
     "repo": "Egoushka/switchboard",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "3f012ed30d9c4818628ca1c8df17d29c3a6582d3",
-    "pulled": "2026-12-02"
+    "commit": "590fd4dd4800b91931721b92e2cce6546a2acd19",
+    "pulled": "2026-12-08"
   },
   "switchknife": {
     "repo": "Egoushka/switchknife",
@@ -159,5 +166,12 @@
     "ref": "main",
     "commit": "811fd6108a3956cd0fd928cb5b158c24191d7362",
     "pulled": "2026-12-02"
+  },
+  "x402-mcp-dotnet": {
+    "repo": "Egoushka/x402-mcp-dotnet",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "6c752296c7c8f84e9c5d1585f3a99550b01dbfe8",
+    "pulled": "2026-12-08"
   }
 }
