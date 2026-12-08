@@ -529,6 +529,21 @@
   text-decoration-color: var(--brand);
 }
 
+/* Release notes carry a PR number and a commit hash on most lines: links
+   there stay quiet (regular weight, dotted, muted) so the words read first. */
+.release-notes a {
+  font-weight: 400;
+  color: var(--muted-foreground);
+  text-decoration-style: dotted;
+}
+.release-notes a[href*="/commit/"] {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+.release-notes a:hover {
+  color: var(--foreground);
+}
+
 .markdown strong {
   font-weight: 600;
 }

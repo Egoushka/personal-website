@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Prose from "@/components/Prose";
 import { Badge } from "@/components/ui/badge";
-import { ArrowUpRight } from "@/components/ui/icons";
+import { ArrowUpRight, ChevronRight } from "@/components/ui/icons";
 import { groupByMonth, notesForDisplay, resolveReleaseHref, type Entry } from "@/lib/changelog";
 import { formatDay, formatMonthOf, isoDay } from "@/lib/dates";
 import { projects } from "@/lib/site";
@@ -47,9 +47,10 @@ export default function ReleaseList({
 
 function Release({ entry: r, unfolded, showProduct }: { entry: Entry; unfolded: boolean; showProduct: boolean }) {
   const notes = notesForDisplay(r.body, r.tag);
+  const changes = (notes.match(/^\s*[-*+]\s/gm) ?? []).length;
   const title = r.name !== r.tag && !r.name.includes(r.tag.replace(/^v/, "")) ? r.name : null;
   const body = notes ? (
-    <div className="prose markdown max-w-none text-[15px] [overflow-wrap:anywhere]">
+    <div className="prose markdown release-notes max-w-none text-[15px] [overflow-wrap:anywhere]">
       <Prose markdown={notes} cyrillic={projects.find((p) => p.slug === r.slug)?.cyrillic} headingsFrom={4} resolveHref={(href) => resolveReleaseHref(href, r.url)} />
     </div>
   ) : (
@@ -57,7 +58,7 @@ function Release({ entry: r, unfolded, showProduct }: { entry: Entry; unfolded: 
   );
 
   return (
-    <article className="grid gap-x-8 gap-y-3 py-6 md:grid-cols-[11rem_minmax(0,1fr)]">
+    <article className={`grid gap-x-8 gap-y-3 md:grid-cols-[11rem_minmax(0,1fr)] ${unfolded || !notes ? "py-6" : "py-4"}`}>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm md:flex-col md:gap-1.5">
         <time dateTime={isoDay(r.publishedAt)} className="text-muted-foreground tabular-nums">
           {formatDay(r.publishedAt)}
@@ -74,7 +75,7 @@ function Release({ entry: r, unfolded, showProduct }: { entry: Entry; unfolded: 
                 </Link>{" "}
               </>
             )}
-            <span className="font-mono text-base font-semibold">{r.tag}</span>
+            <span className="font-mono text-[15px] font-normal">{r.tag}</span>
           </h3>{" "}
           <a href={r.url} rel="noopener" className="inline-flex min-h-6 items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
             On GitHub<span className="visually-hidden">: {nameOf(r.slug)} {r.tag}</span>
@@ -88,7 +89,9 @@ function Release({ entry: r, unfolded, showProduct }: { entry: Entry; unfolded: 
           ) : (
             <details className="group">
               <summary className="inline-flex min-h-6 cursor-pointer items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground">
+                <ChevronRight className="size-4 transition-transform group-open:rotate-90 motion-reduce:transition-none" />
                 Release notes
+                {changes > 0 && <span className="font-normal tabular-nums"><span aria-hidden="true">·</span> {changes} {changes === 1 ? "change" : "changes"}</span>}
               </summary>
               <div className="mt-3">{body}</div>
             </details>

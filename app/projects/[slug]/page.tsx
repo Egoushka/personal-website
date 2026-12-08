@@ -298,7 +298,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                             </Link>
                             <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{d.description}</p>
                           </div>
-                          <ArrowRight className="mt-1 ml-auto text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                          <ArrowRight className="mt-1 ml-auto text-muted-foreground transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
                         </li>
                       ))}
                     </ul>
