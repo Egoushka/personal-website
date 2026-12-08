@@ -151,7 +151,7 @@ export function formatDate(iso: string): string {
 /**
  * The `##` headings (and `###` with `maxDepth` 3, as the docs use), for the
  * in-page table of contents, with the ids rehype-slug
- * gives them on the page: both go through github-slugger over the same text, and
+ * gives them on the page: headings() runs the renderer's own slug step, and
  * every heading is slugged in order so repeats are numbered alike. Read from the
  * parsed tree, so a `## ` line inside a code fence is not a heading.
  */
