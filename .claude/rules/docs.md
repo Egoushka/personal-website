@@ -7,6 +7,9 @@ paths:
   - "components/DocView.tsx"
   - "components/docs/**"
   - "scripts/docs.mjs"
+  - "lib/agent-docs.mjs"
+  - "lib/doc-set.mjs"
+  - "scripts/agent-files.mjs"
   - "app/docs/**"
 ---
 
@@ -30,3 +33,18 @@ stay on the site; links to other repo files go to GitHub at the pinned commit
 scroll region, and one with a cell over 60 characters is a "text table" that stacks
 into labelled cards below 700px. A "Status" column of works / partial / not yet gets a
 shape (● ◐ ○) as well as the word.
+
+**Every public, non-archived product owes a doc set** (`lib/doc-set.mjs`): an overview
+(`index.md`), `quickstart.md` (install and first run), `configuration.md` or `reference.md`,
+and `troubleshooting.md`. `npm run validate` and `docs:check` fail on a missing page; a
+waiver goes in `content/docs/doc-set-waivers.json` with an issue reference, and a waiver
+whose page now exists fails too. A new public repo is a `projects` entry in `lib/site.ts`
+plus a `docs:pull` source; an archived one sets `archived` and owes nothing.
+
+**What agents read** is generated after `next build` by `npm run agent`
+(`scripts/agent-files.mjs`, pure functions in `lib/agent-docs.mjs`): `/llms.txt`,
+`/llms-full.txt`, a per-product `docs/llms-full.txt`, and a `.md` beside every docs page
+and post. Caddy serves them and negotiates `Accept: text/markdown` on the HTML URL
+(`no-store`, `Vary: Accept`); `check-build` fails when a sitemap page has no `.md` or
+`llms.txt` omits a page or product. `/robots.txt` is a route handler so it can carry
+`Content-Signal`; after a deploy, read the live file: Cloudflare may prepend its own block.
