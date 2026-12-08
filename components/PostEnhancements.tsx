@@ -20,7 +20,9 @@ export default function PostEnhancements() {
     // reconciliation of the code blocks and costs nothing per block.
     function onClick(e: MouseEvent) {
       const page = (e.target as Element | null)?.closest?.<HTMLElement>("[data-copy-md]");
-      if (page) return void copyPage(page);
+      // Docs pages only: its code loads on the first click, so a post that has no
+      // such button does not carry it in its first-load JS.
+      if (page) return void import("@/lib/copy-page").then((m) => m.copyPage(page, timers));
       const button = (e.target as Element | null)?.closest?.(".copy-btn");
       const block = button?.closest("figure.code");
       const pre = block?.querySelector("pre");
@@ -46,31 +48,6 @@ export default function PostEnhancements() {
         () => say("Copied", true),
         () => say("Copy failed", false),
       );
-    }
-    // "Copy as Markdown" on a docs page: the page's own .md file, which is what
-    // an agent would be given, to the clipboard. The button's label says what
-    // happened; a live region announces it.
-    function copyPage(button: HTMLElement) {
-      const label = button.querySelector(".copy-md-label");
-      const status = button.parentElement?.querySelector(".copy-md-status");
-      const say = (text: string, short: string) => {
-        if (status) status.textContent = text;
-        if (label) label.textContent = short;
-        const t = window.setTimeout(() => {
-          timers.delete(t);
-          if (status) status.textContent = "";
-          if (label) label.textContent = "Copy as Markdown";
-        }, 1800);
-        timers.add(t);
-      };
-      if (!navigator.clipboard) return say("Copy failed", "Copy failed");
-      fetch(button.dataset.copyMd!)
-        .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
-        .then((text) => navigator.clipboard.writeText(text))
-        .then(
-          () => say("Page copied as Markdown", "Copied"),
-          () => say("Copy failed", "Copy failed"),
-        );
     }
     document.addEventListener("click", onClick);
 
