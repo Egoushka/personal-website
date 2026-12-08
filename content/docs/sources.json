@@ -76,6 +76,13 @@
     "commit": "3f012ed30d9c4818628ca1c8df17d29c3a6582d3",
     "pulled": "2026-12-02"
   },
+  "tin": {
+    "repo": "Egoushka/tin",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "13b98bede9b8ebf4c8d7c718eac4bef65bf348c9",
+    "pulled": "2026-12-08"
+  },
   "whetstone": {
     "repo": "Egoushka/whetstone",
     "path": "docs/guide",

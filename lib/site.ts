@@ -790,6 +790,28 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "tin",
+    visibility: "public",
+    tech: ["Rust", "Kotlin", "MCP", "Android AppFunctions", "macOS App Intents", "Shizuku", "TOML"],
+    phase:
+      "Active. It has no TLS (the approvals server URL is http, meant for a private network), does not serve other users or work profiles, does not run on iOS, and does not pass App Intent parameters on the Mac yet.",
+    status: "running",
+    name: "tin",
+    lang: "Rust", shape: "MCP server",
+    href: "https://github.com/Egoushka/tin",
+    summary:
+      "Lets an AI agent use an Android phone or a Mac through MCP: each app’s own functions and the device’s state become typed tools, and nothing changes without a tap.",
+    description:
+      "A small Rust program that turns what a phone or a Mac can do into tools for an AI agent, over MCP. On Android 16 it lists every AppFunction the installed apps publish and exposes each as a tool with a JSON Schema, next to system tools for notifications, usage, the foreground app, screen text, a numbered screenshot, battery and connectivity, and write verbs such as tap, swipe, type_text and launch. On a Mac the App Intents that installed apps publish become tools, beside memory, process and launch-agent tools. Speech to text on the phone is off by default. On Android it runs as the shell user, started by the tin app through Shizuku, and your computer reaches it with adb forward. Nothing runs unless a policy file names it, anything that changes state is held until you tap Run in the approvals app, and anything that can move money never runs: banking packages and function ids containing words such as topup, pay or transfer are refused, and a false positive is the safe direction. It makes no call to a server from the phone. The code is MIT, except two Android folders under GPL-3.0.",
+    topics: ["mcp"],
+    readings: [
+      { label: "Release", value: "v0.1.79", source: "the latest git tag of the repository, read 2026-12-08" },
+      { label: "Money", value: "never runs, whatever the policy says", source: "core/src/policy.rs of the repository, as described in docs/guide/index.md" },
+      { label: "State changes", value: "held until a tap in the approvals app", source: "docs/guide/index.md of the repository" },
+      { label: "Licence", value: "MIT; two folders GPL-3.0", source: "android/kvaesitso and android/home, per docs/guide/index.md" },
+    ],
+  },
+  {
     slug: "oberih",
     side: true,
     visibility: "private",
