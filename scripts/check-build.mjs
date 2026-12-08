@@ -389,7 +389,9 @@ for (const { file, html, url } of pages.filter((p) => /^\/writing\/[^/]+\/$/.tes
       if (!frag) continue;
       try {
         frag = decodeURIComponent(frag);
-      } catch {}
+      } catch {
+        // not percent-encoded: look the fragment up as written
+      }
       let ids;
       if (target === "") ids = idsOf.get(url);
       else if (target.startsWith("/") && !target.startsWith("//")) ids = idsOf.get(target.endsWith("/") ? target : `${target}/`);
