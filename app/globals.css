@@ -1177,28 +1177,6 @@ pre code {
 }
 
 /* ============================================================================
-   LIVE DOT — the pulse beside "Right now" on /about/ (components/UsesStatus.tsx)
-   ========================================================================= */
-
-@layer components {
-  .live-dot {
-    width: 0.4375rem;
-    height: 0.4375rem;
-    border-radius: 50%;
-    background: var(--success);
-    animation: live-pulse 2.6s ease-out infinite;
-  }
-  @keyframes live-pulse {
-    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 55%, transparent); }
-    70% { box-shadow: 0 0 0 7px transparent; }
-    100% { box-shadow: 0 0 0 0 transparent; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .live-dot { animation: none; }
-  }
-}
-
-/* ============================================================================
    MISSION CONTROL — the panels, key-caps and chips of the home, Shop and
    Partner pages (components/Keys, app/page.tsx, app/shop, app/partner).
    Controls are 44px targets on a 4px grid; figures are bold mono; a pulse is

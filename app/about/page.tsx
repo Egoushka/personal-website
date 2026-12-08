@@ -4,7 +4,6 @@ import Link from "next/link";
 import Shell from "@/components/Shell";
 import PageHead from "@/components/PageHead";
 import Picture, { hasPicture } from "@/components/Picture";
-import UsesStatus from "@/components/UsesStatus";
 import { site, experience, now, links, usesUpdated } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { formatDate } from "@/lib/posts";
@@ -85,12 +84,13 @@ export default function About() {
           */}
           <section className="mt-16 border-t pt-10" aria-labelledby="about-stack" data-pagefind-body>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="about-stack" className="text-2xl font-semibold tracking-tight">What I actually run</h2>
+              <h2 id="about-stack" className="text-2xl font-semibold tracking-tight">The setup behind the posts</h2>
               <p className="text-sm text-muted-foreground">verified {usesUpdated}</p>
             </div>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              One box, every service defined in git. The full list — what I use and
-              what I would put my name to — is on{" "}
+              Most posts come out of one server where every service is defined in git, so what they
+              describe has run there, not just compiled. The tools, and which ones I would vouch for,
+              are on{" "}
               <Link className="link" prefetch={false} href="/skills/">the skills page</Link>.
             </p>
           </section>
@@ -171,7 +171,6 @@ export default function About() {
               <li><a className="link inline-flex min-h-6 items-center" href={site.linkedin} rel="noopener">LinkedIn</a></li>
               <li><Link className="link inline-flex min-h-6 items-center" prefetch={false} href="/cv/">CV</Link></li>
             </ul>
-            <UsesStatus />
           </div>
         </aside>
       </div>
