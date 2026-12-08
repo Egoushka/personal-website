@@ -264,6 +264,30 @@ if (/not reporting/i.test(text(read(at("index.html"))))) {
   fail("R-04", at("index.html"), 'the static HTML says the box is "not reporting"');
 }
 
+// ── The home page gives a visitor something to use (R-43) ───────────────────
+// Blocks that only report on the owner live elsewhere or nowhere: the coding time and the box
+// are gone, and the download counts sit on /stats/ with what each one does and does not show.
+{
+  const home = text(read(at("index.html")));
+  for (const gone of ["Coding time", "What people pull", "The box", "Shipping, from GitHub", "lines of code"]) {
+    if (home.includes(gone)) fail("R-43", at("index.html"), `the home page still has "${gone}"`);
+  }
+  if (!text(read(at("stats", "index.html"))).includes("What people pull")) {
+    fail("R-43", at("stats", "index.html"), 'the "What people pull" panel is missing from /stats/');
+  }
+  // The wordmark is the name once, in words: no initials monogram beside it, on the home span or the link.
+  for (const page of ["index.html", path.join("about", "index.html")]) {
+    const html = read(at(page));
+    const header = html.match(/<header\b[^>]*site-header[\s\S]*?<\/header>/)?.[0] ?? "";
+    const names = header.split("Yehor Hrabovskyi").length - 1;
+    if (names !== 1) fail("R-43", at(page), `the header names the owner ${names} times, expected once`);
+    if (/>\s*YH\s*</.test(header)) fail("R-43", at(page), "the header still shows the YH monogram beside the name");
+  }
+  const html = read(at("about", "index.html"));
+  const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
+  if (!/href="\/stats\/"/.test(footer)) fail("R-43", at("about", "index.html"), "the footer does not link /stats/");
+}
+
 // ── Removed routes (R-02, R-08, R-19, R-20) ──────────────────────────────────
 // R-20 is the three /lab/ prototypes deleted in 6dd83e9; /lab/ itself is the live lab page (#77).
 for (const [req, dir] of [
