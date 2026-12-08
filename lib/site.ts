@@ -220,6 +220,11 @@ export type Project = {
   phase?: string;
   /** One line. This is what the homepage and the index show. */
   summary: string;
+  /**
+   * The day the repository was archived, when it was: an archived product owes
+   * no docs set (lib/doc-set.mjs) and nobody is told to install it.
+   */
+  archived?: string;
   /** The full account, on the project's own page. */
   description: string;
   /**
@@ -536,6 +541,7 @@ export const projects: Project[] = [
     name: "devbox-mcp",
     lang: "JavaScript", shape: "MCP server",
     href: "https://github.com/Egoushka/devbox-mcp",
+    archived: "2026-09-23",
     summary:
       "Let an assistant run a project's real test suite and a SonarQube scan without handing it a shell or the Docker socket. Archived 2026-11-01: nothing called it after the migration check on 2026-10-31.",
     description:
@@ -623,6 +629,7 @@ export const projects: Project[] = [
     name: "whetstone",
     lang: "C#", shape: "prompt enhancer",
     href: "https://github.com/Egoushka/whetstone",
+    archived: "2026-11-01",
     summary:
       "A prompt enhancer meant to learn from my own past prompts. It never got the labels to promote a winner, so I archived it.",
     description:

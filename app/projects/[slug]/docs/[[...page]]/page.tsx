@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DocView from "@/components/DocView";
 import { projects } from "@/lib/site";
+import { mdPath } from "@/lib/agent-docs.mjs";
 import { pageMetadata } from "@/lib/metadata";
 import { getDocPage, getDocPages, getDocProjects, getDocSource, getDocSources } from "@/lib/docs";
 
@@ -40,6 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: found.name === "index" ? `${found.project.name} docs` : `${meta.title} — ${found.project.name} docs`,
     description: meta.description,
     path: meta.href,
+    markdown: mdPath(meta.href),
   });
 }
 

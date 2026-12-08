@@ -224,6 +224,50 @@ else
   fail "robots.txt lets crawlers in" "200, no Disallow: / under User-agent: *" "$code ${blocked:-}"
 fi
 
+# ── Markdown for agents (scripts/agent-files.mjs, the `Markdown for agents` block) ──
+for path in /llms.txt /llms-full.txt /projects/chargehand/docs/quickstart.md /projects/chargehand/docs/index.md /projects/chargehand/docs/llms-full.txt; do
+  get "$path"
+  same "$path answers" 200 "$code"
+done
+get /projects/chargehand/docs/quickstart.md
+case "$(hdr content-type)" in
+  text/markdown*) ok "a docs page's .md file is text/markdown" ;;
+  *) fail "a docs page's .md file is text/markdown" "text/markdown" "$(hdr content-type)" ;;
+esac
+if hdr link | grep -q 'rel="canonical"'; then
+  ok "a .md file names its HTML page as canonical"
+else
+  fail "a .md file names its HTML page as canonical" "Link: <...>; rel=\"canonical\"" "$(hdr link)"
+fi
+get /llms.txt
+if grep -q '^# ' "$tmp/b" && grep -q 'docs/quickstart.md' "$tmp/b"; then
+  ok "/llms.txt is an index that lists docs pages as Markdown"
+else
+  fail "/llms.txt is an index that lists docs pages as Markdown" "an H1 and .md links" "$(head -c 80 "$tmp/b")"
+fi
+# Content negotiation: the HTML URL, asking for Markdown, answers with the file and is not cacheable.
+negotiate() {
+  n=$((n + 1))
+  curl -sS --max-time 30 -o "$tmp/b" -D "$tmp/h" -H 'Accept: text/markdown' "$base$1?cb=$run-$n" >/dev/null 2>&1
+  code=$(head -1 "$tmp/h" | cut -d' ' -f2)
+}
+for path in /projects/chargehand/docs/quickstart/ /projects/chargehand/docs/ /writing/silent-deploys/; do
+  negotiate "$path"
+  case "$(hdr content-type)" in
+    text/markdown*) ok "$path with Accept: text/markdown answers Markdown" ;;
+    *) fail "$path with Accept: text/markdown answers Markdown" "text/markdown" "$code $(hdr content-type)" ;;
+  esac
+  case "$(hdr cache-control)" in
+    *no-store*) ok "$path as Markdown is not cacheable" ;;
+    *) fail "$path as Markdown is not cacheable" "no-store" "$(hdr cache-control)" ;;
+  esac
+done
+get /projects/chargehand/docs/quickstart/
+case "$(hdr content-type)" in
+  text/html*) ok "the same URL without the header is still HTML" ;;
+  *) fail "the same URL without the header is still HTML" "text/html" "$(hdr content-type)" ;;
+esac
+
 echo
 if [ "$failed" -gt 0 ]; then
   echo "caddy-test: $failed check(s) failed against $base"

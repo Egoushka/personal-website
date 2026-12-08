@@ -44,6 +44,7 @@ export async function generateMetadata(
     path: `/writing/${slug}/`,
     type: "article",
     ownCard: true,
+    markdown: `/writing/${slug}.md`,
   });
   return {
     ...base,

@@ -13,6 +13,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { parseMarkdown, countWords, headings, proseText } from "../lib/markdown.mjs";
 import { POST_KINDS } from "../lib/post-kinds.mjs";
+import { applyWaivers, docSetGaps } from "../lib/doc-set.mjs";
 import { checkDocPages, highlightLangs, readDocDir } from "../lib/doc-check.mjs";
 import { draftsDir } from "../lib/drafts.mjs";
 import { readingRefs, refProblem } from "../lib/evidence.mjs";
@@ -59,6 +60,9 @@ const PROJECTS =
         .map(([, body]) => ({
           slug: body.match(/^ {4}slug: "([^"]+)"/m)?.[1],
           writeup: body.match(/^ {4}writeup: "([^"]+)"/m)?.[1],
+          visibility: body.match(/^ {4}visibility: "([^"]+)"/m)?.[1],
+          href: body.match(/^ {4}href: "([^"]*)"/m)?.[1] ?? "",
+          archived: /^ {4}archived: "/m.test(body),
         }))
         .filter((p) => p.slug);
 
@@ -353,6 +357,28 @@ for (const [project, source] of Object.entries(docSources)) {
   errors.push(...found.errors);
   warnings.push(...found.warnings);
   docPages += pages.length;
+}
+
+// The doc set (lib/doc-set.mjs): every public product with a repository on GitHub
+// that is not archived must have docs covering what a stranger asks. A gap that
+// someone has promised to close is a waiver, with the issue that tracks it, in
+// content/docs/doc-set-waivers.json; a waiver for a gap that is closed is an error.
+const WAIVERS_FILE = path.join(DOCS_DIR, "doc-set-waivers.json");
+const waivers = fs.existsSync(WAIVERS_FILE) ? JSON.parse(fs.readFileSync(WAIVERS_FILE, "utf8")) : {};
+for (const p of PROJECTS.filter((q) => q.visibility === "public" && q.href.startsWith("https://github.com/") && !q.archived)) {
+  const fail = (msg) => errors.push(`content/docs/${p.slug}: doc set: ${msg}`);
+  if (!docSources[p.slug]) {
+    errors.push(`content/docs/${p.slug}: doc set: public product with no docs in sources.json — write docs/guide in its repository and run npm run docs:pull -- ${p.slug}`);
+    continue;
+  }
+  const pages = readDocDir(path.join(DOCS_DIR, p.slug));
+  const { open, stale, bad } = applyWaivers(docSetGaps(pages), waivers[p.slug]);
+  for (const g of open) fail(`${g.label}: ${g.problem}`);
+  for (const id of stale) fail(`waiver for "${id}" is stale — the gap is closed; remove it from doc-set-waivers.json`);
+  for (const id of bad) fail(`waiver "${id}" needs a known id, a why and an issue`);
+}
+for (const slug of Object.keys(waivers)) {
+  if (!PROJECTS.some((p) => p.slug === slug)) errors.push(`content/docs/doc-set-waivers.json: "${slug}" is not a project`);
 }
 
 // ── Methods (ADR 0008) ───────────────────────────────────────────────────────

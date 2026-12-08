@@ -406,6 +406,7 @@
   .filter-row,
   .sort-bar,
   .copy-btn,
+  .copy-md,
   .code-head--bare {
     display: none !important;
   }
