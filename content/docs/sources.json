@@ -62,6 +62,13 @@
     "commit": "536b4664beba15f429e8d660927281288f5c1896",
     "pulled": "2026-12-08"
   },
+  "levelset": {
+    "repo": "Egoushka/levelset",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "8e4096435225df2f5317c8ff77af2f03c154f8fe",
+    "pulled": "2026-12-08"
+  },
   "nytka": {
     "repo": "nytka-app/server",
     "path": "docs/guide",

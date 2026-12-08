@@ -929,6 +929,26 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "levelset",
+    visibility: "public",
+    tech: [".NET 10", "ASP.NET Core", "Headless Chrome", "GitHub Action"],
+    phase:
+      "No release is tagged in the repository yet. The WebMCP checks are all marked draft in the score because WebMCP itself is a draft. Only hosted scanning of private sites is paid; the web check, every catalog check and the GitHub Action are free.",
+    status: "building",
+    name: "Levelset",
+    lang: "C#", shape: "web service, CLI and GitHub Action",
+    href: "https://github.com/Egoushka/levelset",
+    summary:
+      "Gives a website a score out of 100 for how ready it is for AI agents, with a copy-paste fix for each finding.",
+    description:
+      "You give Levelset a URL and it returns a score out of 100, a letter grade and a list of findings. Each finding has an ID, a severity, a link to the spec it comes from and a fix you can copy. It looks at what an agent runs into: WebMCP tools a page registers in the browser, an MCP server the site advertises, x402 payment challenges, llms.txt, robots.txt, the sitemap, markdown versions of pages, and basic hygiene such as HTTPS, bot challenges and response time. It reads descriptors and challenges only: it never calls a tool, submits a form or sends a payment, and it is not a crawler, a security scanner or a load test. It runs as a web page and API, as an MCP tool, as a CLI and as a GitHub Action that can fail a pull request when the score drops or a new error appears. The report has an agent format with ranked fixes and a prompt for each one. The source is available under FSL-1.1-ALv2; each release becomes Apache 2.0 two years after it ships.",
+    topics: ["dotnet", "aspnet", "mcp", "ci-cd"],
+    readings: [
+      { label: "Checks", value: "5 categories", source: "docs/guide/how-it-works.md of the repository: WebMCP, MCP, x402, Discovery, Hygiene" },
+      { label: "Licence", value: "FSL-1.1-ALv2", source: "LICENSE.md of the repository" },
+    ],
+  },
+  {
     slug: "oberih",
     side: true,
     visibility: "private",
