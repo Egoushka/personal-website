@@ -55,6 +55,13 @@
     "commit": "e1ee66aaa84121d6a212a9a443471380b219d119",
     "pulled": "2026-12-02"
   },
+  "periscope": {
+    "repo": "Egoushka/periscope",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "d6630d0340560462872a13e851ff2bf7d8c1281e",
+    "pulled": "2026-12-08"
+  },
   "switchboard": {
     "repo": "Egoushka/switchboard",
     "path": "docs/guide",

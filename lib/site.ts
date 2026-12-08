@@ -748,6 +748,27 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "periscope",
+    visibility: "public",
+    tech: ["Rust", "Axum", "MCP", "Angular", "TypeScript", "Docker", "CDP", "WebDriver BiDi"],
+    phase:
+      "Version 0.1.0. Some behaviour is covered only by tests against fake endpoints, and the guide marks those places as not verified. It publishes no port, has no hosted service, and cannot filter private networks for UDP without host firewall rules.",
+    status: "building",
+    name: "periscope",
+    lang: "Rust", shape: "shared browser",
+    href: "https://github.com/Egoushka/periscope",
+    summary:
+      "A browser an AI agent drives over MCP while a person watches the same session live, takes over for a captcha or a login, and hands back.",
+    description:
+      "A browser that an agent and a person share. The agent drives a session over MCP; you watch the same session live in the web UI. When the agent meets something it must not do itself, such as a captcha, a login or a card number, it asks you to take over, and you hand back when the step is done. Password, card and one-time-code fields are refused for agents, which call handoff instead. A control plane written in Rust owns sessions, saved profiles and memory limits, and speaks MCP, REST and a WebSocket to the Angular UI. Each browser engine runs in its own container behind a small supervisor, and the control plane drives it over CDP or WebDriver BiDi. Four engines are supported (chromium, firefox, moli, lightpanda) plus a fetch tier that reads pages as text without running scripts; with engine auto it picks the lightest one that works. You run it yourself with Docker Compose and put your own reverse proxy in front, because it publishes no port. What is missing: a hosted service, UDP filtering by destination, and verification of the behaviour the guide marks as tested only against fake endpoints.",
+    topics: ["mcp", "docker", "angular"],
+    readings: [
+      { label: "Release", value: "0.1.0", source: "the git tag v0.1.0 of the repository, read 2026-12-08" },
+      { label: "Engines", value: "4, plus a text-only fetch tier", source: "counted in docs/guide/index.md of the repository on 2026-12-08" },
+      { label: "Images", value: "2, published on a v* tag", source: "docs/guide/index.md: ghcr.io/egoushka/periscope and periscope-session, built by the repository’s CI" },
+    ],
+  },
+  {
     slug: "oberih",
     side: true,
     visibility: "private",
