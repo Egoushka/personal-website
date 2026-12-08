@@ -1008,6 +1008,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "subgate",
+    visibility: "public",
+    tech: [".NET 10", "ASP.NET Core", "SQLite", "Docker"],
+    phase:
+      "The README still says design, code starting, and that nothing is released; the guide says release 0.1.0 is published as a container image and runs in observe mode, where it always answers allow and a would field shows what enforce mode would have said. Enforce mode is planned for v0.2. It is independent software, not affiliated with or endorsed by Anthropic, and it serves one owner.",
+    status: "building",
+    name: "subgate",
+    lang: "C#", shape: "self-hosted server",
+    href: "https://github.com/Egoushka/subgate",
+    summary:
+      "A self-hosted ledger that gives each of your programs a paced weekly share of your own AI subscription.",
+    description:
+      "subgate is a small server you run yourself. It tracks the one weekly allowance your AI subscription gives you and splits it into shares, one for each of your programs: a coding agent, a nightly job, an assistant. Before a job, the program asks subgate whether it may start and how much is left; after the job, it reports what it used. subgate sits beside the subscription, never in front of it: your programs still call Anthropic directly on your login. It reads the plan's own meter from what your clients already receive, works out each program's share, and paces it so the allowance grows in a straight line across the week and unused allowance carries forward. It is not a proxy, so it cannot slow down or break a call; it never holds a token or key, and refuses any request that carries one; it does not rotate accounts or change how a client identifies itself; and it is not multi-user. Counters and leases are kept in one SQLite file. It is meant for your own subscription and your own programs, never to be hosted for other people. MIT licensed.",
+    topics: ["dotnet", "aspnet", "self-hosting", "docker"],
+    readings: [
+      { label: "Release", value: "0.1.0, observe mode", source: "docs/guide/quickstart.md of the repository; the README still says nothing is released" },
+    ],
+  },
+  {
     slug: "oberih",
     side: true,
     visibility: "private",
