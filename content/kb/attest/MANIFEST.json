@@ -1,0 +1,2098 @@
+{
+  "repo": "Egoushka/attest",
+  "commit": "97210a8379e032e3d678446101f206d5ed95a8cd",
+  "files": {
+    "COVERAGE.md": "89228714b542e3cd146eb964cec4ff73bb9353a7e964dcf0a8325b465d990e42",
+    "Provenance.tsv": "30bc8640283c220695f9c3b657485ad0413bebdc9c4d230d747a1be748fe31ec",
+    "KNOWN-ISSUES.md": "28c63f1838eadd587895546e7345124d35f63e447e552a7461f850394411ca86",
+    "README.md": "e2ee316b601dc5427ae3108175a62380524641f443e8afe724ddc6db4238b6ae",
+    "corpus/au.vat.tsv": "444e83d0045015b4c6e27297a8911fb88f551fd7cca8236b75c42709a7a576be",
+    "corpus/be.company.tsv": "1154a9f90766986ba320b16d09c06cce4c8230d951f897434486c1f86c449ccc",
+    "corpus/be.vat.tsv": "8b748d31af503e2f173a41e05bd6bdab92c953026e2a3a023904fada6adadce6",
+    "corpus/bg.nationalid.tsv": "0720199bf2fef08936d822edf5abfed476cefa46948f9d7ccb773324728efd5d",
+    "corpus/bic.tsv": "57ae4a502547b345d1c124bce5c61b87abd92708db9a7f3a8bf0eaefe4b7c062",
+    "corpus/br.taxcode.tsv": "fbeae2052d3aaa4402633da960408d9d3e29c3a9dc01afe2b120850817cd2eab",
+    "corpus/cn.nationalid.tsv": "5e0cac5a6b1f0a8af54833fae8b51da466b51ca8620800fe26e844b68235eb25",
+    "corpus/eic.tsv": "b7081e03bb2162e9434674f52d59e69b93f8ae42056a0cc68335528db64b2a8b",
+    "corpus/fi.nationalid.tsv": "579fe177104a1ebd756c92eaee471a34af8e4c13976aab657e71c68936e97b0b",
+    "corpus/fr.company.tsv": "dace302071e55d8dfdedb075ef9ec51fd04da88e356f9add3e94a73a5da7e5fd",
+    "corpus/gtin.tsv": "a254afa67be0efa03fc9e10984f8fc237a09cd9a4ba27597618193fe58f47c50",
+    "corpus/iban.tsv": "e1647f849c9761a3aba59bebaad314f9b97be48342ddf2607cf7d40db127b58b",
+    "corpus/ie.postalcode.tsv": "514a0157b24626dfbd4f0eedb16d51e2b69b6b98789343cd44b7c572fc110ac5",
+    "corpus/imei.tsv": "e9f438b436d3625f8875f5e0fbeb013e8c4fff6e69efae0a7953755624d6e3d7",
+    "corpus/isbn.tsv": "69088ca34bef8a8bc8b8daf354be4a563728c561a1c21f06998605baf8e1ec3c",
+    "corpus/isin.tsv": "da40b4cf7877043232e0e66a74b9b3ac5b28969e69ef687683191a14296f8e69",
+    "corpus/ismn.tsv": "05d7a3eac4f1e235a25ad6fbb6a396b9e41d255daa7c7e31b0f61deda218aa31",
+    "corpus/iso6346.tsv": "f6ac82703f4ebe7297fa61501d0b2f7441b90e410bfc502ab75583fb6a459da7",
+    "corpus/issn.tsv": "500c37c09733411c33bcb155a32d84ba1d41a7389c9d54c5ffc240362153451f",
+    "corpus/ke.taxcode.tsv": "0485865c509adcddee57b47bb68745948b6355824c1f0e42c7f49e77d7724266",
+    "corpus/lei.tsv": "018f208648ff8b194fa2e6f6e7a13c34fbd22b0de28898ac58d5f122f51ddf1c",
+    "corpus/mu.postalcode.tsv": "45db6163d1a0a233702237b0cadb4668d9fef26f8b9519b24fce355db5b00574",
+    "corpus/nace.tsv": "cfa044978e0fb81f7f362a999dfd8cd39e1f741ab90aa15f33cfd8765c2317f7",
+    "corpus/nl.nationalid.tsv": "471f100fff88bd1f36af24d3d6ae0269c5b098de0ec69d97416a9572dd4213e1",
+    "corpus/pl.nationalid.tsv": "9583b9a8f53e62365bc2b8a7a46f3e08eba340009be6467f9147ba302472f70a",
+    "corpus/seed.tsv": "c07bd197d0921d89e743590e4d18a622f7d1c2641369f31d9a1a99085814bd9a"
+  },
+  "ids": {
+    "ad.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ad.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ad.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ad.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ad.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ae.company": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "ae.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ae.postalcode": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "ae.taxcode": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "ae.vat": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "al.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "al.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "al.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "al.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "al.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "am.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "am.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "am.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "am.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "am.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ar.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ar.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ar.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ar.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ar.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "at.company": {
+      "lastmod": "2026-11-11T05:05:50Z",
+      "sha": "5d16db595baa5194ebdc168109d2b25b540cb3af"
+    },
+    "at.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "at.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "at.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "at.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "au.company": {
+      "lastmod": "2026-11-11T05:05:50Z",
+      "sha": "5d16db595baa5194ebdc168109d2b25b540cb3af"
+    },
+    "au.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "au.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "au.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "au.vat": {
+      "lastmod": "2026-11-11T05:05:50Z",
+      "sha": "5d16db595baa5194ebdc168109d2b25b540cb3af"
+    },
+    "az.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "az.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "az.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "az.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "az.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ba.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ba.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ba.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ba.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ba.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "be.company": {
+      "lastmod": "2026-11-11T05:05:50Z",
+      "sha": "5d16db595baa5194ebdc168109d2b25b540cb3af"
+    },
+    "be.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "be.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "be.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "be.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "bg.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "bg.nationalid": {
+      "lastmod": "2026-11-11T06:08:27Z",
+      "sha": "90516ca0854b5936f8afe88b4d5b38c064ff16e2"
+    },
+    "bg.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "bg.taxcode": {
+      "lastmod": "2026-11-11T05:37:46Z",
+      "sha": "b9c4552e30eca99940ce56ac72647ed6040ddc05"
+    },
+    "bg.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "bh.company": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "bh.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "bh.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "bh.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "bh.vat": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "bic": {
+      "lastmod": "2026-11-11T05:10:46Z",
+      "sha": "f3694190256ef6457b185d7c82facb8df5a65fe8"
+    },
+    "bo.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "bo.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "bo.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "bo.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "bo.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "br.company": {
+      "lastmod": "2026-11-11T05:05:50Z",
+      "sha": "5d16db595baa5194ebdc168109d2b25b540cb3af"
+    },
+    "br.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "br.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "br.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "br.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "by.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "by.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "by.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "by.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "by.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ca.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ca.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ca.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ca.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ca.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ch.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ch.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ch.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ch.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ch.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cl.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cl.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cl.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cl.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cl.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cn.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cn.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cn.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cn.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cn.vat": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "co.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "co.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "co.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "co.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "co.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cr.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cr.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cr.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cr.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cr.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cu.company": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "cu.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cu.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cu.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cu.vat": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "cy.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cy.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cy.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cy.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cy.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cz.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cz.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cz.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cz.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "cz.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "de.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "de.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "de.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "de.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "de.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "dk.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "dk.nationalid": {
+      "lastmod": "2026-11-11T05:37:46Z",
+      "sha": "b9c4552e30eca99940ce56ac72647ed6040ddc05"
+    },
+    "dk.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "dk.taxcode": {
+      "lastmod": "2026-11-11T05:37:46Z",
+      "sha": "b9c4552e30eca99940ce56ac72647ed6040ddc05"
+    },
+    "dk.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "do.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "do.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "do.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "do.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "do.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "dz.company": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "dz.nationalid": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "dz.postalcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "dz.taxcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "dz.vat": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "ec.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ec.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ec.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ec.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ec.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ecnumber": {
+      "lastmod": "2026-11-11T06:14:21Z",
+      "sha": "53ded749d16e8d6aef790d98113e9624b0d73f22"
+    },
+    "ee.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ee.nationalid": {
+      "lastmod": "2026-11-11T05:37:46Z",
+      "sha": "b9c4552e30eca99940ce56ac72647ed6040ddc05"
+    },
+    "ee.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ee.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ee.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "eg.company": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "eg.nationalid": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "eg.postalcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "eg.taxcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "eg.vat": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "eic": {
+      "lastmod": "2026-11-11T06:14:21Z",
+      "sha": "53ded749d16e8d6aef790d98113e9624b0d73f22"
+    },
+    "es.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "es.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "es.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "es.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "es.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "fi.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "fi.nationalid": {
+      "lastmod": "2026-11-11T05:37:46Z",
+      "sha": "b9c4552e30eca99940ce56ac72647ed6040ddc05"
+    },
+    "fi.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "fi.taxcode": {
+      "lastmod": "2026-11-11T05:37:46Z",
+      "sha": "b9c4552e30eca99940ce56ac72647ed6040ddc05"
+    },
+    "fi.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "fo.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "fo.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "fo.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "fo.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "fo.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "fr.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "fr.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "fr.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "fr.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "fr.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "gb.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "gb.nationalid": {
+      "lastmod": "2026-11-11T05:05:50Z",
+      "sha": "5d16db595baa5194ebdc168109d2b25b540cb3af"
+    },
+    "gb.postalcode": {
+      "lastmod": "2026-11-11T05:05:50Z",
+      "sha": "5d16db595baa5194ebdc168109d2b25b540cb3af"
+    },
+    "gb.taxcode": {
+      "lastmod": "2026-11-11T05:05:50Z",
+      "sha": "5d16db595baa5194ebdc168109d2b25b540cb3af"
+    },
+    "gb.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ge.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ge.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ge.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ge.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ge.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "gh.company": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "gh.nationalid": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "gh.postalcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "gh.taxcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "gh.vat": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "gn.company": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "gn.nationalid": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "gn.postalcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "gn.taxcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "gn.vat": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "gr.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "gr.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "gr.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "gr.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "gr.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "gt.company": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "gt.nationalid": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "gt.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "gt.taxcode": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "gt.vat": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "gtin": {
+      "lastmod": "2026-11-11T05:10:46Z",
+      "sha": "f3694190256ef6457b185d7c82facb8df5a65fe8"
+    },
+    "hk.company": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "hk.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "hk.postalcode": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "hk.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "hk.vat": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "hr.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "hr.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "hr.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "hr.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "hr.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "hu.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "hu.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "hu.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "hu.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "hu.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "iban": {
+      "lastmod": "2026-11-11T05:09:15Z",
+      "sha": "fadf5f33ef9774ec4f8c46f93901b8713faa6ab4"
+    },
+    "id.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "id.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "id.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "id.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "id.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ie.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ie.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ie.postalcode": {
+      "lastmod": "2026-11-11T05:05:50Z",
+      "sha": "5d16db595baa5194ebdc168109d2b25b540cb3af"
+    },
+    "ie.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ie.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "il.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "il.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "il.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "il.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "il.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "imei": {
+      "lastmod": "2026-11-11T05:22:25Z",
+      "sha": "5155d3566a3b31a61425ae566c5d1461b8304787"
+    },
+    "in.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "in.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "in.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "in.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "in.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "is.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "is.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "is.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "is.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "is.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "isbn": {
+      "lastmod": "2026-11-11T05:10:46Z",
+      "sha": "f3694190256ef6457b185d7c82facb8df5a65fe8"
+    },
+    "isin": {
+      "lastmod": "2026-11-11T05:10:46Z",
+      "sha": "f3694190256ef6457b185d7c82facb8df5a65fe8"
+    },
+    "ismn": {
+      "lastmod": "2026-11-11T05:22:25Z",
+      "sha": "5155d3566a3b31a61425ae566c5d1461b8304787"
+    },
+    "iso6346": {
+      "lastmod": "2026-11-11T05:22:25Z",
+      "sha": "5155d3566a3b31a61425ae566c5d1461b8304787"
+    },
+    "issn": {
+      "lastmod": "2026-11-11T05:10:46Z",
+      "sha": "f3694190256ef6457b185d7c82facb8df5a65fe8"
+    },
+    "it.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "it.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "it.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "it.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "it.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "jp.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "jp.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "jp.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "jp.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "jp.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ke.company": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "ke.nationalid": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "ke.postalcode": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "ke.taxcode": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "ke.vat": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "kr.company": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "kr.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "kr.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "kr.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "kr.vat": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "kz.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "kz.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "kz.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "kz.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "kz.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lei": {
+      "lastmod": "2026-11-11T05:10:46Z",
+      "sha": "f3694190256ef6457b185d7c82facb8df5a65fe8"
+    },
+    "li.company": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "li.nationalid": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "li.postalcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "li.taxcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "li.vat": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "lt.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lt.nationalid": {
+      "lastmod": "2026-11-11T05:37:46Z",
+      "sha": "b9c4552e30eca99940ce56ac72647ed6040ddc05"
+    },
+    "lt.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lt.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lt.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lu.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lu.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lu.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lu.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lu.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lv.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lv.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lv.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lv.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "lv.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ma.company": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "ma.nationalid": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "ma.postalcode": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "ma.taxcode": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "ma.vat": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "mc.company": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "mc.nationalid": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "mc.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mc.taxcode": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "mc.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "md.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "md.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "md.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "md.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "md.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "me.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "me.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "me.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "me.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "me.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mk.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mk.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mk.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mk.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mk.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mt.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mt.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mt.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mt.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mt.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mu.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mu.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mu.postalcode": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "mu.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mu.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mx.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mx.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mx.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mx.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mx.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "my.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "my.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "my.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "my.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "my.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "mz.company": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "mz.nationalid": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "mz.postalcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "mz.taxcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "mz.vat": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "nace": {
+      "lastmod": "2026-11-11T06:14:21Z",
+      "sha": "53ded749d16e8d6aef790d98113e9624b0d73f22"
+    },
+    "ng.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ng.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ng.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ng.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ng.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "nl.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "nl.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "nl.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "nl.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "nl.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "no.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "no.nationalid": {
+      "lastmod": "2026-11-11T05:37:46Z",
+      "sha": "b9c4552e30eca99940ce56ac72647ed6040ddc05"
+    },
+    "no.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "no.taxcode": {
+      "lastmod": "2026-11-11T05:37:46Z",
+      "sha": "b9c4552e30eca99940ce56ac72647ed6040ddc05"
+    },
+    "no.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "nz.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "nz.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "nz.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "nz.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "nz.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "om.company": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "om.nationalid": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "om.postalcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "om.taxcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "om.vat": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "oss": {
+      "lastmod": "2026-11-11T06:14:21Z",
+      "sha": "53ded749d16e8d6aef790d98113e9624b0d73f22"
+    },
+    "pe.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pe.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pe.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pe.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pe.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ph.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ph.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ph.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ph.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ph.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pk.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pk.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pk.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pk.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pk.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pl.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pl.nationalid": {
+      "lastmod": "2026-11-11T05:37:46Z",
+      "sha": "b9c4552e30eca99940ce56ac72647ed6040ddc05"
+    },
+    "pl.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pl.taxcode": {
+      "lastmod": "2026-11-11T05:37:46Z",
+      "sha": "b9c4552e30eca99940ce56ac72647ed6040ddc05"
+    },
+    "pl.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pt.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pt.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pt.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pt.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "pt.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "py.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "py.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "py.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "py.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "py.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ro.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ro.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ro.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ro.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ro.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "rs.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "rs.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "rs.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "rs.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "rs.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ru.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ru.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ru.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ru.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ru.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "se.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "se.nationalid": {
+      "lastmod": "2026-11-11T05:37:46Z",
+      "sha": "b9c4552e30eca99940ce56ac72647ed6040ddc05"
+    },
+    "se.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "se.taxcode": {
+      "lastmod": "2026-11-11T05:37:46Z",
+      "sha": "b9c4552e30eca99940ce56ac72647ed6040ddc05"
+    },
+    "se.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "seed": {
+      "lastmod": "2026-11-11T06:14:21Z",
+      "sha": "53ded749d16e8d6aef790d98113e9624b0d73f22"
+    },
+    "sg.company": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "sg.nationalid": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "sg.postalcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "sg.taxcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "sg.vat": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "si.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "si.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "si.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "si.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "si.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sk.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sk.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sk.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sk.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sk.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sm.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sm.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sm.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sm.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sm.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sn.company": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "sn.nationalid": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "sn.postalcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "sn.taxcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "sn.vat": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "sv.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sv.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sv.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sv.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "sv.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "th.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "th.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "th.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "th.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "th.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "tn.company": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "tn.nationalid": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "tn.postalcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "tn.taxcode": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "tn.vat": {
+      "lastmod": "2026-11-11T06:24:00Z",
+      "sha": "675eb81b7d42b81d18124b4c80a8732d11858ed9"
+    },
+    "tr.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "tr.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "tr.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "tr.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "tr.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "tw.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "tw.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "tw.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "tw.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "tw.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ua.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ua.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ua.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ua.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ua.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "us.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "us.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "us.postalcode": {
+      "lastmod": "2026-11-11T05:05:50Z",
+      "sha": "5d16db595baa5194ebdc168109d2b25b540cb3af"
+    },
+    "us.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "us.vat": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "uy.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "uy.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "uy.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "uy.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "uy.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "uz.company": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "uz.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "uz.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "uz.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "uz.vat": {
+      "lastmod": "2026-11-11T05:03:09Z",
+      "sha": "8cd848ab9be97252a2046fa1ebb2738f440c1aa4"
+    },
+    "ve.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ve.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ve.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ve.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "ve.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "vn.company": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "vn.nationalid": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "vn.postalcode": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "vn.taxcode": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "vn.vat": {
+      "lastmod": "2026-11-11T05:12:11Z",
+      "sha": "f6b3cfa018be676ca427a7fc09197de3004a46d5"
+    },
+    "za.company": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "za.nationalid": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "za.postalcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "za.taxcode": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    },
+    "za.vat": {
+      "lastmod": "2026-11-11T03:23:14Z",
+      "sha": "0c06014712ac32ba51c95e632573a9f539f8229d"
+    }
+  }
+}
