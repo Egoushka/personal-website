@@ -35,8 +35,6 @@ export default function StatsPage() {
           s && rows ? (
             <>
               <span>{rows.length} public repos</span>
-              <span>{fmt(s.views ?? 0)} views</span>
-              <span>{fmt(s.visitors ?? 0)} visitor-days</span>
               <span>counting since {s.since ?? "the first snapshot"}</span>
               <span>read {s.generated.slice(0, 10)}</span>
             </>
