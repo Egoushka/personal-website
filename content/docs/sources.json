@@ -41,6 +41,13 @@
     "commit": "37ea771b01df9296be475e4050a352070e21de58",
     "pulled": "2026-10-05"
   },
+  "claude-mods": {
+    "repo": "Egoushka/claude-mods",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "3287d59364199adb2b5ac3167477145de4e35fb6",
+    "pulled": "2026-12-08"
+  },
   "devbox-mcp": {
     "repo": "Egoushka/devbox-mcp",
     "path": "docs/guide",

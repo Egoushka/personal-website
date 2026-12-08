@@ -908,6 +908,27 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "claude-mods",
+    visibility: "public",
+    tech: ["TypeScript", "Claude Code plugins", "Claude Code hooks", "MCP"],
+    phase:
+      "Mod versions run from 0.1.0 to 0.1.4. Not every mod has been looked at on screen in every surface: the redline, runstrip and switchboard READMEs say the Desktop app has not been checked. guardrails is a seatbelt against mistakes, not a security boundary.",
+    status: "running",
+    name: "claude-mods",
+    lang: "TypeScript", shape: "plugin marketplace",
+    href: "https://github.com/Egoushka/claude-mods",
+    summary:
+      "A marketplace of mods for Claude Code: each is a plugin whose hooks are one TypeScript module, and each installs on its own.",
+    description:
+      "A mod is a Claude Code plugin whose hooks are one TypeScript module running inside the CLI. It can stop or rewrite a tool call, edit what the model reads, draw a pane or a row above the prompt, call MCP servers and make its own model requests. Each mod is a folder under mods/, listed in the marketplace file, and installs on its own; no mod needs another and there is no install-everything step. The mods cover boundaries and secret masking (guardrails), model routing and context coaching (thrift), moving unused tools behind ToolSearch (tool-diet), stripping filler and flagging claims with no source (voice), memory recall (recall), a usage-window toast (ratewatch), a /cockpit pane (cockpit), typed shell tools (cli-tools), a read-only reviewer (rival), mod proposals you approve in a dialog (forge), active hours per repository (ledger), file-change replay (replay), and rows for a waiting session, a running chargehand run and a red health command or CI (switchboard, runstrip, redline). Mods run with your session’s access, so the guide says to read a mod before installing it. Every personal value, such as hosts, MCP server names and paths, is a setting that defaults to off.",
+    topics: ["typescript"],
+    readings: [
+      { label: "Mods", value: "15", source: "counted in mods/ and in the marketplace file of the repository on 2026-12-08; its README says sixteen, the folder and the file hold fifteen" },
+      { label: "Versions", value: "0.1.0 to 0.1.4", source: "docs/guide/index.md of the repository, citing each mod’s .claude-plugin/plugin.json" },
+      { label: "CI", value: "validates and tests every mod against a pinned Claude Code release", source: "docs/guide/index.md of the repository, citing .github/workflows/ci.yml" },
+    ],
+  },
+  {
     slug: "oberih",
     side: true,
     visibility: "private",
