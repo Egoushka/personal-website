@@ -220,6 +220,11 @@ export type Project = {
   phase?: string;
   /** One line. This is what the homepage and the index show. */
   summary: string;
+  /**
+   * The day the repository was archived, when it was: an archived product owes
+   * no docs set (lib/doc-set.mjs) and nobody is told to install it.
+   */
+  archived?: string;
   /** The full account, on the project's own page. */
   description: string;
   /**
@@ -536,6 +541,7 @@ export const projects: Project[] = [
     name: "devbox-mcp",
     lang: "JavaScript", shape: "MCP server",
     href: "https://github.com/Egoushka/devbox-mcp",
+    archived: "2026-09-23",
     summary:
       "Let an assistant run a project's real test suite and a SonarQube scan without handing it a shell or the Docker socket. Archived 2026-11-01: nothing called it after the migration check on 2026-10-31.",
     description:
@@ -623,6 +629,7 @@ export const projects: Project[] = [
     name: "whetstone",
     lang: "C#", shape: "prompt enhancer",
     href: "https://github.com/Egoushka/whetstone",
+    archived: "2026-11-01",
     summary:
       "A prompt enhancer meant to learn from my own past prompts. It never got the labels to promote a winner, so I archived it.",
     description:
@@ -738,6 +745,285 @@ export const projects: Project[] = [
       { label: "MCP tools", value: "22: 19 read, 3 write behind an admin token", source: "the server README table; its ROADMAP counts 16, so the number is the README’s" },
       { label: "Tests", value: "1,897 Fact and Theory methods", source: "counted with git grep over tests/ on origin/main, 2026-12-02; not run" },
       { label: "Users", value: "1 — me", source: "counted" },
+    ],
+  },
+  {
+    slug: "periscope",
+    visibility: "public",
+    tech: ["Rust", "Axum", "MCP", "Angular", "TypeScript", "Docker", "CDP", "WebDriver BiDi"],
+    phase:
+      "Version 0.1.0. Some behaviour is covered only by tests against fake endpoints, and the guide marks those places as not verified. It publishes no port, has no hosted service, and cannot filter private networks for UDP without host firewall rules.",
+    status: "building",
+    name: "periscope",
+    lang: "Rust", shape: "shared browser",
+    href: "https://github.com/Egoushka/periscope",
+    summary:
+      "A browser an AI agent drives over MCP while a person watches the same session live, takes over for a captcha or a login, and hands back.",
+    description:
+      "A browser that an agent and a person share. The agent drives a session over MCP; you watch the same session live in the web UI. When the agent meets something it must not do itself, such as a captcha, a login or a card number, it asks you to take over, and you hand back when the step is done. Password, card and one-time-code fields are refused for agents, which call handoff instead. A control plane written in Rust owns sessions, saved profiles and memory limits, and speaks MCP, REST and a WebSocket to the Angular UI. Each browser engine runs in its own container behind a small supervisor, and the control plane drives it over CDP or WebDriver BiDi. Four engines are supported (chromium, firefox, moli, lightpanda) plus a fetch tier that reads pages as text without running scripts; with engine auto it picks the lightest one that works. You run it yourself with Docker Compose and put your own reverse proxy in front, because it publishes no port. What is missing: a hosted service, UDP filtering by destination, and verification of the behaviour the guide marks as tested only against fake endpoints.",
+    topics: ["mcp", "docker", "angular"],
+    readings: [
+      { label: "Release", value: "0.1.0", source: "the git tag v0.1.0 of the repository, read 2026-12-08" },
+      { label: "Engines", value: "4, plus a text-only fetch tier", source: "counted in docs/guide/index.md of the repository on 2026-12-08" },
+      { label: "Images", value: "2, published on a v* tag", source: "docs/guide/index.md: ghcr.io/egoushka/periscope and periscope-session, built by the repository’s CI" },
+    ],
+  },
+  {
+    slug: "handdesk",
+    visibility: "public",
+    tech: ["Swift", "ScreenCaptureKit", "H.264", "TypeScript", "WebXR", "Vite", "WebSocket"],
+    phase:
+      "Version 0.4.0. macOS 14 or newer only. Mac audio, clipboard sync, Mac notifications in space and dictation are not built, the build is not signed or notarized by Apple, and the gesture thresholds are starting values that have not been tuned on a headset.",
+    status: "running",
+    name: "handdesk",
+    lang: "Swift", shape: "Mac desktop in a headset",
+    href: "https://github.com/Egoushka/handdesk",
+    summary:
+      "Shows a Mac’s displays as panels in a Meta Quest 3 and turns hand movements into Mac mouse and keyboard events.",
+    description:
+      "Use a Mac on a Meta Quest 3 with your hands: pinch to click, two fingers to scroll, a three-finger swipe to switch Spaces, and a virtual keyboard you type on at your real desk. A small Swift agent on the Mac captures the displays with ScreenCaptureKit, encodes them as H.264 and serves them, with a web page, on localhost. You open that page in the Quest Browser; there is no APK and no store. The page reads hand joints with WebXR, classifies gestures in TypeScript and sends JSON events to the agent over one WebSocket, and the agent posts them to macOS as mouse and key events. The Quest reaches the Mac through adb reverse. There is no cloud service and no telemetry; the stream goes only to the paired headset. It does not run on Windows or Linux, and it does not forward audio, sync the clipboard, show Mac notifications in space or take dictation.",
+    topics: ["typescript"],
+    readings: [
+      { label: "Release", value: "v0.4.0", source: "the latest git tag and release of the repository, read 2026-12-08" },
+      { label: "Platform", value: "macOS 14 or newer, Meta Quest 3", source: "platforms in agent/Package.swift of the repository; the Quest model is from docs/guide/index.md" },
+      { label: "Data leaves the Mac", value: "only to the paired headset", source: "docs/guide/index.md and THREAT-MODEL.md of the repository; no cloud service, no telemetry" },
+    ],
+  },
+  {
+    slug: "tin",
+    visibility: "public",
+    tech: ["Rust", "Kotlin", "MCP", "Android AppFunctions", "macOS App Intents", "Shizuku", "TOML"],
+    phase:
+      "Active. It has no TLS (the approvals server URL is http, meant for a private network), does not serve other users or work profiles, does not run on iOS, and does not pass App Intent parameters on the Mac yet.",
+    status: "running",
+    name: "tin",
+    lang: "Rust", shape: "MCP server",
+    href: "https://github.com/Egoushka/tin",
+    summary:
+      "Lets an AI agent use an Android phone or a Mac through MCP: each app’s own functions and the device’s state become typed tools, and nothing changes without a tap.",
+    description:
+      "A small Rust program that turns what a phone or a Mac can do into tools for an AI agent, over MCP. On Android 16 it lists every AppFunction the installed apps publish and exposes each as a tool with a JSON Schema, next to system tools for notifications, usage, the foreground app, screen text, a numbered screenshot, battery and connectivity, and write verbs such as tap, swipe, type_text and launch. On a Mac the App Intents that installed apps publish become tools, beside memory, process and launch-agent tools. Speech to text on the phone is off by default. On Android it runs as the shell user, started by the tin app through Shizuku, and your computer reaches it with adb forward. Nothing runs unless a policy file names it, anything that changes state is held until you tap Run in the approvals app, and anything that can move money never runs: banking packages and function ids containing words such as topup, pay or transfer are refused, and a false positive is the safe direction. It makes no call to a server from the phone. The code is MIT, except two Android folders under GPL-3.0.",
+    topics: ["mcp"],
+    readings: [
+      { label: "Release", value: "v0.1.79", source: "the latest git tag of the repository, read 2026-12-08" },
+      { label: "Money", value: "never runs, whatever the policy says", source: "core/src/policy.rs of the repository, as described in docs/guide/index.md" },
+      { label: "State changes", value: "held until a tap in the approvals app", source: "docs/guide/index.md of the repository" },
+      { label: "Licence", value: "MIT; two folders GPL-3.0", source: "android/kvaesitso and android/home, per docs/guide/index.md" },
+    ],
+  },
+  {
+    slug: "agent-checks",
+    visibility: "public",
+    tech: ["Python", "ast-grep", "ruff", "typos", "shellcheck", "lefthook", "GitHub Actions", "Claude Code hooks"],
+    phase:
+      "Version 0.1.6. It is not on PyPI or the GitHub Marketplace yet and installs from a git tag. The change-record format is a draft (v0.1).",
+    status: "running",
+    name: "agent-checks",
+    lang: "Python", shape: "diff checker",
+    href: "https://github.com/Egoushka/agent-checks",
+    summary:
+      "Checks the lines a change adds and fails with a message written to the coding agent that wrote them: what is wrong and what to do instead.",
+    description:
+      "A command line tool in Python (3.11 or newer, standard library only at run time) that runs the same check in four places: on a Claude Code edit as a PostToolUse hook, on git commit through lefthook, on a pull request as a GitHub Action, and by hand or from an orchestrator. It looks only at lines the change adds, so old code never blocks new work. Three passes run in parallel: regular-expression rules on the added lines, structural rules run by ast-grep, and the linters typos, ruff and shellcheck filtered to the added lines. The rules catch skipped, focused or tautological tests, tests with no assertion, fixed sleeps in tests, deleted tests and assertions, empty catches, silenced warnings, weakened quality gates, stubs, to-do markers with no issue, commented-out code, committed private keys and .env files, and a few Docker Compose and .NET mistakes. It is a mechanism for repositories you own, not a prompt file. It is not a formatter, not a linter for old code (check --all is a report, not a gate), and it does not run builds or tests; the one exception is diff coverage, which reads a coverage report your tests already wrote.",
+    topics: ["python", "ci-cd"],
+    readings: [
+      { label: "Release", value: "0.1.6", source: "version in pyproject.toml of the repository, and its git tag v0.1.6, read 2026-12-08" },
+      { label: "Runs in", value: "4 places", source: "counted in docs/guide/index.md of the repository on 2026-12-08: Claude Code hook, git commit, GitHub Action, by hand" },
+      { label: "Distribution", value: "git tag only", source: "docs/guide/index.md of the repository: not on PyPI or the GitHub Marketplace yet" },
+    ],
+  },
+  {
+    slug: "warp-swiftbar",
+    visibility: "public",
+    tech: ["Bash", "SwiftBar", "warp-cli", "jq", "launchctl"],
+    phase:
+      "Version 0.1.0, one script with no release artifacts. I could not run it against a live WARP client while its docs were written, so menu behaviour comes from reading the script and from two offline test scripts. macOS only.",
+    status: "running",
+    name: "warp-swiftbar",
+    lang: "Bash", shape: "menu-bar plugin",
+    href: "https://github.com/Egoushka/warp-swiftbar",
+    summary:
+      "A SwiftBar menu-bar plugin for the Cloudflare WARP client, so the app window can be closed and the tunnel kept.",
+    description:
+      "One shell script that SwiftBar runs every 10 seconds and draws as a menu-bar item. It talks to the WARP daemon through warp-cli, the same way the official app does. It shows a status icon (connected, connecting, disconnected, daemon down), connect and disconnect (hidden when your organization locks the switch), the countdown to your organization’s auto-reconnect after a manual disconnect, the organization, mode and tunnel protocol, a virtual-network switcher, and the split-tunnel list, where a click copies an entry. A red label appears when the network interface that carries Tailscale traffic changes 3 or more times in 5 minutes. Freeze stops and disables the WARP daemon so nothing can reconnect it; that switches off the daemon that enforces an organization’s policy, so it is for a machine where that is yours to decide. It does not override Zero Trust policy, it is not a WARP client (the Cloudflare app must be installed, because the daemon and warp-cli come with it), and it runs on macOS only.",
+    topics: ["tailscale"],
+    readings: [
+      { label: "Release", value: "v0.1.0", source: "the xbar.version line of warp.10s.sh in the repository, read 2026-12-08" },
+      { label: "Refresh", value: "every 10 seconds", source: "the 10s in the file name warp.10s.sh, which is SwiftBar’s convention" },
+      { label: "Flapping rule", value: "3 or more interface changes in 5 minutes", source: "docs/guide/index.md of the repository" },
+      { label: "Tests", value: "2 scripts, run offline", source: "test/flap.sh and test/freeze.sh, counted in the repository on 2026-12-08; not run here" },
+    ],
+  },
+  {
+    slug: "brickyard",
+    visibility: "public",
+    tech: ["Rust", "tree-sitter", "SQLite", "BLAKE3", "MCP", "clap", "rayon"],
+    phase:
+      "Version 0.1.0, built from source; there is no binary release. It knows definitions, not types or references, and it matches by words, not embeddings.",
+    status: "building",
+    name: "brickyard",
+    lang: "Rust", shape: "code index",
+    href: "https://github.com/Egoushka/brickyard",
+    summary:
+      "Keeps a repository’s code as a database of parts, so you or an agent can ask whether a function already exists before writing it.",
+    description:
+      "A part is one definition: a function, method, class, struct, trait, interface, type, enum or impl block. Brickyard parses the files with tree-sitter, stores every part in a local SQLite database, and answers in one line per part. find takes plain words or identifiers and returns the matching parts, best first; show prints the current source of one part; dups groups parts with the same shape, most duplicated lines first, which lists copy-paste clones that differ only in names and literals. Before each answer it re-indexes the files that changed. It reads Rust, Python, TypeScript, JavaScript, Go and C#, and it runs as an MCP server so an agent can call find and show itself. It is not a language server (it parses without building the project), not a semantic search, and not a service: it is one binary, the index is a file on your disk, and nothing is uploaded.",
+    topics: ["mcp"],
+    readings: [
+      { label: "Release", value: "0.1.0", source: "version in Cargo.toml of the repository, read 2026-12-08; no git tag and no binary release exist" },
+      { label: "Languages", value: "6", source: "counted in docs/guide/index.md of the repository on 2026-12-08: Rust, Python, TypeScript, JavaScript, Go, C#" },
+      { label: "MCP tools", value: "4", source: "the count named in docs/guide/index.md of the repository, which lists them in docs/guide/mcp.md" },
+      { label: "Index", value: "one SQLite file on your disk", source: "docs/guide/index.md of the repository; nothing is uploaded" },
+    ],
+  },
+  {
+    slug: "switchknife",
+    visibility: "public",
+    packages: [
+      { name: "Switchknife.Facts", href: "https://www.nuget.org/packages/Switchknife.Facts" },
+      { name: "Switchknife.Facts.Testing", href: "https://www.nuget.org/packages/Switchknife.Facts.Testing" },
+      { name: "Switchknife.Hosting", href: "https://www.nuget.org/packages/Switchknife.Hosting" },
+      { name: "Switchknife.Journal", href: "https://www.nuget.org/packages/Switchknife.Journal" },
+      { name: "Switchknife.McpGuard", href: "https://www.nuget.org/packages/Switchknife.McpGuard" },
+      { name: "Switchknife.Migrations", href: "https://www.nuget.org/packages/Switchknife.Migrations" },
+      { name: "Switchknife.Testing.Http", href: "https://www.nuget.org/packages/Switchknife.Testing.Http" },
+      { name: "Switchknife.Testing.Postgres", href: "https://www.nuget.org/packages/Switchknife.Testing.Postgres" },
+    ],
+    tech: ["C#", ".NET 10", "Native AOT", "PostgreSQL", "SQLite", "Testcontainers", "NuGet"],
+    phase:
+      "Versions are 0.x, so an API may change between minor versions. 8 of the 12 packages are on nuget.org; Journal.Postgres, Knowledge, Pace and SafeFetch are built from a clone.",
+    status: "building",
+    name: "Switchknife",
+    lang: "C#", shape: "library family",
+    href: "https://github.com/Egoushka/switchknife",
+    summary:
+      "Small .NET 10 libraries for services that run unwatched: a durable step journal, bi-temporal facts, a guarded fetch, a migration runner.",
+    description:
+      "A family of small .NET 10 libraries in one repository, MIT licensed. Each package does one job, works with Native AOT and does not depend on the others unless its page says so. Facts keeps bi-temporal facts in PostgreSQL. Journal is a durable step journal on SQLite, with Journal.Postgres as its PostgreSQL store. Hosting is a polling BackgroundService that never stops the host. McpGuard checks origin, bearer token and host for an MCP endpoint. Migrations applies embedded SQL scripts to PostgreSQL. SafeFetch fetches a URL named by untrusted input safely. Pace is a pacing engine for a shared AI subscription allowance. Knowledge adds retrieval and an ideas chain over Facts. Testing.Http is a stub HttpMessageHandler and Testing.Postgres a PostgreSQL container for integration tests. A tag of the form package/vversion releases one package alone. It is not a framework: there is no shared host, container or configuration system to adopt. Journal is not a workflow engine, Facts never calls a model and never holds your source text, and there is no hosted service.",
+    topics: ["dotnet", "postgres", "mcp"],
+    readings: [
+      { label: "Packages", value: "12 in the repository, 8 on nuget.org", source: "counted in src/ of the repository, and checked against the nuget.org package index, both on 2026-12-08" },
+      { label: "Native AOT", value: "11 of 12 packages", source: "docs/guide/index.md of the repository: every package except Switchknife.Testing.Postgres, whose Testcontainers dependency has no AOT support" },
+      { label: "Versions", value: "0.x", source: "docs/guide/index.md of the repository; the API may change between minor versions" },
+    ],
+  },
+  {
+    slug: "claude-mods",
+    visibility: "public",
+    tech: ["TypeScript", "Claude Code plugins", "Claude Code hooks", "MCP"],
+    phase:
+      "Mod versions run from 0.1.0 to 0.1.4. Not every mod has been looked at on screen in every surface: the redline, runstrip and switchboard READMEs say the Desktop app has not been checked. guardrails is a seatbelt against mistakes, not a security boundary.",
+    status: "running",
+    name: "claude-mods",
+    lang: "TypeScript", shape: "plugin marketplace",
+    href: "https://github.com/Egoushka/claude-mods",
+    summary:
+      "A marketplace of mods for Claude Code: each is a plugin whose hooks are one TypeScript module, and each installs on its own.",
+    description:
+      "A mod is a Claude Code plugin whose hooks are one TypeScript module running inside the CLI. It can stop or rewrite a tool call, edit what the model reads, draw a pane or a row above the prompt, call MCP servers and make its own model requests. Each mod is a folder under mods/, listed in the marketplace file, and installs on its own; no mod needs another and there is no install-everything step. The mods cover boundaries and secret masking (guardrails), model routing and context coaching (thrift), moving unused tools behind ToolSearch (tool-diet), stripping filler and flagging claims with no source (voice), memory recall (recall), a usage-window toast (ratewatch), a /cockpit pane (cockpit), typed shell tools (cli-tools), a read-only reviewer (rival), mod proposals you approve in a dialog (forge), active hours per repository (ledger), file-change replay (replay), and rows for a waiting session, a running chargehand run and a red health command or CI (switchboard, runstrip, redline). Mods run with your session’s access, so the guide says to read a mod before installing it. Every personal value, such as hosts, MCP server names and paths, is a setting that defaults to off.",
+    topics: ["typescript"],
+    readings: [
+      { label: "Mods", value: "15", source: "counted in mods/ and in the marketplace file of the repository on 2026-12-08; its README says sixteen, the folder and the file hold fifteen" },
+      { label: "Versions", value: "0.1.0 to 0.1.4", source: "docs/guide/index.md of the repository, citing each mod’s .claude-plugin/plugin.json" },
+      { label: "CI", value: "validates and tests every mod against a pinned Claude Code release", source: "docs/guide/index.md of the repository, citing .github/workflows/ci.yml" },
+    ],
+  },
+  {
+    slug: "levelset",
+    visibility: "public",
+    tech: [".NET 10", "ASP.NET Core", "Headless Chrome", "GitHub Action"],
+    phase:
+      "No release is tagged in the repository yet. The WebMCP checks are all marked draft in the score because WebMCP itself is a draft. Only hosted scanning of private sites is paid; the web check, every catalog check and the GitHub Action are free.",
+    status: "building",
+    name: "Levelset",
+    lang: "C#", shape: "web service, CLI and GitHub Action",
+    href: "https://github.com/Egoushka/levelset",
+    summary:
+      "Gives a website a score out of 100 for how ready it is for AI agents, with a copy-paste fix for each finding.",
+    description:
+      "You give Levelset a URL and it returns a score out of 100, a letter grade and a list of findings. Each finding has an ID, a severity, a link to the spec it comes from and a fix you can copy. It looks at what an agent runs into: WebMCP tools a page registers in the browser, an MCP server the site advertises, x402 payment challenges, llms.txt, robots.txt, the sitemap, markdown versions of pages, and basic hygiene such as HTTPS, bot challenges and response time. It reads descriptors and challenges only: it never calls a tool, submits a form or sends a payment, and it is not a crawler, a security scanner or a load test. It runs as a web page and API, as an MCP tool, as a CLI and as a GitHub Action that can fail a pull request when the score drops or a new error appears. The report has an agent format with ranked fixes and a prompt for each one. The source is available under FSL-1.1-ALv2; each release becomes Apache 2.0 two years after it ships.",
+    topics: ["dotnet", "aspnet", "mcp", "ci-cd"],
+    readings: [
+      { label: "Checks", value: "5 categories", source: "docs/guide/how-it-works.md of the repository: WebMCP, MCP, x402, Discovery, Hygiene" },
+      { label: "Licence", value: "FSL-1.1-ALv2", source: "LICENSE.md of the repository" },
+    ],
+  },
+  {
+    slug: "ghgate",
+    visibility: "public",
+    tech: ["Go", "Docker"],
+    phase:
+      "The README calls this version v0 and tags v0.1.0 and v0.1.1. The Go tests run against a fake upstream; the live check, scripts/e2e.sh, needs a real token. The admin listener has no authentication, so it belongs on a private network. There is no disk cache, no per-client budget, no webhook-fed state and no dashboard.",
+    status: "running",
+    name: "ghgate",
+    lang: "Go", shape: "forward proxy",
+    href: "https://github.com/Egoushka/ghgate",
+    summary:
+      "A GitHub gateway for AI agents: a caching forward proxy that keeps the real GitHub tokens away from the agents that use it.",
+    description:
+      "Agents point gh, git or github-mcp at ghgate, and ghgate forwards their requests to GitHub with real credentials the agents never see. It caches and coalesces reads, so the same read from several agents goes to GitHub once, and it revalidates every hit with an ETag; GitHub does not count a 304 Not Modified against the rate limit. Reads can use a GitHub App's own rate-limit bucket and writes use yours, a personal access token or another App. Each agent gets a client token whose SHA-256 is checked against the config and swapped for the real credential on the way out; a broker mode scopes a client to some repositories and mints short-lived tokens. It is a standard forward proxy, so the client trusts a CA certificate and nothing else changes; each intercepted host has its own CA with name constraints. A stats endpoint counts requests, cache outcomes, upstream calls and refusals per client. It is not a general HTTPS proxy: it intercepts only the hosts in its config, github.com and api.github.com by default. It ships as a static binary with an install script and as a distroless container image. MIT licensed.",
+    topics: ["architecture", "docker"],
+    readings: [
+      { label: "Status", value: "v0", source: "README.md of the repository" },
+      { label: "Tags", value: "v0.1.0 and v0.1.1", source: "git tags of the repository" },
+    ],
+  },
+  {
+    slug: "recipes",
+    visibility: "public",
+    tech: [".NET 10", "ASP.NET Core", "SQLite", "MCP", "Docker"],
+    phase:
+      "The README marks it Active and the repository has the tag v0.1.0. It serves one owner behind one bearer token. There is no recipe import from a link, no photos or voice, and no cook log with ratings; meaning search needs an embedding endpoint you provide, and without one it answers by text and says so.",
+    status: "running",
+    name: "recipes",
+    lang: "C#", shape: "service with an MCP endpoint",
+    href: "https://github.com/Egoushka/recipes",
+    summary:
+      "A small cooking journal service: versioned entries, text and meaning search, an MCP endpoint and a phone-shell integration.",
+    description:
+      "recipes keeps a cooking journal that an AI assistant can read and write. An entry has a kind (recipe, technique, creation for something you made up, or config for numbers for a tool such as an oven dial), a title, a Markdown body, tags, optional JSON data and an optional source URL. Every save adds a version and old versions stay readable. Search runs by words with SQLite full-text search and by meaning with embeddings from an OpenAI-compatible endpoint you configure, and it combines both rankings. The MCP tools and the shell endpoints for the approvals phone shell call the same journal code, so a save from the phone and a save from an assistant take the same path. The first entry is an oven dial mapping gas marks 1 to 9 to degrees Celsius, flagged as not measured on your oven. It runs as one ASP.NET Core process with one SQLite file, shipped as a container image for linux/amd64 and linux/arm64, so you host it yourself.",
+    topics: ["dotnet", "aspnet", "mcp", "self-hosting", "docker"],
+    readings: [
+      { label: "MCP tools", value: "5", source: "docs/guide/mcp.md of the repository: entry_search, entry_get, entry_save, dial_convert, journal_stats" },
+    ],
+  },
+  {
+    slug: "handrail",
+    visibility: "public",
+    tech: ["C#", "ASP.NET Core", "Roslyn source generator", "WebMCP"],
+    phase:
+      "The README marks it Parked: it works, and it is not under active change. The current version is 0.1.0-preview.1 and the packages are not published to nuget.org. WebMCP is a draft web standard with early browser support, so expect changes. Not built yet: Blazor components, minimal-API registration, an MCP bridge, a testing package and a paid-tool attribute.",
+    status: "paused",
+    name: "Handrail",
+    lang: "C#", shape: "library",
+    href: "https://github.com/Egoushka/handrail",
+    summary:
+      "Turns C# methods into WebMCP tools for ASP.NET Core, with the JSON Schema and the server-side safety checks generated from one attribute.",
+    description:
+      "You put one attribute, [WebMcpTool], on a C# method. At build time a source generator reads the method and emits a JSON Schema and a typed invoker. At run time a small browser script registers the method as a tool through document.modelContext, so an AI agent in the browser can call it. Every call goes to one endpoint, and before your method runs the server checks the content type, Sec-Fetch-Site, the antiforgery token, [Authorize], a per-user rate limit, the input against the schema and, for a tool that changes state, a one-time confirmation token; a state-changing tool with no explicit confirmation fails the build. It does not defend against script injection into your page, and it is not a general MCP server: it serves the browser, not a stdio or HTTP MCP client. WebMCP is a draft web standard from a Community Group report. Two packages, Handrail and Handrail.AspNetCore, target net8.0 and net10.0.",
+    topics: ["dotnet", "aspnet", "mcp", "architecture"],
+    readings: [
+      { label: "Version", value: "0.1.0-preview.1", source: "VersionPrefix and VersionSuffix in Directory.Build.props of the repository" },
+      { label: "Packages", value: "2", source: "Handrail and Handrail.AspNetCore, each with PackageId in its .csproj in src/" },
+    ],
+  },
+  {
+    slug: "subgate",
+    visibility: "public",
+    tech: [".NET 10", "ASP.NET Core", "SQLite", "Docker"],
+    phase:
+      "The README still says design, code starting, and that nothing is released; the guide says release 0.1.0 is published as a container image and runs in observe mode, where it always answers allow and a would field shows what enforce mode would have said. Enforce mode is planned for v0.2. It is independent software, not affiliated with or endorsed by Anthropic, and it serves one owner.",
+    status: "building",
+    name: "subgate",
+    lang: "C#", shape: "self-hosted server",
+    href: "https://github.com/Egoushka/subgate",
+    summary:
+      "A self-hosted ledger that gives each of your programs a paced weekly share of your own AI subscription.",
+    description:
+      "subgate is a small server you run yourself. It tracks the one weekly allowance your AI subscription gives you and splits it into shares, one for each of your programs: a coding agent, a nightly job, an assistant. Before a job, the program asks subgate whether it may start and how much is left; after the job, it reports what it used. subgate sits beside the subscription, never in front of it: your programs still call Anthropic directly on your login. It reads the plan's own meter from what your clients already receive, works out each program's share, and paces it so the allowance grows in a straight line across the week and unused allowance carries forward. It is not a proxy, so it cannot slow down or break a call; it never holds a token or key, and refuses any request that carries one; it does not rotate accounts or change how a client identifies itself; and it is not multi-user. Counters and leases are kept in one SQLite file. It is meant for your own subscription and your own programs, never to be hosted for other people. MIT licensed.",
+    topics: ["dotnet", "aspnet", "self-hosting", "docker"],
+    readings: [
+      { label: "Release", value: "0.1.0, observe mode", source: "docs/guide/quickstart.md of the repository; the README still says nothing is released" },
     ],
   },
   {

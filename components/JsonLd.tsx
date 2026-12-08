@@ -1,6 +1,8 @@
 import { site, experience, skills } from "@/lib/site";
 import { topicName } from "@/lib/topics";
 import type { PostMeta } from "@/lib/posts";
+import type { Project } from "@/lib/site";
+import type { DocPageMeta, DocSource } from "@/lib/docs";
 
 /**
  * Structured data. Rendered as a plain <script type="application/ld+json"> — no
@@ -106,6 +108,85 @@ export function BlogPostingLd({ post }: { post: PostMeta }) {
               { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
               { "@type": "ListItem", position: 2, name: "Writing", item: `${site.url}/writing/` },
               { "@type": "ListItem", position: 3, name: post.title, item: url },
+            ],
+          },
+        ],
+      }}
+    />
+  );
+}
+
+/** A product's repository as schema.org sees it: what it is, where the code is, in what language. */
+function softwareNode(project: Project) {
+  const url = `${site.url}/projects/${project.slug}/`;
+  return {
+    "@type": "SoftwareSourceCode",
+    "@id": `${url}#software`,
+    name: project.name,
+    description: project.summary,
+    url,
+    ...(project.visibility === "public" && project.href && { codeRepository: project.href }),
+    programmingLanguage: project.lang,
+    author: { "@id": personId },
+    isPartOf: { "@id": siteId },
+  };
+}
+
+export function SoftwareLd({ project }: { project: Project }) {
+  const url = `${site.url}/projects/${project.slug}/`;
+  return (
+    <Ld
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          softwareNode(project),
+          personNode(),
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+              { "@type": "ListItem", position: 2, name: "Projects", item: `${site.url}/projects/` },
+              { "@type": "ListItem", position: 3, name: project.name, item: url },
+            ],
+          },
+        ],
+      }}
+    />
+  );
+}
+
+/** One docs page: a TechArticle about the product, dated by the commit it is a copy of. */
+export function DocArticleLd({ project, page, source }: { project: Project; page: DocPageMeta; source: DocSource }) {
+  const url = `${site.url}${page.href}`;
+  const base = `${site.url}/projects/${project.slug}/`;
+  return (
+    <Ld
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "@id": url,
+            headline: page.title,
+            description: page.description,
+            url,
+            dateModified: source.pulled,
+            inLanguage: "en",
+            about: { "@id": `${base}#software` },
+            author: { "@id": personId },
+            publisher: { "@id": personId },
+            isPartOf: { "@id": siteId },
+            mainEntityOfPage: url,
+          },
+          softwareNode(project),
+          personNode(),
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+              { "@type": "ListItem", position: 2, name: "Docs", item: `${site.url}/docs/` },
+              { "@type": "ListItem", position: 3, name: project.name, item: `${base}docs/` },
+              { "@type": "ListItem", position: 4, name: page.title, item: url },
             ],
           },
         ],

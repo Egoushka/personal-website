@@ -1,7 +1,7 @@
 ---
 title: "Use it from an MCP client"
-description: "The orchestrate tool over stdio or Streamable HTTP: setup from a checkout, tasks, intake's questions, and the run id before a client timeout."
-order: 3
+description: "The orchestrate, result and repositories tools over stdio or Streamable HTTP: setup from a checkout, tasks, intake's questions, and the run id."
+order: 4
 section: "Guides"
 ---
 
@@ -11,6 +11,8 @@ chargehand serves one MCP tool, `orchestrate`, over two transports:
 |---|---|---|---|
 | stdio | `chargehand mcp`, started by the client | none | no port and no key; stdout carries only MCP messages, logs go to stderr |
 | Streamable HTTP | `chargehand serve`, path `/v1/mcp` | `Authorization: Bearer <key>` | the same server as the HTTP routes, see [Run the HTTP server](server.md) |
+
+[Connect your editor or agent](clients.md) has the configuration for each editor and agent that takes MCP servers.
 
 Both hosts share the tool, the tasks store and the server instructions, which tell a client on `initialize` when to call chargehand. [McpTests](../../tests/Chargehand.Tests/McpTests.cs) and [StdioMcpTests](../../tests/Chargehand.Tests/StdioMcpTests.cs) cover the tool, tasks, the question paths, the progress notification and `Prefer: wait` with the MCP SDK's own client and a scripted runtime.
 
@@ -42,7 +44,7 @@ A `models` map in the profile picks the models the presets' placeholders stand f
 
 - `inputSchema` is `request/v1` and `outputSchema` is `result/v1`. The result arrives in `structuredContent` and as JSON text.
 - An invalid request, an unknown preset or a caller block whose sha256 does not match comes back as a tool error whose text starts `invalid request/v1:`.
-- Runs execute one at a time. With 10 unfinished runs a new call fails with `10 runs are unfinished; retry later`.
+- Runs start as the live load allows (`src/Shared/Chargehand.Kernel/LoadGovernor.cs`); `http.max_concurrent_runs` is an optional ceiling. When memory has no room for another unfinished run (`src/Shared/Chargehand.Kernel/RoomBound.cs`) a new call fails with `the server has no memory room for more unfinished runs; retry later`.
 - A run outlives its call. A cancelled call stops waiting and the run goes on; read it later with `chargehand show <run-id>` or, on a server, `GET /v1/runs/{id}`.
 
 ## Long runs as tasks
@@ -71,7 +73,11 @@ A call that carries a progress token gets one progress notification when the run
 chargehand run <run-id> started; GET /v1/runs/<run-id> or `chargehand show <run-id>` reads its result
 ```
 
-When the HTTP request of an MCP call carries `Prefer: wait=N` (N at most 60) and the run has not finished after N seconds, the call returns a tool error. Its first text block names the run and its routes; its second is the run's latest `run-status/v1`. The run goes on, and resending the request would start a second run. Without the header the call waits for the result. Over stdio there is no HTTP request, so no header.
+When the HTTP request of an MCP call carries `Prefer: wait=N` (N at most 60) and the run has not finished after N seconds, the call returns the run's latest `run-status/v1` as `structuredContent`, not as an error ([ADR 0079](../adr/0079-an-unfinished-run-is-not-a-tool-error.md)); the tool's `outputSchema` is `oneOf` `result/v1` and `run-status/v1`. Its first text block names the run and its routes; its second repeats the `run-status/v1`. The run goes on, and resending the request would start a second run. Without the header a request with a `driven` block (a batch runs for minutes or hours, and a client cannot set the header per call) waits 10 s, then answers as if the header said `wait=10`; any other call over HTTP waits 50 s, under the 60 s after which Claude Code gives up on a call ([ADR 0065](../adr/0065-mcp-default-wait-and-a-result-tool.md)). Over stdio there is no HTTP request: the call waits for the result.
+
+The second tool, `result`, reads such a run: call it with `{"run_id": "<run-id>"}`. It waits up to 50 s as well, then returns `result/v1`, or again `run-status/v1` (not an error) while the run goes on, so call it until the result comes. It reads the runs `GET /v1/runs/{id}` would let the caller read.
+
+The third tool, `repositories`, takes no arguments and lists the checkouts the server reads: each with its folder `name`, its `forge` name (`owner/name`) when the profile's GitHub intake maps one to it, its `path`, and the `commit` and `branch` it has checked out now. `context.repository.path` takes any of these names, or a GitHub URL, besides a path: a value that is not a checkout on the server resolves through `automation.github.repositories`, then the checkouts at or directly under `repository_roots` by folder name. One match only; a miss or a tie fails with the known names listed. An account limited to some repositories sees only those.
 
 ## From the package
 

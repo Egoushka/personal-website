@@ -5,7 +5,7 @@
   "description": "hrabovskyi.online — personal portfolio + blog",
   "scripts": {
     "dev": "next dev",
-    "build": "npm run images && npm run now && npm run stats && next build && npm run index",
+    "build": "npm run images && npm run now && npm run stats && next build && npm run agent && npm run index",
     "typecheck": "tsc --noEmit",
     "validate": "node scripts/validate-content.mjs && node scripts/validate-radar.mjs",
     "evidence": "node scripts/evidence.mjs",
@@ -20,6 +20,7 @@
     "stats": "node scripts/stats.mjs",
     "images": "node scripts/optimize-images.mjs",
     "test": "node --import tsx --test \"tests/**/*.test.ts\"",
+    "agent": "node --import tsx scripts/agent-files.mjs",
     "check": "node scripts/check-build.mjs",
     "smoke": "node scripts/smoke.mjs",
     "caddy-test": "bash scripts/caddy-test.sh",

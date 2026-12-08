@@ -4,6 +4,8 @@ import Prose from "@/components/Prose";
 import PostEnhancements from "@/components/PostEnhancements";
 import Lang from "@/components/Lang";
 import { DocsMenu, DocsNav, type DocsProjectLink } from "@/components/docs/DocsSidebar";
+import { DocArticleLd } from "@/components/JsonLd";
+import { DocActions, DocReport } from "@/components/DocActions";
 import { TocDisclosure, TocRail } from "@/components/Toc";
 import {
   Breadcrumb,
@@ -69,6 +71,7 @@ export default function DocView({
   return (
     <Shell current="docs" width="wide">
       <PostEnhancements key={`${project.slug}/${page.page}`} />
+      <DocArticleLd project={project} page={page} source={source} />
 
       <div className="docs-grid">
         <DocsNav {...sidebar} />
@@ -133,6 +136,7 @@ export default function DocView({
                   View source <ArrowUpRight className="size-3.5" />
                 </a>
               </div>
+              <DocActions source={source} href={page.href} title={page.title} product={project.name} />
             </header>
 
             <article className="prose markdown mt-10">
@@ -184,11 +188,14 @@ export default function DocView({
               </a>{" "}
               and copied here at <span className="font-mono text-foreground">{source.commit.slice(0, 7)}</span>.
             </p>
-            {editable && (
-              <a href={editUrl} rel="noopener" className="inline-flex min-h-6 items-center gap-1.5 transition-colors hover:text-foreground">
-                <PenLine className="size-3.5" /> Edit this page on GitHub
-              </a>
-            )}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <DocReport source={source} href={page.href} title={page.title} product={project.name} />
+              {editable && (
+                <a href={editUrl} rel="noopener" className="inline-flex min-h-6 items-center gap-1.5 transition-colors hover:text-foreground">
+                  <PenLine className="size-3.5" /> Edit this page on GitHub
+                </a>
+              )}
+            </div>
           </div>
         </div>
 

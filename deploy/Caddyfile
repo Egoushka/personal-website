@@ -163,6 +163,46 @@
 		Cache-Control "public, max-age=3600, s-maxage=86400"
 	}
 
+	# ── Markdown for agents ───────────────────────────────────────────────────
+	# Every docs page and post has a Markdown file beside it (scripts/agent-files.mjs):
+	# /projects/x/docs/quickstart.md, /writing/foo.md. A request for the HTML URL
+	# that asks for `Accept: text/markdown` gets the same file, without a redirect.
+	# Such a response is never cached: a cache keyed on the URL would otherwise hand
+	# Markdown to the next browser that asks for the page.
+	@mdfile {
+		path *.md
+		file
+	}
+	header @mdfile Content-Type "text/markdown; charset=utf-8"
+	header @mdfile Cache-Control "public, max-age=0, s-maxage=600, stale-while-revalidate=86400"
+	@mdcanonical path_regexp mdcanonical ^/(projects/[^/]+/docs)/index\.md$
+	header @mdcanonical Link `<{scheme}://{host}/{re.mdcanonical.1}/>; rel="canonical"`
+	@mdcanonical2 path_regexp mdcanonical2 ^/((?:projects/[^/]+/docs|writing)/[^/]+)\.md$
+	header @mdcanonical2 Link `<{scheme}://{host}/{re.mdcanonical2.1}/>; rel="canonical"`
+
+	@mddocsroot {
+		header Accept *text/markdown*
+		path_regexp mddocsroot ^/(projects/[^/]+/docs)/?$
+	}
+	handle @mddocsroot {
+		rewrite * /{re.mddocsroot.1}/index.md
+		header Content-Type "text/markdown; charset=utf-8"
+		header Cache-Control "private, no-store"
+		header Vary Accept
+		file_server
+	}
+	@mdpage {
+		header Accept *text/markdown*
+		path_regexp mdpage ^/((?:projects/[^/]+/docs|writing)/[^/]+)/?$
+	}
+	handle @mdpage {
+		rewrite * /{re.mdpage.1}.md
+		header Content-Type "text/markdown; charset=utf-8"
+		header Cache-Control "private, no-store"
+		header Vary Accept
+		file_server
+	}
+
 	# ── live state ────────────────────────────────────────────────────────────
 	# /status.json is written on the box every ten minutes (homelab-gitops
 	# host/cron.d/website-status) into its own mount, /srv-status, so no deploy

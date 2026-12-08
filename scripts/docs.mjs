@@ -14,6 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { brokenRepoLinks, diffDocs, pickCommit } from "../lib/doc-sources.mjs";
+import { docSetGaps } from "../lib/doc-set.mjs";
 import { checkDocPages, highlightLangs, readDocDir } from "../lib/doc-check.mjs";
 
 const ROOT = process.cwd();
@@ -159,6 +160,11 @@ async function check() {
   const pages = docsAt(root, rel);
   const { errors, warnings } = checkDocPages(readDocDir(dir), { dir: rel, where: rel, langs: await highlightLangs(ROOT) });
   errors.push(...linkProblems(root, files, rel, pages).map((p) => `${rel}/${p}`));
+  // What every public product owes a visitor (lib/doc-set.mjs). `--no-set` skips it
+  // for a directory that is not a product's docs.
+  if (!process.argv.includes("--no-set")) {
+    for (const g of docSetGaps(readDocDir(dir))) errors.push(`${rel}: doc set: ${g.label}: ${g.problem}`);
+  }
   for (const w of warnings) console.warn(`warn  ${w}`);
   for (const e of errors) console.error(`ERROR ${e}`);
   console.log(`${rel}: ${pages.size} page(s) — ${errors.length} error(s), ${warnings.length} warning(s)`);

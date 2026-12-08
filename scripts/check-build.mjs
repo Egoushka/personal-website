@@ -284,6 +284,39 @@ if (ORIGIN === PRODUCTION_URL) {
   else if (/^\s*Disallow:\s*\/\s*$/im.test(read(robots))) fail("R-15", robots, "production build disallows everything");
 }
 
+// ── What agents read (A-01..A-04) ────────────────────────────────────────────
+// scripts/agent-files.mjs writes /llms.txt and a Markdown file beside every docs
+// page and post. The sitemap is the list of pages that exist, so it is the oracle:
+// a docs page the index omits, or one with no Markdown, fails here.
+{
+  const llms = at("llms.txt");
+  if (!fs.existsSync(llms)) fail("A-01", llms, "missing; run `npm run agent` after `next build`");
+  else {
+    const text = read(llms);
+    if (!/^# \S/.test(text) || !/^> \S/m.test(text)) fail("A-01", llms, "needs an H1 and a blockquote summary (llmstxt.org)");
+    if (!fs.existsSync(at("llms-full.txt"))) fail("A-01", at("llms-full.txt"), "missing");
+    const sitemapLocs = fs.existsSync(sitemapFile) ? [...read(sitemapFile).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]) : [];
+    for (const loc of sitemapLocs) {
+      const rel = loc.slice(ORIGIN.length);
+      const isDoc = /^\/projects\/[^/]+\/docs\/(?:[^/]+\/)?$/.test(rel);
+      const isPost = /^\/writing\/[^/]+\/$/.test(rel);
+      if (!isDoc && !isPost) continue;
+      const md = rel.endsWith("/docs/") ? `${rel.slice(0, -1)}/index.md` : `${rel.slice(0, -1)}.md`;
+      if (!fs.existsSync(at(md))) fail("A-02", at(md), `no Markdown for ${rel}`);
+      if (!text.includes(`${ORIGIN}${md}`)) fail("A-03", llms, `does not list ${ORIGIN}${md}`);
+    }
+    // Every public product is named, with or without docs. Private ones are not.
+    const publicSlugs = siteTs
+      .split(/\n\s*slug: "/)
+      .slice(1)
+      .filter((chunk) => chunk.slice(0, 500).match(/visibility: "(public|private)"/)?.[1] === "public")
+      .map((chunk) => chunk.slice(0, chunk.indexOf('"')));
+    for (const slug of publicSlugs) {
+      if (!text.includes(`${ORIGIN}/projects/${slug}/)`)) fail("A-04", llms, `does not list the public product ${slug}`);
+    }
+  }
+}
+
 // ── Posts and projects (R-08, R-09, R-17, R-27) ──────────────────────────────
 const email = siteTs.match(/\bemail:\s*"([^"]+)"/)?.[1];
 const detail = pages.filter((p) => /^\/(?:writing|projects)\/[^/]+\/$/.test(p.url));

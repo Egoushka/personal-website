@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Shell from "@/components/Shell";
+import { SoftwareLd } from "@/components/JsonLd";
 import PostList from "@/components/PostList";
 import Byline from "@/components/Byline";
 import StatusBadge from "@/components/StatusBadge";
@@ -88,6 +89,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   return (
     <Shell current="projects">
+      <SoftwareLd project={project} />
       <Breadcrumb className="pt-8 md:pt-10" data-pagefind-ignore>
         <BreadcrumbList>
           <BreadcrumbItem>
