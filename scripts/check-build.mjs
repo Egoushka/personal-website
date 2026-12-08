@@ -247,7 +247,7 @@ const unmarkedText = (html) =>
   decode(
     text(html)
       .replace(/<(script|style|title|pre)\b[\s\S]*?<\/\1>/gi, "")
-      .replace(/<span lang="(?:uk|ru)">[^<]*<\/span>/g, "")
+      .replace(/<span lang="(?:uk|ru|be|mk|und)">[^<]*<\/span>/g, "")
       .replace(/<[^>]*>/g, ""),
   );
 const RELATIVE_AGE = /\bdays? ago\b|\blatest (?:today|yesterday)\b/i;

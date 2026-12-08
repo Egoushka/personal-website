@@ -50,7 +50,7 @@ function Release({ entry: r, unfolded, showProduct }: { entry: Entry; unfolded: 
   const title = r.name !== r.tag && !r.name.includes(r.tag.replace(/^v/, "")) ? r.name : null;
   const body = notes ? (
     <div className="prose markdown max-w-none text-[15px] [overflow-wrap:anywhere]">
-      <Prose markdown={notes} headingsFrom={4} resolveHref={(href) => resolveReleaseHref(href, r.url)} />
+      <Prose markdown={notes} cyrillic={projects.find((p) => p.slug === r.slug)?.cyrillic} headingsFrom={4} resolveHref={(href) => resolveReleaseHref(href, r.url)} />
     </div>
   ) : (
     <p className="text-sm text-muted-foreground">No notes were written for this release.</p>

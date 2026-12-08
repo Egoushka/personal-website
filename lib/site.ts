@@ -1,6 +1,6 @@
 import { getSpanDays, inWords } from "./posts";
 import type { TopicSlug } from "./topics";
-import type { CyrillicLang } from "./lang";
+import type { TermLang } from "./lang";
 
 /**
  * How long the deploy shipped nothing, read from that post's `spanDays`. The prose
@@ -233,7 +233,7 @@ export type Project = {
    * name a Ukrainian identifier beside two Russian ones. `npm run check` fails on
    * a Cyrillic word that renders unmarked.
    */
-  cyrillic?: Readonly<Record<string, CyrillicLang>>;
+  cyrillic?: Readonly<Record<string, TermLang>>;
   /** One line, for the CV. A four-line bullet on paper does not get read. */
   resumeLine?: string;
   /**
@@ -277,6 +277,19 @@ export const projects: Project[] = [
   {
     slug: "attest",
     writeup: "attest",
+    // The terms its release notes quote (/changelog/attest/): country identifiers and a test string in no language.
+    cyrillic: {
+      "ИНН": "ru",
+      "РНОКПП": "uk",
+      "ЄДРПОУ": "uk",
+      "ІПН": "uk",
+      "МК": "mk",
+      "В": "be",
+      "Н": "be",
+      "Р": "be",
+      "С": "be",
+      "ЖЖЖЖЖЖЖ": "und",
+    },
     print: true,
     name: "Attest",
     status: "running",

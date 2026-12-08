@@ -10,7 +10,7 @@ import { hasPicture } from "@/lib/pictures";
 import { highlighter, shikiOptions } from "@/lib/highlight";
 import { rehypeCyrillic } from "@/lib/lang";
 import { rehypeTables } from "@/lib/tables";
-import type { CyrillicLang } from "@/lib/lang";
+import type { LangSpec } from "@/lib/lang";
 import { ChartFigure, DiagramFigure } from "@/components/Figure";
 import Picture from "@/components/Picture";
 
@@ -39,7 +39,8 @@ export default async function Prose({
   headingsFrom,
 }: {
   markdown: string;
-  cyrillic?: CyrillicLang;
+  /** One language for every Cyrillic run, or one per term (a project's `cyrillic`). */
+  cyrillic?: LangSpec;
   resolveHref?: (href: string) => string;
   figures?: boolean;
   /** Mounted when the body has a figure. Passed in, not imported: a client component imported here would sit in every route that renders Prose, docs included. */
