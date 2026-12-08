@@ -90,6 +90,13 @@
     "commit": "3f012ed30d9c4818628ca1c8df17d29c3a6582d3",
     "pulled": "2026-12-02"
   },
+  "switchknife": {
+    "repo": "Egoushka/switchknife",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "85fa5e2ac05ec145083d304ae482f2337ac2df90",
+    "pulled": "2026-12-08"
+  },
   "tin": {
     "repo": "Egoushka/tin",
     "path": "docs/guide",

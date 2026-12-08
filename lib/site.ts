@@ -877,6 +877,37 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "switchknife",
+    visibility: "public",
+    packages: [
+      { name: "Switchknife.Facts", href: "https://www.nuget.org/packages/Switchknife.Facts" },
+      { name: "Switchknife.Facts.Testing", href: "https://www.nuget.org/packages/Switchknife.Facts.Testing" },
+      { name: "Switchknife.Hosting", href: "https://www.nuget.org/packages/Switchknife.Hosting" },
+      { name: "Switchknife.Journal", href: "https://www.nuget.org/packages/Switchknife.Journal" },
+      { name: "Switchknife.McpGuard", href: "https://www.nuget.org/packages/Switchknife.McpGuard" },
+      { name: "Switchknife.Migrations", href: "https://www.nuget.org/packages/Switchknife.Migrations" },
+      { name: "Switchknife.Testing.Http", href: "https://www.nuget.org/packages/Switchknife.Testing.Http" },
+      { name: "Switchknife.Testing.Postgres", href: "https://www.nuget.org/packages/Switchknife.Testing.Postgres" },
+    ],
+    tech: ["C#", ".NET 10", "Native AOT", "PostgreSQL", "SQLite", "Testcontainers", "NuGet"],
+    phase:
+      "Versions are 0.x, so an API may change between minor versions. 8 of the 12 packages are on nuget.org; Journal.Postgres, Knowledge, Pace and SafeFetch are built from a clone.",
+    status: "building",
+    name: "Switchknife",
+    lang: "C#", shape: "library family",
+    href: "https://github.com/Egoushka/switchknife",
+    summary:
+      "Small .NET 10 libraries for services that run unwatched: a durable step journal, bi-temporal facts, a guarded fetch, a migration runner.",
+    description:
+      "A family of small .NET 10 libraries in one repository, MIT licensed. Each package does one job, works with Native AOT and does not depend on the others unless its page says so. Facts keeps bi-temporal facts in PostgreSQL. Journal is a durable step journal on SQLite, with Journal.Postgres as its PostgreSQL store. Hosting is a polling BackgroundService that never stops the host. McpGuard checks origin, bearer token and host for an MCP endpoint. Migrations applies embedded SQL scripts to PostgreSQL. SafeFetch fetches a URL named by untrusted input safely. Pace is a pacing engine for a shared AI subscription allowance. Knowledge adds retrieval and an ideas chain over Facts. Testing.Http is a stub HttpMessageHandler and Testing.Postgres a PostgreSQL container for integration tests. A tag of the form package/vversion releases one package alone. It is not a framework: there is no shared host, container or configuration system to adopt. Journal is not a workflow engine, Facts never calls a model and never holds your source text, and there is no hosted service.",
+    topics: ["dotnet", "postgres", "mcp"],
+    readings: [
+      { label: "Packages", value: "12 in the repository, 8 on nuget.org", source: "counted in src/ of the repository, and checked against the nuget.org package index, both on 2026-12-08" },
+      { label: "Native AOT", value: "11 of 12 packages", source: "docs/guide/index.md of the repository: every package except Switchknife.Testing.Postgres, whose Testcontainers dependency has no AOT support" },
+      { label: "Versions", value: "0.x", source: "docs/guide/index.md of the repository; the API may change between minor versions" },
+    ],
+  },
+  {
     slug: "oberih",
     side: true,
     visibility: "private",
