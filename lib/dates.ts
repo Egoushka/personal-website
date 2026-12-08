@@ -39,3 +39,25 @@ export function yearFraction(month: string): number {
 export function yearFractionEnd(month: string): number {
   return yearFraction(month) + 1 / 12;
 }
+
+/**
+ * `"2026-07-28"`, or a full ISO timestamp, → `"28 July 2026"`: the day in UTC,
+ * written out. Anything that is not a date comes back unchanged.
+ */
+export function formatDay(iso: string): string {
+  if (!iso) return "";
+  const d = new Date(/^\d{4}-\d\d-\d\d$/.test(iso) ? `${iso}T00:00:00Z` : iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+/** `"2026-12-07T16:06:36Z"` → `"2026-12-07"`: the UTC day, for `<time dateTime>`. */
+export function isoDay(iso: string): string {
+  return iso.slice(0, 10);
+}
+
+/** `"2026-12-07T16:06:36Z"` → `"December 2026"`. */
+export function formatMonthOf(iso: string): string {
+  const d = new Date(/^\d{4}-\d\d-\d\d$/.test(iso) ? `${iso}T00:00:00Z` : iso);
+  return d.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+}
