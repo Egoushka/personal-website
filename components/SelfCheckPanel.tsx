@@ -1,6 +1,6 @@
 import { getLevelset } from "@/lib/levelset";
 import { utc } from "@/lib/levelset.mjs";
-import { Check, X } from "@/components/ui/icons";
+import { Check, Minus, X } from "@/components/ui/icons";
 
 const LABEL = { ok: "passes", fail: "fails", na: "not applicable" } as const;
 const ICON = { ok: "sci sci-ok", fail: "sci sci-no", na: "sci sci-na" } as const;
@@ -35,7 +35,7 @@ export default function SelfCheckPanel() {
             {l.rows.map((c) => (
               <li key={c.name}>
                 <span className={ICON[c.state]}>
-                  {c.state === "na" ? <span aria-hidden="true">–</span> : c.state === "ok" ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
+                  {c.state === "na" ? <Minus aria-hidden="true" /> : c.state === "ok" ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
                   <span className="visually-hidden">{LABEL[c.state]}</span>
                 </span>
                 <b>{c.name}</b>
