@@ -65,7 +65,7 @@ app/                  routes (App Router)
   not-found.tsx       the 404 page
   feed.xml/ atom.xml/ feed.json/   RSS, Atom, JSON Feed: static route handlers (lib/feed.ts)
   opengraph-image.tsx cards for home, and under writing/[slug]/ and projects/[slug]/
-  sitemap.ts robots.ts manifest.ts icon.svg apple-icon.png
+  sitemap.ts robots.txt/route.ts manifest.ts icon.svg apple-icon.png
 components/           Shell, Nav, Footer, PageHead, Byline, PostList, PostFilter,
                       ProjectFilter, PostEnhancements, Comments, Search, ThemeToggle,
                       Panel, UsesStatus, Measured, SkillsBoard, Journey, PrintCv,
