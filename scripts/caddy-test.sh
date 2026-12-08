@@ -106,7 +106,6 @@ moved /posts/silent-deploys/ /writing/silent-deploys/
 moved /posts/silent-deploys/opengraph-image /writing/silent-deploys/opengraph-image
 moved /tags/debugging/ /topics/debugging/
 moved /resume/ /cv/
-moved /now/ /about/
 moved /uses/ /about/
 moved /links/ /about/
 moved /writing/chargehand-0-8-0/ /projects/chargehand/docs/support-and-signing/
