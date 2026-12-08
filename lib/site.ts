@@ -769,6 +769,27 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "handdesk",
+    visibility: "public",
+    tech: ["Swift", "ScreenCaptureKit", "H.264", "TypeScript", "WebXR", "Vite", "WebSocket"],
+    phase:
+      "Version 0.4.0. macOS 14 or newer only. Mac audio, clipboard sync, Mac notifications in space and dictation are not built, the build is not signed or notarized by Apple, and the gesture thresholds are starting values that have not been tuned on a headset.",
+    status: "running",
+    name: "handdesk",
+    lang: "Swift", shape: "Mac desktop in a headset",
+    href: "https://github.com/Egoushka/handdesk",
+    summary:
+      "Shows a Mac’s displays as panels in a Meta Quest 3 and turns hand movements into Mac mouse and keyboard events.",
+    description:
+      "Use a Mac on a Meta Quest 3 with your hands: pinch to click, two fingers to scroll, a three-finger swipe to switch Spaces, and a virtual keyboard you type on at your real desk. A small Swift agent on the Mac captures the displays with ScreenCaptureKit, encodes them as H.264 and serves them, with a web page, on localhost. You open that page in the Quest Browser; there is no APK and no store. The page reads hand joints with WebXR, classifies gestures in TypeScript and sends JSON events to the agent over one WebSocket, and the agent posts them to macOS as mouse and key events. The Quest reaches the Mac through adb reverse. There is no cloud service and no telemetry; the stream goes only to the paired headset. It does not run on Windows or Linux, and it does not forward audio, sync the clipboard, show Mac notifications in space or take dictation.",
+    topics: ["typescript"],
+    readings: [
+      { label: "Release", value: "v0.4.0", source: "the latest git tag and release of the repository, read 2026-12-08" },
+      { label: "Platform", value: "macOS 14 or newer, Meta Quest 3", source: "platforms in agent/Package.swift of the repository; the Quest model is from docs/guide/index.md" },
+      { label: "Data leaves the Mac", value: "only to the paired headset", source: "docs/guide/index.md and THREAT-MODEL.md of the repository; no cloud service, no telemetry" },
+    ],
+  },
+  {
     slug: "oberih",
     side: true,
     visibility: "private",

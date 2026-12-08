@@ -34,6 +34,13 @@
     "commit": "b686f171f1a18c813e129f76d3efe3f0097f3095",
     "pulled": "2026-09-29"
   },
+  "handdesk": {
+    "repo": "Egoushka/handdesk",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "536b4664beba15f429e8d660927281288f5c1896",
+    "pulled": "2026-12-08"
+  },
   "nytka": {
     "repo": "nytka-app/server",
     "path": "docs/guide",
