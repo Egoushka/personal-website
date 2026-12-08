@@ -35,9 +35,9 @@ The tests call no model. They run the orchestrator on a scripted runtime ([Scrip
 | [Services: MCP tools for a preset's workers](#services-mcp-tools-for-a-presets-workers) | partial | [GoalSixTests](../../tests/Chargehand.Tests/GoalSixTests.cs), [ServiceResolverTests](../../tests/Chargehand.Tests/ServiceResolverTests.cs), [ClaudeCodeServicesTests](../../tests/Chargehand.Tests/ClaudeCodeServicesTests.cs), [OpenCodeServicesTests](../../tests/Chargehand.Tests/OpenCodeServicesTests.cs), [ADR 0034](../adr/0034-memory-and-services-over-mcp.md) |
 | [Running with no profile file](#running-with-no-profile-file) | partial | [ProfileTests](../../tests/Chargehand.Tests/ProfileTests.cs), [ROADMAP.md](../../ROADMAP.md) |
 | [Claude Code plugin, `/chargehand:change`](#claude-code-plugin-chargehandchange) | partial | [ChangeSkillTests](../../tests/Chargehand.Tests/ChangeSkillTests.cs), [PluginManifestTests](../../tests/Chargehand.Tests/PluginManifestTests.cs) |
-| [`Chargehand` and `Chargehand.Contracts` on nuget.org](#chargehand-and-chargehandcontracts-on-nugetorg) | works | [mcp-smoke.py](../../scripts/mcp-smoke.py), [release.yml](../../.github/workflows/release.yml), [README](../../README.md#from-the-package) |
+| [`Chargehand` and `Chargehand.Contracts` on nuget.org](#chargehand-and-chargehandcontracts-on-nugetorg) | works | [mcp-smoke.py](../../scripts/mcp-smoke.py), [release.yml](../../.github/workflows/release.yml), [MCP page](mcp.md#from-the-package) |
 | [Listing in the MCP Registry](#listing-in-the-mcp-registry) | works | [McpServerJsonTests](../../tests/Chargehand.Tests/McpServerJsonTests.cs), [release.yml](../../.github/workflows/release.yml), [ADR 0027](../adr/0027-dnx-package-and-mcp-registry.md) |
-| [Writing nodes in worktrees](#writing-nodes-in-worktrees) | works since 0.8.0 | [ChangeRunTests](../../tests/Chargehand.Tests/ChangeRunTests.cs), [SandboxTests](../../tests/Chargehand.Tests/SandboxTests.cs), [write-e2e.sh](../../scripts/write-e2e.sh), [ADR 0035](../adr/0035-sandboxed-writing-workers.md) |
+| [Writing nodes in worktrees](#writing-nodes-in-worktrees) | works since 0.8.0 | [ChangeRunTests](../../tests/Chargehand.Tests/ChangeRunTests.cs), [SandboxTests](../../tests/Chargehand.Modules.Research.Tests/SandboxTests.cs), [write-e2e.sh](../../scripts/write-e2e.sh), [ADR 0035](../adr/0035-sandboxed-writing-workers.md) |
 | [Checking that the cited text supports each claim](#checking-that-the-cited-text-supports-each-claim) | not yet | [ROADMAP.md](../../ROADMAP.md), [GitEvidenceResolver.cs](../../src/Chargehand/Verification/GitEvidenceResolver.cs) |
 
 ## The evidence in full
@@ -126,7 +126,7 @@ The `draft` preset takes no repository, and caller inputs are the evidence.
 
 ### HTTP server with a bearer key
 
-- [ServerTests](../../tests/Chargehand.Tests/ServerTests.cs) (key on every route, Host check, refusal to listen beyond loopback without allowed hosts, status codes, events, the bound of 10 unfinished runs).
+- [ServerTests](../../tests/Chargehand.Tests/ServerTests.cs) (key on every route, Host check, refusal to listen beyond loopback without allowed hosts, status codes, events, the memory bound on unfinished runs is in `UnfinishedBoundTests`).
 - [Phase 5 exit](../benchmarks.md#content-engines-call-through-the-interface-met): `samples/ContentEngineCall` sent its draft to `POST /v1/runs`.
 
 ### MCP over Streamable HTTP (/v1/mcp)
@@ -164,8 +164,8 @@ What is missing: [Prompt CI](#prompt-ci).
 - [GoalSixTests](../../tests/Chargehand.Tests/GoalSixTests.cs) is the goal 0.6 done bar in process: one run recalls from two stacked providers (Hindsight through a gateway, and a Chronicle-shaped one over the SSE transport that answers in both structured content and text, as the real server does), retains only the claim whose citation resolved, and the same run gives a worker a service. A second case stops one provider and checks that the run completes with the other. A third loads the profile example in the [guide page](memory-and-services.md).
 - [McpMemoryProviderTests](../../tests/Chargehand.Tests/McpMemoryProviderTests.cs) checks the mapping's recall, retain and invalidate calls against a fake MCP server, including the fields the removed Hindsight HTTP client sent, and a Chronicle-shaped recall; [MemoryConfigTests](../../tests/Chargehand.Tests/MemoryConfigTests.cs) checks that a bad mapping fails when the profile loads and that the old object form fails with the migration.
 - [MemoryStackTests](../../tests/Chargehand.Tests/MemoryStackTests.cs) checks recall across several providers at once (labels by source, one line per fact, duplicates, limits, timeouts, every kind of provider failure).
-- [MemoryRunTests](../../tests/Chargehand.Tests/MemoryRunTests.cs) and [MemoryFailOpenTests](../../tests/Chargehand.Tests/MemoryFailOpenTests.cs) drive whole runs that recall, retain and survive a failing provider; the caller's own cancellation still stops the run. [RetainableClaimsTests](../../tests/Chargehand.Tests/RetainableClaimsTests.cs) pins which claims are retained.
-- [McpConnectionPoolTests](../../tests/Chargehand.Tests/McpConnectionPoolTests.cs) and [SecretTemplateTests](../../tests/Chargehand.Tests/SecretTemplateTests.cs) cover Streamable HTTP, SSE and stdio servers and `{secret:item}`; [ExtensionsCheckTests](../../tests/Chargehand.Tests/ExtensionsCheckTests.cs) covers `chargehand extensions check`.
+- [MemoryRunTests](../../tests/Chargehand.Tests/MemoryRunTests.cs) and [MemoryFailOpenTests](../../tests/Chargehand.Tests/MemoryFailOpenTests.cs) drive whole runs that recall, retain and survive a failing provider; the caller's own cancellation still stops the run. [RetainableClaimsTests](../../tests/Chargehand.Modules.Memory.Tests/RetainableClaimsTests.cs) pins which claims are retained.
+- [McpConnectionPoolTests](../../tests/Chargehand.Tests/McpConnectionPoolTests.cs) and [SecretTemplateTests](../../tests/Chargehand.Modules.Memory.Tests/SecretTemplateTests.cs) cover Streamable HTTP, SSE and stdio servers and `{secret:item}`; [ExtensionsCheckTests](../../tests/Chargehand.Tests/ExtensionsCheckTests.cs) covers `chargehand extensions check`.
 - Live, on 2026-09-29 ([the guide](memory-and-services.md#checked-live)): `extensions check --probe` passed with Hindsight through a gateway and Chronicle over SSE; 20 of 20 recalled ids matched between Hindsight's HTTP API and the gateway's MCP recall; a run with the old object form and one with the list form produced the same chain block hash; the list-form run recalled 10 facts from each provider.
 - No benchmark measures what recalled facts do to an answer ([ADR 0008](../adr/0008-memory-provider-contract.md)).
 
@@ -193,7 +193,7 @@ What is missing: [Running with no profile file](#running-with-no-profile-file-1)
 - [ChangeSkillTests](../../tests/Chargehand.Tests/ChangeSkillTests.cs), [PluginManifestTests](../../tests/Chargehand.Tests/PluginManifestTests.cs), and `claude plugin validate --strict` in [ci.yml](../../.github/workflows/ci.yml).
 - [change-e2e.sh](../../scripts/change-e2e.sh) is an end-to-end check that [change-e2e.yml](../../.github/workflows/change-e2e.yml) runs on demand
 - the repository records no result of it.
-- The plugin's MCP entry runs the `Chargehand` package, which is now on nuget.org ([README](../../README.md#claude-code-plugin)).
+- The plugin's MCP entry runs the `Chargehand` package, which is now on nuget.org ([the change command](change.md)).
 
 What is missing: [Claude Code plugin](#claude-code-plugin).
 
@@ -202,7 +202,7 @@ What is missing: [Claude Code plugin](#claude-code-plugin).
 - nuget.org's flat-container index lists `Chargehand` 0.4.0 and 0.4.1 and `Chargehand.Contracts` 1.2.0-alpha (checked on 2026-09-29); [ADR 0027](../adr/0027-dnx-package-and-mcp-registry.md) found neither there on 2026-09-28.
 - [release.yml](../../.github/workflows/release.yml) packs and pushes each package whose version is new there, when the repository variable `NUGET_USER` is set.
 - [mcp-smoke.py](../../scripts/mcp-smoke.py) packs the tool and starts it from an empty directory in CI ([ci.yml](../../.github/workflows/ci.yml)).
-- [README](../../README.md#from-the-package) has the `dnx` lines.
+- [The MCP page](mcp.md#from-the-package) has the `dnx` lines.
 
 ### Listing in the MCP Registry
 
@@ -216,7 +216,7 @@ What is missing: [Claude Code plugin](#claude-code-plugin).
 
 - Goal 0.7 in [ROADMAP.md](../../ROADMAP.md), [ADR 0035](../adr/0035-sandboxed-writing-workers.md), [Writing a branch](writing.md).
 - [ChangeRunTests](../../tests/Chargehand.Tests/ChangeRunTests.cs) drive whole runs on a scripted runtime: green, red then fixed, red for good, no test command, no change, refused without a sandbox, and the source repository and shared checkout untouched.
-- [SandboxTests](../../tests/Chargehand.Tests/SandboxTests.cs) run the macOS sandbox for real: a write outside the workspace and a read of a credential directory fail, a connection fails unless the network is allowed.
+- [SandboxTests](../../tests/Chargehand.Modules.Research.Tests/SandboxTests.cs) run the macOS sandbox for real: a write outside the workspace and a read of a credential directory fail, a connection fails unless the network is allowed.
 - On 2026-09-29 `scripts/write-e2e.sh` ran on macOS with the signed-in Claude Code: one failing Python test fixed in one attempt, verified under `sandbox-exec`.
 - A split with a writing subtask is still rejected ([SplitTests](../../tests/Chargehand.Tests/SplitTests.cs)).
 

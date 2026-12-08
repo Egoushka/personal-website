@@ -17,7 +17,7 @@
     "repo": "Egoushka/attest",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "ae53470c002acbcc9ebd2ec4f10196dc9188cf01",
+    "commit": "296a6aa2935da1b777fbd3d75db2edc7955ba4e8",
     "pulled": "2026-12-08"
   },
   "brickyard": {
@@ -31,8 +31,8 @@
     "repo": "Egoushka/chargehand",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "e6329d3c12e873246d2f192633cd5deddd1dcdea",
-    "pulled": "2026-10-05"
+    "commit": "1025d8b710698f41a3bcd30ca6cd0f3849af540a",
+    "pulled": "2026-12-08"
   },
   "chronicle": {
     "repo": "Egoushka/chronicle",

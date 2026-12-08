@@ -1,7 +1,7 @@
 ---
 title: "The change command"
 description: "/chargehand:change takes one goal to a reviewed change on a local branch: installing the plugin, the steps it runs, and what --budget bounds."
-order: 5
+order: 7
 section: "Guides"
 ---
 
@@ -16,7 +16,7 @@ The plugin, the command and the `review` preset shipped in 0.4.0 as the first pi
 /plugin install chargehand@chargehand
 ```
 
-The plugin starts chargehand through `dnx`: its [MCP entry](../../plugins/chargehand/.mcp.json) runs `dotnet dnx Chargehand@<version> --yes --source https://api.nuget.org/v3/index.json -- mcp` (the `--source` keeps `dnx` from querying a private feed in your NuGet config, which fails with 401 on a machine that lists one), where [PluginManifestTests](../../tests/Chargehand.Tests/PluginManifestTests.cs) pins `<version>` to `Directory.Build.props`. That needs the .NET 10 SDK and the `Chargehand` package, which is on nuget.org, so the plugin needs no checkout.
+The plugin starts chargehand through `dnx`: its [MCP entry](../../plugins/chargehand/.mcp.json) runs `dotnet dnx Chargehand@<version> --yes --source https://api.nuget.org/v3/index.json -- mcp` (the `--source` keeps `dnx` from querying a private feed in your NuGet config, which fails with 401 on a machine that lists one), where [PluginManifestTests](../../tests/Chargehand.Tests/PluginManifestTests.cs) pins `<version>` to `Directory.Build.props`. That needs the .NET 10 SDK and the `Chargehand` package, which is on nuget.org, so the plugin needs no checkout. The entry sets `CHARGEHAND_RUNTIME=claude_code`: Claude Code puts `claude` on `PATH`, and with `opencode` beside it chargehand would otherwise refuse to pick one ([ADR 0026](../adr/0026-extension-model.md)). It also sets `DOTNET_SYSTEM_NET_DISABLEIPV6=1`: on a network where IPv6 reaches the internet but not nuget.org, .NET waits about 75 s for the IPv6 connection before it gives up, and Claude Code stops waiting for the server after 30 s.
 
 ## Point it at a checkout instead
 
@@ -38,7 +38,7 @@ The command is a skill, [SKILL.md](../../plugins/chargehand/skills/change/SKILL.
 4. **Write.** The session makes the change the goal asks for, guided by the research claims.
 5. **Test.** The session looks for the test command in CLAUDE.md or AGENTS.md, then the README, then a standard build file: `package.json` scripts.test, a `*.sln` or `*.slnx` for `dotnet test`, `pyproject.toml` for `pytest`, `Cargo.toml` for `cargo test`, `go.mod` for `go test ./...`. It keeps the exit code and the last 200 lines of output. A failing test run counts as a result, and the command goes on.
 6. **Commit.** One Conventional Commit for the change.
-7. **Review.** One `orchestrate` call with preset `review`, the repository at `HEAD`, `interactive: false`, and three inputs: `goal`, `diff` (`git diff <base>..HEAD`, cut at 60000 characters) and `tests`. Each claim in the result is a finding. On `needs_input` the questions become open items; on `failed` or `denied` the report records the step and the error. Either way the branch stays and the session goes to the report.
+7. **Review.** One `orchestrate` call with preset `review`, the repository at `HEAD`, `interactive: false`, and three inputs: `goal`, `diff` (`git diff <base>..HEAD`, cut at 60000 characters) and `tests`. Chargehand applies the `diff` onto a private clone of the commit the worker reads, file by file, so a file the change adds is on disk and citable; with the base commit pinned (driven mode) or a diff cut at its limit, the files that do not apply are reviewed from the `diff` input. Each claim in the result is a finding. On `needs_input` the questions become open items; on `failed` or `denied` the report records the step and the error. Either way the branch stays and the session goes to the report.
 8. **Fix loop.** The session fixes the findings that hold, after reading the cited lines; a finding it judges wrong goes into the report with the reason. It reruns the tests, commits `fix: address review`, and reviews again. At most 2 fix rounds, so 3 reviews in all. Findings left after the last review, and tests still failing, become open items.
 9. **Report.** `.chargehand/reports/<slug>.md` from [report-template.md](../../plugins/chargehand/skills/change/report-template.md), committed on its own as `docs: add /change report`. Its sections: Goal, Research, Change, Tests, Review rounds, Open items, Runs. If a result carries `error.code` `cost_cap_reached`, the report says which step stopped and what is unfinished.
 10. **Hand back.** The session tells you the branch name, what changed, the test result and the open items. It also tells you that you can drop the report commit before merging with `git reset --keep HEAD~1` while it is the last commit.
@@ -54,3 +54,4 @@ USD limits need prices. For a model with no entry in the profile's `prices`, cha
 - [ChangeSkillTests](../../tests/Chargehand.Tests/ChangeSkillTests.cs) keeps the names and limits in SKILL.md (the branch and report paths, the report commit, preset `review`, at most 2 fix rounds, 60000 characters) and the report template's sections.
 - [PluginManifestTests](../../tests/Chargehand.Tests/PluginManifestTests.cs) checks the plugin version against `Directory.Build.props` and the MCP entry against the package id. CI runs `claude plugin validate --strict` on the plugin and on the marketplace ([ci.yml](../../.github/workflows/ci.yml)).
 - [change-e2e.sh](../../scripts/change-e2e.sh) runs the command in a sample repository against this checkout's build and checks four cases: a reviewed change, a dirty tree, no server, and an existing branch. It calls a real model, so it runs by hand or through [change-e2e.yml](../../.github/workflows/change-e2e.yml) on the maintainer's runner. The repository records no result of it.
+- [plugins/chargehand/evals](../../plugins/chargehand/evals) holds three `claude plugin eval` cases (skill and tool selection on natural phrasing, one negative). The suite is unmeasured: no WITH / W/OUT result is recorded yet. It needs a logged-in `claude` or `ANTHROPIC_API_KEY` (about 18 model sessions, no CI): `claude plugin eval plugins/chargehand --scaffold --trust-plugin --no-publish --max-cost-usd 10`.

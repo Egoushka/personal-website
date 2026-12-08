@@ -1,7 +1,7 @@
 ---
 title: "Prompt CI"
 description: "How prompt and preset changes are gated by paired evals: the cells, the eval commands, the verdict and its tolerances, and what the gate has missed."
-order: 7
+order: 10
 section: "Concepts"
 ---
 
@@ -17,16 +17,21 @@ Changed files map to the eval cells in [evals/cells.json](../../evals/cells.json
 |---|---|---|---|---|
 | `cheap/worker` | `cheap` | `prompts/core/worker.md`, `prompts/preset/cheap.md`, `presets/cheap.yaml` | 0.10 | +30% |
 | `review/worker` | `review` | `prompts/preset/review.md`, `presets/review.yaml` | 0.10 | +30% |
+| `split/worker` | `split` | `prompts/preset/split.md`, `presets/split.yaml` | 0.10 | +30% |
+| `design/worker` | `design` | `prompts/preset/design.md`, `presets/design.yaml` | 0.10 | +30% |
+| `incident/worker` | `incident` | `prompts/preset/incident.md`, `presets/incident.yaml` | 0.10 | +30% |
+| `release-notes/worker` | `release-notes` | `prompts/preset/release-notes.md`, `presets/release-notes.yaml` | 0.10 | +30% |
+| `public-free/worker` | `public-free` | `prompts/core/worker.md`, `prompts/preset/public-free.md`, `presets/public-free.yaml` | 0.10 | +30% |
 | `draft/draft` | `draft` | `prompts/core/draft.md`, `prompts/preset/draft.md`, `presets/draft.yaml` | 0.10 | +15% |
 | `intake` | none | `prompts/intake/task-spec.md` | 0.10 | +15% |
 
-Every cell needs at least 8 items. A changed prompt or preset file that no cell gates fails the gate unless the owner passes `--allow-uncovered`; the prompt blocks and preset files of `default`, `thorough` and `strict` have no cell. The items are real tasks in the orchestrator's Langfuse datasets. [evals/example.jsonl](../../evals/example.jsonl) shows their format with questions about this repository. The `review/worker` cell shipped in 0.4.0, and [docs/benchmarks.md](../benchmarks.md) records no calibration for it.
+Every cell needs at least 8 items; a cell whose dataset is empty is skipped with a warning in the job summary, not blocked. A changed prompt or preset file that no cell gates fails the gate unless the owner passes `--allow-uncovered` (in CI: the `prompt-ci-allow-uncovered` label, counted only when someone with write access added it); the prompt blocks and preset files of `default`, `thorough` and `strict` have no cell. The items are real tasks in the orchestrator's Langfuse datasets. [evals/example.jsonl](../../evals/example.jsonl) shows their format with questions about this repository. The `review/worker` cell shipped in 0.4.0, and [docs/benchmarks.md](../benchmarks.md) records no calibration for it.
 
 ## Where it runs
 
 [prompt-ci.yml](../../.github/workflows/prompt-ci.yml) runs on `pull_request_target`, so main's copy of the workflow runs, also for a fork. It hands the gate to a self-hosted runner labelled `chargehand-eval`. The runner builds main and takes only `prompts/` and `presets/` from the pull request, at the commit the run was approved for; a symbolic link among them stops the run.
 
-A fork's pull request, or any change under `presets/`, first waits for the owner's approval in the `prompt-ci-review` environment, because a preset can give a worker tools. The runner holds one eval profile per runtime and a default. A `prompt-ci:<runtime>` label picks another runtime, and it counts only when someone with write access added it. A push, an edit of the pull request body or a `prompt-ci:` label reruns the gate ([ADR 0025](../adr/0025-prompt-ci-on-a-self-hosted-runner.md)).
+A fork's pull request first waits for the owner's approval in the `prompt-ci-review` environment, because a preset can give a worker tools; a branch of this repository goes straight to the gate, since only its writers can push one. The runner holds one eval profile per runtime and a default. A `prompt-ci:<runtime>` label picks another runtime, and it counts only when someone with write access added it. A push, an edit of the pull request body or a `prompt-ci:` label reruns the gate ([ADR 0025](../adr/0025-prompt-ci-on-a-self-hosted-runner.md)).
 
 By hand, from the main checkout:
 
@@ -34,7 +39,7 @@ By hand, from the main checkout:
 scripts/prompt-ci.sh <pr-number> [--trusted-build] [--reviewed] [--allow-uncovered] [--no-status]
 ```
 
-`--reviewed` says you read the `prompts/` and `presets/` diff, which a fork or a preset change needs. `--trusted-build` builds the runner from the pull request itself, so use it only for your own branches. `--no-status` prints the verdict without posting it. The eval profile comes from `CHARGEHAND_PROFILE`, default `profiles/local.eval.json`.
+`--reviewed` says you read the `prompts/` and `presets/` diff, which a fork needs. `--trusted-build` builds the runner from the pull request itself, so use it only for your own branches. `--no-status` prints the verdict without posting it. The eval profile comes from `CHARGEHAND_PROFILE`, default `profiles/local.eval.json`.
 
 ## The eval commands
 
@@ -93,7 +98,7 @@ Both passed the first gate. The first score measured grounding, which the worker
 ## When you change a prompt or preset
 
 - Expect a paired eval for every cell your change touches. If you trade quality for cost on purpose, declare the trade in the pull request body.
-- A change to the prompt block or preset file of `default`, `thorough` or `strict` has no cell; the gate fails unless the owner passes `--allow-uncovered`.
-- A change under `presets/`, or a pull request from a fork, waits for the owner's approval before any eval runs.
+- A change to the prompt block or preset file of `default`, `thorough` or `strict` has no cell; the gate fails unless the owner passes `--allow-uncovered` or adds the `prompt-ci-allow-uncovered` label.
+- A pull request from a fork waits for the owner's approval before any eval runs.
 - A prompt that merges facts into fewer claims on purpose reads as a thinner answer; declare it as a trade.
 - A pass means the gate saw no drop beyond its tolerances on its items. It did not see #6.
