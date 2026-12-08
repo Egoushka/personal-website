@@ -20,6 +20,13 @@
     "commit": "57fabd3cca9ae8170fb644434426fe473bc170cf",
     "pulled": "2026-12-02"
   },
+  "brickyard": {
+    "repo": "Egoushka/brickyard",
+    "path": "docs/guide",
+    "ref": "main",
+    "commit": "9e96d0a77448aaa1719f4a5ddf144b6fe578b7d1",
+    "pulled": "2026-12-08"
+  },
   "chargehand": {
     "repo": "Egoushka/chargehand",
     "path": "docs/guide",

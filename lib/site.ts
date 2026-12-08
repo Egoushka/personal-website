@@ -855,6 +855,28 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "brickyard",
+    visibility: "public",
+    tech: ["Rust", "tree-sitter", "SQLite", "BLAKE3", "MCP", "clap", "rayon"],
+    phase:
+      "Version 0.1.0, built from source; there is no binary release. It knows definitions, not types or references, and it matches by words, not embeddings.",
+    status: "building",
+    name: "brickyard",
+    lang: "Rust", shape: "code index",
+    href: "https://github.com/Egoushka/brickyard",
+    summary:
+      "Keeps a repository’s code as a database of parts, so you or an agent can ask whether a function already exists before writing it.",
+    description:
+      "A part is one definition: a function, method, class, struct, trait, interface, type, enum or impl block. Brickyard parses the files with tree-sitter, stores every part in a local SQLite database, and answers in one line per part. find takes plain words or identifiers and returns the matching parts, best first; show prints the current source of one part; dups groups parts with the same shape, most duplicated lines first, which lists copy-paste clones that differ only in names and literals. Before each answer it re-indexes the files that changed. It reads Rust, Python, TypeScript, JavaScript, Go and C#, and it runs as an MCP server so an agent can call find and show itself. It is not a language server (it parses without building the project), not a semantic search, and not a service: it is one binary, the index is a file on your disk, and nothing is uploaded.",
+    topics: ["mcp"],
+    readings: [
+      { label: "Release", value: "0.1.0", source: "version in Cargo.toml of the repository, read 2026-12-08; no git tag and no binary release exist" },
+      { label: "Languages", value: "6", source: "counted in docs/guide/index.md of the repository on 2026-12-08: Rust, Python, TypeScript, JavaScript, Go, C#" },
+      { label: "MCP tools", value: "4", source: "the count named in docs/guide/index.md of the repository, which lists them in docs/guide/mcp.md" },
+      { label: "Index", value: "one SQLite file on your disk", source: "docs/guide/index.md of the repository; nothing is uploaded" },
+    ],
+  },
+  {
     slug: "oberih",
     side: true,
     visibility: "private",
