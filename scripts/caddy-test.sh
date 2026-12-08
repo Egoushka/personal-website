@@ -253,7 +253,7 @@ negotiate() {
   curl -sS --max-time 30 -o "$tmp/b" -D "$tmp/h" -H 'Accept: text/markdown' "$base$1?cb=$run-$n" >/dev/null 2>&1
   code=$(head -1 "$tmp/h" | cut -d' ' -f2)
 }
-for path in /projects/chargehand/docs/quickstart/ /projects/chargehand/docs/ /writing/silent-deploys/; do
+for path in / /projects/chargehand/docs/quickstart/ /projects/chargehand/docs/ /writing/silent-deploys/; do
   negotiate "$path"
   case "$(hdr content-type)" in
     text/markdown*) ok "$path with Accept: text/markdown answers Markdown" ;;
@@ -269,6 +269,30 @@ case "$(hdr content-type)" in
   text/html*) ok "the same URL without the header is still HTML" ;;
   *) fail "the same URL without the header is still HTML" "text/html" "$(hdr content-type)" ;;
 esac
+negotiate /
+if grep -q 'docs/quickstart.md' "$tmp/b"; then
+  ok "/ as Markdown is the llms.txt index"
+else
+  fail "/ as Markdown is the llms.txt index" "the llms.txt body" "$(head -c 80 "$tmp/b")"
+fi
+# The HTML of a negotiating URL names Accept in Vary, so a cache that honours Vary
+# keeps it apart from the Markdown. Local only: the edge may rewrite Vary.
+if [ -z "$live" ]; then
+  for path in / /writing/silent-deploys/ /projects/chargehand/docs/quickstart/; do
+    get "$path"
+    if hdr vary | tr ',' '\n' | sed 's/^ *//' | grep -qix accept; then
+      ok "$path HTML varies on Accept"
+    else
+      fail "$path HTML varies on Accept" "Vary: Accept" "$(hdr vary | tr '\n' ' ')"
+    fi
+  done
+  get /writing/
+  if hdr vary | tr ',' '\n' | sed 's/^ *//' | grep -qix accept; then
+    fail "/writing/ (no Markdown) does not vary on Accept" "no Accept in Vary" "$(hdr vary | tr '\n' ' ')"
+  else
+    ok "/writing/ (no Markdown) does not vary on Accept"
+  fi
+fi
 
 echo
 if [ "$failed" -gt 0 ]; then
