@@ -69,12 +69,12 @@ function Release({ entry: r, unfolded, showProduct }: { entry: Entry; unfolded: 
           <h3 className="flex flex-wrap items-baseline gap-x-2.5 text-lg font-semibold">
             {showProduct && (
               <>
-                <Link prefetch={false} href={`/changelog/${r.slug}/`} className="hover:text-brand-text">
+                <Link prefetch={false} href={`/changelog/${r.slug}/`} className="decoration-brand underline-offset-4 hover:underline">
                   {nameOf(r.slug)}
                 </Link>{" "}
               </>
             )}
-            <span className="font-mono text-base font-semibold text-brand-text">{r.tag}</span>
+            <span className="font-mono text-base font-semibold">{r.tag}</span>
           </h3>{" "}
           <a href={r.url} rel="noopener" className="inline-flex min-h-6 items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
             On GitHub<span className="visually-hidden">: {nameOf(r.slug)} {r.tag}</span>
@@ -134,7 +134,7 @@ function ProductLink({ href, current, children }: { href: string; current: boole
       aria-current={current ? "page" : undefined}
       className={
         current
-          ? "inline-flex min-h-8 items-center gap-2 rounded-md border border-brand bg-accent px-3 text-sm font-medium text-brand-text"
+          ? "inline-flex min-h-8 items-center gap-2 rounded-md border border-brand bg-accent px-3 text-sm font-medium text-foreground"
           : "inline-flex min-h-8 items-center gap-2 rounded-md border border-input px-3 text-sm text-foreground transition-colors hover:bg-accent"
       }
     >
