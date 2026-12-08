@@ -35,8 +35,6 @@ export default function StatsPage() {
           s && rows ? (
             <>
               <span>{rows.length} public repos</span>
-              <span>counting since {s.since ?? "the first snapshot"}</span>
-              <span>read {s.generated.slice(0, 10)}</span>
             </>
           ) : undefined
         }

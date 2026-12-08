@@ -145,9 +145,6 @@ export default function Home() {
         <section className="pn" style={{ "--c": 6 } as React.CSSProperties} aria-labelledby="posts-h">
           <div className="pn-head">
             <h2 id="posts-h">Writing</h2>
-            <span className="text-xs text-muted-foreground tabular-nums">
-              {r.posts} {r.posts === 1 ? "post" : "posts"}
-            </span>
           </div>
           <ul className="posts">
             {posts.slice(0, 5).map((p) => (

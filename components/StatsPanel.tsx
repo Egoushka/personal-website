@@ -68,7 +68,7 @@ export default function StatsPanel() {
         </div>
       </div>
       <div className="pn-foot">
-        <span>NuGet and GitHub, public repositories, read {day}</span>
+        <span>NuGet and GitHub, public repositories</span>
         <span>
           <a href="https://github.com/Egoushka" rel="noopener">
             all activity

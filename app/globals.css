@@ -1334,7 +1334,7 @@ pre code {
   .kpi em { font-style: normal; font-size: 0.75rem; line-height: 1rem; color: var(--n11); }
   @media (max-width: 759px) {
     .kpis-3, .kpis-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .kpis-3 .kpi:last-child { grid-column: span 2; }
+    .kpis-3 > .kpi:last-child:nth-child(odd) { grid-column: span 2; }
   }
 
   .hero { display: grid; grid-template-columns: 7fr 5fr; gap: 2rem; align-items: end; padding: 3rem 0 2rem; }
@@ -1441,6 +1441,8 @@ pre code {
   .bar-t { height: 8px; border-radius: 4px; background: var(--n4); overflow: hidden; }
   .bar-t i { display: block; width: var(--w); height: 100%; background: var(--a9); }
   .bars-wide .bar-r { grid-template-columns: minmax(6rem, 12rem) minmax(0, 1fr) 3.5rem; }
+  /* Narrow screens: the name keeps the room, the bar keeps a readable fixed length. */
+  @media (max-width: 759px) { .bars-wide .bar-r { grid-template-columns: minmax(0, 1fr) 4rem 3.5rem; } }
   .bar-v { text-align: right; font-size: 0.75rem; color: var(--n11); }
   .tbl summary { display: flex; align-items: center; min-height: 2.75rem; cursor: pointer; font-size: 0.8125rem; color: var(--n11); }
   .tbl table { width: 100%; font-size: 0.8125rem; border-collapse: collapse; }
