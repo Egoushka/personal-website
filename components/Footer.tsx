@@ -21,6 +21,7 @@ const LINKS = [
   { href: "/radar/", label: "Radar", internal: true },
   { href: "/writing/", label: "Writing", internal: true },
   { href: "/changelog/", label: "What's new", internal: true },
+  { href: "/stats/", label: "Stats", internal: true },
   { href: "/about/#contact", label: "Contact", internal: true },
   { href: `mailto:${site.email}`, label: "Email" },
   { href: "/feed.xml", label: "RSS" },
@@ -40,8 +41,6 @@ export default function Footer({ width = "default" }: { width?: Width }) {
       >
         <p>
           <span className="font-medium text-foreground">{site.name}</span>
-          <span aria-hidden="true"> · </span>
-          <span>{site.domain}</span>
         </p>
         <ul className="-mx-2 grid grid-cols-3 items-center gap-x-1 sm:grid-cols-4 md:grid-cols-6 xl:flex xl:flex-wrap xl:gap-1">
           {LINKS.map((l) => (

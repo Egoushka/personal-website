@@ -3,23 +3,26 @@ import Link from "next/link";
 import Shell from "@/components/Shell";
 import { PersonAndSiteLd } from "@/components/JsonLd";
 import NextStep from "@/components/NextStep";
-import BoxPanel from "@/components/BoxPanel";
-import CodingPanel from "@/components/CodingPanel";
-import FeedPanel from "@/components/FeedPanel";
 import ProductList from "@/components/ProductList";
-import StatsPanel from "@/components/StatsPanel";
-import StatusFig from "@/components/StatusFig";
 import { ArrowRight, Check, X, Users, Plug, Megaphone, MessageSquare } from "@/components/ui/icons";
 import { site } from "@/lib/site";
 import { pickNext } from "@/lib/next-step";
 import { pageMetadata } from "@/lib/metadata";
 import { formatDate, getAllPosts } from "@/lib/posts";
 import SubscribeForm from "@/components/SubscribeForm";
-import { getReadings, getTopicUsage, n } from "@/lib/readings";
+import { getReadings, getTopicUsage } from "@/lib/readings";
 import { topicName } from "@/lib/topics";
-import { ATTEST_FALLBACK, CHANNELS, CHARGEHAND, PRODUCTS, READ_DATE, SELF_CHECK, STATE_NOTE } from "@/lib/shop";
+import { CHANNELS, PRODUCTS, SELF_CHECK } from "@/lib/shop";
 
 const ICON = { users: Users, plug: Plug, megaphone: Megaphone, message: MessageSquare };
+
+/* Where a visitor goes next, by what they came for. Each one is a page that exists. */
+const START = [
+  { href: "/projects/", label: "What I build", text: "Every project, what it does and where it stands" },
+  { href: "/shop/", label: "Free to use", text: "The tools, free part listed before the paid part" },
+  { href: "/writing/", label: "Read", text: "Posts on .NET, agents and what broke while building" },
+  { href: "/about/#contact", label: "Reach me", text: "Work with me, partner, or ask a question" },
+];
 
 export const metadata: Metadata = pageMetadata({
   title: { absolute: `${site.name} — ${site.role}` },
@@ -30,11 +33,10 @@ export const metadata: Metadata = pageMetadata({
 /**
  * The home page.
  *
- * One job: a stranger who has never heard of me should know who I am and be one
- * click from the writing inside about eight seconds. That is the whole brief.
- * Every counted figure below comes from lib/readings.ts or a post's
- * frontmatter at build; the ones that cannot be counted name their source in
- * lib/site.ts. See ADR 0002.
+ * One job: a stranger who has never heard of me should know what is here for
+ * them (tools to use, writing to read, a way to reach me) and be one click
+ * from it. Nothing on this page reports on me; counts about the work live on
+ * /stats/, where each one says what it does and does not mean.
  */
 export default function Home() {
   const r = getReadings();
@@ -42,9 +44,8 @@ export default function Home() {
   const newest = posts[0];
   const start = { read: newest, tryIt: newest ? pickNext(newest, posts, undefined).tryIt : undefined };
   /*
-    Every topic anything references, not just the ones posts use: a section
-    headed "things I keep coming back to" should not be silent about the ones I
-    am paid to come back to, and a topic page nothing links to is orphaned.
+    Every topic anything references, not just the ones posts use: a topic page
+    nothing links to is orphaned.
   */
   const topics = getTopicUsage();
 
@@ -56,8 +57,9 @@ export default function Home() {
         <div>
           <h1>{site.intro}</h1>
           <p className="lede">
-            Read from my own box, not typed. Seven products, one live box, every number with a source. Essentials are
-            free. Only the truly advanced parts cost money, and none has a price yet.
+            Small tools for .NET backends and for the AI agents that call them, and notes on what broke while
+            building them. The essentials of every tool are free. Only the truly advanced parts will cost money, and
+            none has a price yet.
           </p>
           <div className="acts">
             <Link className="key key-primary key-lg" href="/shop/">
@@ -71,43 +73,21 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <section aria-labelledby="now-h">
-          <h2 id="now-h" className="mb-3 text-sm font-semibold text-muted-foreground">
-            Right now
-          </h2>
-          <div className="kpis">
-            <div className="kpi">
-              <span>Products</span>
-              <span className="figv">{PRODUCTS.length}</span>
-              <em>{STATE_NOTE}</em>
-            </div>
-            <div className="kpi">
-              <span>Paying users</span>
-              <span className="figv">0</span>
-              <em>none takes money yet</em>
-            </div>
-            <div className="kpi">
-              <span>Pull requests, chargehand</span>
-              <a
-                className="figv"
-                href="https://github.com/Egoushka/chargehand/pulls?q=is%3Apr"
-                rel="noopener"
-              >
-                {CHARGEHAND.prs}
-              </a>
-              <em>
-                to v{CHARGEHAND.version}, read {READ_DATE}
-              </em>
-            </div>
-            <div className="kpi">
-              <span>Attest downloads</span>
-              <a className="figv" href="https://www.nuget.org/packages/Attest" rel="noopener">
-                <StatusFig pick="downloads" fallback={String(ATTEST_FALLBACK.downloads)} />
-              </a>
-              <em>NuGet, v{ATTEST_FALLBACK.version}</em>
-            </div>
+        <nav className="pn" aria-labelledby="start-h">
+          <div className="pn-head">
+            <h2 id="start-h">What is here for you</h2>
           </div>
-        </section>
+          <ul className="posts">
+            {START.map((x) => (
+              <li key={x.href}>
+                <Link prefetch={false} href={x.href}>
+                  <span className="meta">{x.label}</span>
+                  <b>{x.text}</b>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </header>
 
       {/* One thing to read and one to try, from the newest post. A click is the home-read or home-try event. */}
@@ -116,26 +96,19 @@ export default function Home() {
       </div>
 
       <div className="mc-grid">
-        <div style={{ "--c": 5 } as React.CSSProperties} className="mc-col">
-          <BoxPanel />
-          <CodingPanel />
-        </div>
-        <div style={{ "--c": 7 } as React.CSSProperties} className="mc-col">
-          <FeedPanel />
-          <section className="pn" aria-labelledby="prod-h">
-            <div className="pn-head">
-              <h2 id="prod-h">Products</h2>
-              <Link className="key key-ghost key-sm" href="/shop/">
-                Shop
-              </Link>
-            </div>
-            <ProductList />
-            <div className="pn-foot">
-              <Link href="/projects/">all {r.projects} projects</Link>
-              <span>free part listed before the paid part</span>
-            </div>
-          </section>
-        </div>
+        <section className="pn wide" style={{ "--c": 12 } as React.CSSProperties} aria-labelledby="prod-h">
+          <div className="pn-head">
+            <h2 id="prod-h">Products</h2>
+            <Link className="key key-ghost key-sm" href="/shop/">
+              Shop
+            </Link>
+          </div>
+          <ProductList />
+          <div className="pn-foot">
+            <Link href="/projects/">all {r.projects} projects</Link>
+            <span>free part listed before the paid part</span>
+          </div>
+        </section>
 
         <section className="pn wide" style={{ "--c": 12 } as React.CSSProperties} aria-labelledby="check-h">
           <div className="pn-head">
@@ -169,14 +142,9 @@ export default function Home() {
           </div>
         </section>
 
-        <StatsPanel />
-
         <section className="pn" style={{ "--c": 6 } as React.CSSProperties} aria-labelledby="posts-h">
           <div className="pn-head">
             <h2 id="posts-h">Writing</h2>
-            <span className="text-xs text-muted-foreground tabular-nums">
-              {r.posts} {r.posts === 1 ? "post" : "posts"} · {n(r.words)} words
-            </span>
           </div>
           <ul className="posts">
             {posts.slice(0, 5).map((p) => (
@@ -225,9 +193,9 @@ export default function Home() {
       {topics.length > 0 && (
         <section className="mt-24" aria-labelledby="home-topics">
           <h2 id="home-topics" className="font-display text-3xl font-semibold tracking-tight">
-            Things I keep coming back to
+            Browse by topic
           </h2>
-          <p className="mt-2 text-sm text-muted-foreground">One vocabulary, across posts, projects and jobs.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Each topic gathers the posts, projects and work on it in one place.</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {topics.map((t) => (
               <li key={t.slug}>
@@ -253,11 +221,6 @@ export default function Home() {
 
       <SubscribeForm from="home" />
 
-      {/* Counted, and the site admitting something: the number makes the joke. */}
-      <p className="mt-24 font-mono text-xs text-muted-foreground">
-        {n(r.codeLines + r.cssLines)} lines of code and CSS for {n(r.words)} words, counted at build,{" "}
-        <time dateTime={r.builtOn}>{formatDate(r.builtOn)}</time>.
-      </p>
     </Shell>
   );
 }

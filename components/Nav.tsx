@@ -37,12 +37,10 @@ export default function Nav({ current, width = "default" }: { current?: Section;
         {current === "home" ? (
           // On the home page the wordmark is not a link to itself.
           <span className="brand order-1 flex h-14 items-center gap-2.5 font-semibold tracking-tight">
-            <span aria-hidden="true" className="grid size-7 place-items-center rounded-md border border-input bg-card font-mono text-xs font-bold tracking-tight">YH</span>
             Yehor Hrabovskyi
           </span>
         ) : (
           <Link className="brand order-1 flex h-14 items-center gap-2.5 font-semibold tracking-tight hover:text-foreground/80" href="/">
-            <span aria-hidden="true" className="grid size-7 place-items-center rounded-md border border-input bg-card font-mono text-xs font-bold tracking-tight">YH</span>
             Yehor Hrabovskyi
           </Link>
         )}
