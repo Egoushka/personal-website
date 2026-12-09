@@ -1,6 +1,6 @@
 # A knowledge base generated from public data
 
-Owner ask, 2026-12-08: turn the site's few posts into a large reference layer on the topics he works on, readable by people and findable on Google, built from his own public data with no model writing prose. Why: influence, tool usage, opportunities. Decision record: an ADR is written with the first implementation PR (house style: one short decision, cost accepted). This file is the spec and nothing here is built yet: no `app/kb`, no `scripts/kb.mjs`, no `content/kb`.
+Owner ask, 2026-12-08: turn the site's few posts into a large reference layer on the topics he works on, readable by people and findable on Google, built from his own public data with no model writing prose. Why: influence, tool usage, opportunities. Decision record: an ADR is written with the first implementation PR (house style: one short decision, cost accepted). Built so far ([ADR 0014](../adr/0014-the-knowledge-base-is-generated-from-public-data.md)): `scripts/kb.mjs`, `lib/kb`, `content/kb`, the checks and the budget runner. Not built: `app/kb`, the page templates, sitemap entries.
 
 ## Goal
 

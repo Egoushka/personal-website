@@ -19,6 +19,11 @@ npm run readings               # each reading's `ref` holds its value at its com
 npm run docs:pull -- <project> [ref]   # copy a tool's docs from its repo at a commit (ADR 0006)
 npm run docs:verify            # the copies match their commits byte for byte (network; CI runs it)
 npm run docs:check -- <dir>    # a tool's docs directory against the contract, before it is pushed
+npm run kb:pull [set] [ref]    # vendor a knowledge-base source (content/kb/<set>) at a commit, with per-id lastmod (ADR 0014)
+npm run kb:verify              # the vendored copy and its lastmod match the pinned commit (network; CI runs it)
+npm run kb:manifest            # print the derived leaves and the indexable count
+npm run kb:budget              # build with and without the KB sets and judge the budget as a rule (needs app/kb)
+KB_STRICT=1 npm run check      # page-level KB checks fail now instead of staying pending
 npm run typecheck    # tsc --noEmit
 npm test             # node:test over tests/**/*.test.ts; add tests/<area>.test.ts
 npm run build        # images -> next build -> pagefind; static export to ./out
