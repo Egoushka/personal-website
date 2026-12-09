@@ -47,6 +47,11 @@ jobs:
       - name: Verify vendored docs
         run: npm run docs:verify
 
+      # The knowledge base's vendored Attest copy and per-page lastmod against the
+      # pinned commit's history (docs/specs/2026-12-08-knowledge-base.md).
+      - name: Verify vendored knowledge-base data
+        run: npm run kb:verify
+
       - name: Typecheck
         run: npm run typecheck
 

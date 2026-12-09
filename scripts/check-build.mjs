@@ -8,6 +8,7 @@
 // protects in the 2026-09 audit brief: `git show 30ead5c:docs/audit-2026-09/BRIEF.md`.
 import fs from "node:fs";
 import path from "node:path";
+import { runKbChecks } from "./kb-checks.mjs";
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, "out");
@@ -489,6 +490,11 @@ for (const { file, html } of pages) {
     }
   }
 }
+
+// ── Knowledge base (KB-01..KB-09), scripts/kb-checks.mjs ─────────────────────
+// Page-level checks stay pending until app/kb exists; KB_STRICT=1 enforces them now.
+const kbPending = runKbChecks({ root: ROOT, out: OUT, origin: ORIGIN, pages, fail });
+if (kbPending.length) console.log(`kb: pending until app/kb exists (KB_STRICT=1 enforces now): ${kbPending.join(", ")}`);
 
 for (const f of failures) console.log(f);
 const byReq = failures.reduce((acc, f) => ((acc[f.split(" ")[0]] = (acc[f.split(" ")[0]] ?? 0) + 1), acc), {});

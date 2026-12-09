@@ -1,0 +1,2 @@
+# Rollout record (KB-09). One line per decision: <date> <set>/<kind> extend|hold
+# A batch enabled after the first in rollout.json needs "<date> <previous batch> extend" here.
