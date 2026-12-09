@@ -73,12 +73,12 @@ jobs:
         run: npm test
 
       # The home panel's Levelset reading (components/SelfCheckPanel.tsx): Levelset checks the live site, before this
-      # build lands, so the reading lags one deploy; the daily run closes that gap. It never fails the deploy: with no
-      # report, scripts/levelset.mjs keeps the reading the live site already serves. Pinned by SHA like every action
+      # build lands, so the reading lags one deploy; the daily run closes that gap. Findings never fail it (fail-below 0,
+      # fail-on none); the step fails only when the live site does not answer or Levelset itself breaks, and then the
+      # deploy stops with it, as a failing gate should. Pinned by SHA like every action
       # here; the SHA is repeated as LEVELSET_SHA below so the panel names the Levelset that made the reading.
       - name: Check the live site with Levelset
         id: levelset
-        continue-on-error: true
         uses: Egoushka/levelset@71090f9ace555799a0d5899046c4279b7a9d6ead # main 2026-12-08
         with:
           url: ${{ env.SITE }}/
