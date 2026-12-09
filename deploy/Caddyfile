@@ -247,10 +247,7 @@
 	handle /resume* {
 		redir * /cv/ permanent
 	}
-	# /now/ and /uses/ are sections of /about/ now, not pages.
-	handle /now* {
-		redir * /about/ permanent
-	}
+	# /uses/ is a section of /about/ now, not a page. /now/ is a page again (#103).
 	handle /uses* {
 		redir * /about/ permanent
 	}

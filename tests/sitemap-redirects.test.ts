@@ -8,7 +8,7 @@ const redirectSources = [...readFileSync("scripts/caddy-test.sh", "utf8").matchA
 const sitemap = readFileSync("app/sitemap.ts", "utf8");
 
 test("the sitemap lists no address Caddy redirects", () => {
-  assert.ok(redirectSources.includes("/now/"), "the scan finds the moved addresses");
+  assert.ok(redirectSources.includes("/uses/"), "the scan finds the moved addresses");
   for (const from of redirectSources) {
     assert.ok(!sitemap.includes(`${"${base}"}${from}\``), `${from} redirects, so it must not be in app/sitemap.ts`);
   }
