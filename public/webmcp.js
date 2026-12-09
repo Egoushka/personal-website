@@ -36,9 +36,9 @@ export function tools(m, env) {
         type: "object",
         properties: {
           query: { type: "string", description: "Words to look for, as typed into the site's search box." },
-          limit: { type: "integer", minimum: 1, description: "How many results to return, best first. Default 5." },
+          limit: { type: "integer", minimum: 1, description: "How many results to return, best first." },
         },
-        required: ["query"],
+        required: ["query", "limit"],
       },
       outputSchema: {
         description: "Matches, best first, or an object with an error key when the search index is not available.",
@@ -55,8 +55,8 @@ export function tools(m, env) {
         ],
       },
       annotations: ro,
-      async execute({ query, limit = 5 }) {
-        const found = await env.search(String(query), Math.max(Math.trunc(+limit) || 5, 1));
+      async execute({ query, limit }) {
+        const found = await env.search(String(query), Math.max(Math.trunc(+limit) || 1, 1));
         if (!found) return { error: "The search index is not available here." };
         return found;
       },

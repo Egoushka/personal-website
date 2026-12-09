@@ -71,7 +71,7 @@ test("get_status is unavailable when stale or missing", async () => {
 
 test("search_site caps results and reports a missing index", async () => {
   assert.equal((await run("search_site", { query: "x", limit: 1 })).length, 1);
-  assert.match((await run("search_site", { query: "none" })).error, /not available/);
+  assert.match((await run("search_site", { query: "none", limit: 2 })).error, /not available/);
 });
 
 test("contact sends nothing: it returns the address and a prefilled mailto", async () => {
@@ -112,8 +112,8 @@ test("what each tool returns conforms to its outputSchema, errors included", asy
   const slug = m.posts[0].slug;
   const stale = { ...env, now: () => NOW + 1e12 };
   const cases: [string, object | undefined, typeof env][] = [
-    ["search_site", { query: "x" }, env],
-    ["search_site", { query: "none" }, env],
+    ["search_site", { query: "x", limit: 2 }, env],
+    ["search_site", { query: "none", limit: 2 }, env],
     ["list_posts", {}, env],
     ["get_post", { slug }, env],
     ["get_post", { slug, format: "text" }, env],
