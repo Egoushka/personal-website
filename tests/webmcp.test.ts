@@ -17,7 +17,7 @@ const env = {
     if (u === "/status.json") return { generated: new Date(NOW - 36e5).toISOString(), containers: 3 };
     return m;
   },
-  search: async (q: string) => (q === "none" ? null : [{ title: "a", url: "u", excerpt: "e" }, { title: "b", url: "v", excerpt: "f" }]),
+  search: async (q: string, n: number) => (q === "none" ? null : [{ title: "a", url: "u", excerpt: "e" }, { title: "b", url: "v", excerpt: "f" }].slice(0, n)),
   now: () => NOW,
 };
 const tool = (name: string) => tools(m, env).find((t: { name: string }) => t.name === name);

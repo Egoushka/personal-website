@@ -36,7 +36,7 @@ export function tools(m, env) {
         type: "object",
         properties: {
           query: { type: "string", description: "Words to look for, as typed into the site's search box." },
-          limit: { type: "integer", minimum: 1, maximum: 10, description: "How many results to return, 1 to 10. Default 5." },
+          limit: { type: "integer", minimum: 1, description: "How many results to return, best first. Default 5." },
         },
         required: ["query"],
       },
@@ -56,9 +56,9 @@ export function tools(m, env) {
       },
       annotations: ro,
       async execute({ query, limit = 5 }) {
-        const found = await env.search(String(query));
+        const found = await env.search(String(query), Math.max(Math.trunc(+limit) || 5, 1));
         if (!found) return { error: "The search index is not available here." };
-        return found.slice(0, Math.min(Math.max(+limit || 5, 1), 10));
+        return found;
       },
     },
     {
@@ -130,8 +130,8 @@ export function tools(m, env) {
       inputSchema: {
         type: "object",
         properties: {
-          subject: { type: "string", maxLength: 200, description: "Subject line to prefill in the mailto link." },
-          message: { type: "string", maxLength: 2000, description: "Message text to prefill in the mailto link. Nothing is sent." },
+          subject: { type: "string", description: "Subject line to prefill in the mailto link." },
+          message: { type: "string", description: "Message text to prefill in the mailto link. Nothing is sent." },
         },
       },
       outputSchema: {
@@ -169,12 +169,12 @@ export async function register(ctx, env) {
 // Pagefind by native import() with the URL in a variable: the CSP has no 'unsafe-eval'.
 let pagefind;
 const PAGEFIND = "/pagefind/pagefind.js";
-async function search(q) {
+async function search(q, n) {
   try {
     pagefind ??= await import(/* webpackIgnore: true */ PAGEFIND);
     await pagefind.init?.();
     const { results } = await pagefind.search(q);
-    const top = await Promise.all(results.slice(0, 10).map((r) => r.data()));
+    const top = await Promise.all(results.slice(0, n).map((r) => r.data()));
     return top.map((d) => ({
       title: d.meta?.title ?? d.url,
       url: new URL(d.url, location.origin).href,
