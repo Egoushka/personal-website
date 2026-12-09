@@ -111,10 +111,10 @@ test("kb checks: the real tree is green by default and red under KB_STRICT while
   if (fs.existsSync("app/kb")) return;
   const failures: string[] = [];
   const base = { root, out: "/nonexistent-out", origin: ORIGIN, pages: [], fail: (r: string, f: string, p: string) => failures.push(`${r} ${p}`) };
-  const pending = runKbChecks({ ...base, env: { KB_STRICT: "" }, argv: [] });
+  const pending = runKbChecks({ ...base, env: { KB_STRICT: "" } as unknown as NodeJS.ProcessEnv, argv: [] });
   assert.equal(pending.length, 6);
   assert.deepEqual(failures.filter((f) => /^KB-0[1-9]/.test(f) && !/^KB-08/.test(f)), []);
   failures.length = 0;
-  runKbChecks({ ...base, env: { KB_STRICT: "1" }, argv: [] });
+  runKbChecks({ ...base, env: { KB_STRICT: "1" } as unknown as NodeJS.ProcessEnv, argv: [] });
   for (const req of ["KB-01", "KB-02", "KB-03", "KB-04", "KB-05", "KB-07"]) assert.ok(failures.some((f) => f.startsWith(req)), `${req} not red`);
 });
