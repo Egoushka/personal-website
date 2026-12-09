@@ -7,9 +7,10 @@ import BoxPanel from "@/components/BoxPanel";
 import CodingPanel from "@/components/CodingPanel";
 import FeedPanel from "@/components/FeedPanel";
 import ProductList from "@/components/ProductList";
+import SelfCheckPanel from "@/components/SelfCheckPanel";
 import StatsPanel from "@/components/StatsPanel";
 import StatusFig from "@/components/StatusFig";
-import { ArrowRight, Check, X, Users, Plug, Megaphone, MessageSquare } from "@/components/ui/icons";
+import { ArrowRight, Users, Plug, Megaphone, MessageSquare } from "@/components/ui/icons";
 import { site } from "@/lib/site";
 import { pickNext } from "@/lib/next-step";
 import { pageMetadata } from "@/lib/metadata";
@@ -17,7 +18,7 @@ import { formatDate, getAllPosts } from "@/lib/posts";
 import SubscribeForm from "@/components/SubscribeForm";
 import { getReadings, getTopicUsage, n } from "@/lib/readings";
 import { topicName } from "@/lib/topics";
-import { ATTEST_FALLBACK, CHANNELS, CHARGEHAND, PRODUCTS, READ_DATE, SELF_CHECK, STATE_NOTE } from "@/lib/shop";
+import { ATTEST_FALLBACK, CHANNELS, CHARGEHAND, PRODUCTS, READ_DATE, STATE_NOTE } from "@/lib/shop";
 
 const ICON = { users: Users, plug: Plug, megaphone: Megaphone, message: MessageSquare };
 
@@ -137,37 +138,7 @@ export default function Home() {
           </section>
         </div>
 
-        <section className="pn wide" style={{ "--c": 12 } as React.CSSProperties} aria-labelledby="check-h">
-          <div className="pn-head">
-            <h2 id="check-h">This site, checked the way the checker will check yours</h2>
-            <span className="chip">recorded by hand</span>
-          </div>
-          <div className="score">
-            <b>
-              {SELF_CHECK.filter((c) => c.ok).length}/{SELF_CHECK.filter((c) => !c.na).length}
-            </b>
-            <span className="text-sm text-muted-foreground">checks pass, fetched against the built site; x402 does not apply here</span>
-            <span className="text-xs text-muted-foreground">2026-11-11 02:10 UTC</span>
-          </div>
-          <ul className="sc">
-            {SELF_CHECK.map((c) => (
-              <li key={c.name}>
-                <span className={c.na ? "sci sci-na" : c.ok ? "sci sci-ok" : "sci sci-no"}>
-                  {c.na ? <span aria-hidden="true">–</span> : c.ok ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
-                  <span className="visually-hidden">{c.na ? "not applicable" : c.ok ? "passes" : "fails"}</span>
-                </span>
-                <b>{c.name}</b>
-                <code className="num truncate text-xs">{c.target}</code>
-                <span className="num text-xs">{c.code}</span>
-                <span className="col-span-4 text-xs text-muted-foreground">{c.note}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="pn-foot">
-            <span>Levelset: public repo, not deployed</span>
-            <span>hand-recorded, not live</span>
-          </div>
-        </section>
+        <SelfCheckPanel />
 
         <StatsPanel />
 

@@ -182,19 +182,6 @@ export function shortDate(iso: string): string {
   return `${d.getUTCDate()} ${m}`;
 }
 
-export type CheckRow = { name: string; target: string; code: string; ok: boolean; na?: boolean; note: string };
-
-/** This site, fetched by hand against the built site on READ_DATE. */
-export const SELF_CHECK: CheckRow[] = [
-  { name: "llms.txt", target: "/llms.txt", code: "404", ok: false, note: "No llms.txt. An agent gets the HTML and has to guess." },
-  { name: "MCP discovery", target: "/.well-known/mcp.json", code: "404", ok: false, note: "No MCP server is advertised." },
-  { name: "WebMCP tools", target: "document.modelContext", code: "5 tools", ok: true, note: "search_site, list_posts, get_post, get_status and contact, registered for a browser agent." },
-  { name: "x402", target: "HTTP 402 on a paid route", code: "none", ok: false, na: true, note: "Nothing is for sale here, so nothing answers 402. Not applicable to this site." },
-  { name: "robots.txt", target: "/robots.txt", code: "200", ok: true, note: "Present." },
-  { name: "sitemap", target: "/sitemap.xml", code: "200", ok: true, note: "Present." },
-  { name: "feed", target: "/feed.xml", code: "200", ok: true, note: "Present." },
-];
-
 export const CHANNELS = [
   { id: "cobuild", icon: "users", name: "Co-build", text: "A co-builder for the Levelset GitHub Action or the handrail WebMCP library. Shared repo, shared credit, a written split." },
   { id: "integrate", icon: "plug", name: "Integrate", text: "A team with an API that agents should be able to call and pay for. I wire x402 and MCP into it." },
