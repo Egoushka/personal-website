@@ -79,3 +79,10 @@ Area rules load on demand from [.claude/rules/](.claude/rules/): client componen
 The only required status check is `fast-tier`. `ws ship` posts it after the local fast tier; a fork or Dependabot PR runs the full CI instead. The full suite also runs once on push to main.
 
 - **A private repo means metered Actions.** On 2026-11-27 making this repo private stopped every Deploy run within seconds ("recent account payments have failed or your spending limit needs to be increased"). Keep it public, or move CI to a self-hosted runner first. Deploys are a GitHub release (`deploy-site`) the box pulls, so a build made elsewhere can be uploaded there.
+
+## Landing
+
+This repo lands directly through the workspace landing service (`ws ship`, `land = true` in the workspace `repos.toml`): no pull request, the service merges onto its own main, runs `npm test` once on the merged tree (plus `npm ci` only when `package-lock.json` changed) and pushes GitHub (the mirror). Workflows, secrets policy and anything a guard names still go by PR.
+- The landing push is a push to `main`: `deploy.yml` (Deploy) and `ci.yml` (CI) run on it exactly as after a PR merge, so a landing is a live deploy. Verify live with `caddy-test` as before.
+- No PR means no `fast-tier` status on the landed commit; the ruleset's required-status rule is bypassed for the repo admin (the owner's PAT, which the service pushes with), and the service's own check replaces the status.
+- The check is `npm test` only (cold 521 s on a loaded box, mostly the box's admission wait plus `npm ci`; warm is the suite alone). The build, caddy and smoke gates run in Deploy after the push, not before it.
