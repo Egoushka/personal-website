@@ -737,6 +737,7 @@ export const projects: Project[] = [
   {
     slug: "nytka",
     side: true,
+    writeup: "nytka-what-it-is",
     visibility: "public",
     tech: ["C#", ".NET 10", "ASP.NET Core", "Postgres", "Dapper", "DbUp", "ONNX Runtime", "Silero VAD", "MCP", "Docker", "Kotlin", "xUnit", "Testcontainers"],
     phase:
