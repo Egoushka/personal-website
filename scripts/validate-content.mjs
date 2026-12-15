@@ -459,6 +459,26 @@ for (const { where, slug, data, content, tree } of methods) {
     }
   }
 
+  // The history a reader sees: what changed in which claim, and why (ADR 0015).
+  // The first entry records the page's start, with an empty `was`.
+  if (!Array.isArray(data.changes) || data.changes.length === 0) {
+    fail("frontmatter: changes must list at least one change: the first records when the page started (ADR 0015)");
+  } else {
+    let previous = "9999-12-31";
+    data.changes.forEach((c, i) => {
+      const at = `frontmatter: changes[${i}]`;
+      if (!c || typeof c !== "object") return fail(`${at} must be a mapping with date, claim, was, now, why, evidence`);
+      const bad = dateProblem(c.date);
+      if (bad) fail(`${at}.date ${bad}`);
+      else if (c.date > previous) fail(`${at}.date ${c.date} is newer than the entry above it: list the newest change first`);
+      else previous = c.date;
+      for (const key of ["claim", "now", "why", "evidence"]) {
+        if (typeof c[key] !== "string" || c[key].trim() === "") fail(`${at}.${key} is required`);
+      }
+      if (c.was !== undefined && typeof c.was !== "string") fail(`${at}.was must be a string, empty for a new claim`);
+    });
+  }
+
   if (/\bTODO\b/.test(`${data.title ?? ""} ${data.description ?? ""} ${content}`)) fail("still has a TODO");
   if (headings(tree).some((h) => h.depth === 1)) {
     fail("body has a top-level '# heading' — the page already renders an <h1> from the title");
@@ -499,12 +519,96 @@ for (const { slug, writeup } of PROJECTS) {
   }
 }
 
+// Collections (ADR 0015): a reader's question and the posts that answer it, in order.
+// Every published post sits in at least one, or a reader on /writing/ has no way in
+// but the flat list.
+const COLLECTIONS_DIR = path.join(ROOT, "content", "collections");
+const collections = fs.existsSync(COLLECTIONS_DIR)
+  ? fs.readdirSync(COLLECTIONS_DIR).filter((f) => f.endsWith(".md")).sort().map((file) => ({
+      where: `content/collections/${file}`,
+      slug: file.replace(/\.md$/, ""),
+      data: matter(fs.readFileSync(path.join(COLLECTIONS_DIR, file), "utf8")).data,
+    }))
+  : [];
+const inACollection = new Set();
+for (const { where, slug, data } of collections) {
+  const fail = (msg) => errors.push(`${where}: ${msg}`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail("the file name is the URL: lower-case words joined by hyphens");
+  for (const key of ["title", "question", "description"]) {
+    if (typeof data[key] !== "string" || !data[key].trim()) fail(`needs a ${key}`);
+  }
+  if (typeof data.description === "string" && data.description.length > 160) {
+    fail(`description is ${data.description.length} characters; the search snippet cuts at 160`);
+  }
+  const entries = Array.isArray(data.posts) ? data.posts : [];
+  if (entries.length < 2) fail("lists fewer than two posts; one post is a link, not a path");
+  const seen = new Set();
+  for (const e of entries) {
+    const eslug = e && typeof e === "object" ? e.slug : undefined;
+    if (!posts.some((p) => p.slug === eslug)) {
+      fail(`lists "${eslug}", which is not a published post`);
+      continue;
+    }
+    if (seen.has(eslug)) fail(`lists "${eslug}" twice`);
+    seen.add(eslug);
+    inACollection.add(eslug);
+    if (typeof e.note !== "string" || !e.note.trim()) fail(`"${eslug}" needs a note: why it comes here`);
+    else if (e.note.length > 140) fail(`the note for "${eslug}" is ${e.note.length} characters; keep it to one line (140)`);
+  }
+  for (const m of Array.isArray(data.methods) ? data.methods : []) {
+    if (!methodIds.has(m)) fail(`lists method "${m}", which does not exist`);
+  }
+}
+if (collections.length > 0) {
+  for (const p of posts) {
+    if (!inACollection.has(p.slug)) {
+      errors.push(`${p.where}: is in no collection; add it to a file in content/collections/ (ADR 0015) so a reader can reach it by a question`);
+    }
+  }
+}
+
+// Page purposes (ADR 0015): every route in app/ has a row in docs/page-purposes.md
+// with a job, a reader, a next step and its evidence, and no row names a route
+// that is gone. A fixture tree without app/ is not a site and is left alone.
+const APP_DIR = path.join(ROOT, "app");
+if (fs.existsSync(APP_DIR)) {
+  const routes = [];
+  (function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isDirectory()) walk(path.join(dir, entry.name));
+      else if (entry.name === "page.tsx") {
+        const rel = path.relative(APP_DIR, dir).split(path.sep).join("/");
+        routes.push(rel === "" ? "/" : `/${rel}`);
+      }
+    }
+  })(APP_DIR);
+  const registry = path.join(ROOT, "docs", "page-purposes.md");
+  if (!fs.existsSync(registry)) {
+    errors.push("docs/page-purposes.md is missing: every page needs a recorded job (ADR 0015)");
+  } else {
+    const rows = new Map();
+    for (const line of fs.readFileSync(registry, "utf8").split("\n")) {
+      const cells = line.split("|").slice(1, -1).map((c) => c.trim());
+      const route = cells[0]?.match(/^`([^`]+)`$/)?.[1];
+      if (route && cells.length === 5) rows.set(route, cells.slice(1));
+    }
+    for (const route of routes) {
+      const cells = rows.get(route);
+      if (!cells) errors.push(`docs/page-purposes.md: no row for ${route} — add its job, reader, next step and evidence`);
+      else if (cells.some((c) => c === "")) errors.push(`docs/page-purposes.md: the row for ${route} has an empty cell; write "none yet" where there is no evidence`);
+    }
+    for (const route of rows.keys()) {
+      if (!routes.includes(route)) errors.push(`docs/page-purposes.md: the row for ${route} names a page that does not exist`);
+    }
+  }
+}
+
 for (const w of warnings) console.warn(`warn  ${w}`);
 for (const e of errors) console.error(`ERROR ${e}`);
 
 console.log(
   `\n${posts.length} post(s)${WITH_DRAFTS ? ` + ${drafts.length} draft(s)` : ""} + lib/site.ts ` +
-    `${docPages ? `+ ${docPages} docs page(s) ` : ""}${methods.length ? `+ ${methods.length} method(s) ` : ""}checked against ${VOCAB.length} topics and ${PROJECTS.length} projects — ` +
+    `${docPages ? `+ ${docPages} docs page(s) ` : ""}${methods.length ? `+ ${methods.length} method(s) ` : ""}${collections.length ? `+ ${collections.length} collection(s) ` : ""}checked against ${VOCAB.length} topics and ${PROJECTS.length} projects — ` +
     `${errors.length} error(s), ${warnings.length} warning(s)`,
 );
 process.exit(errors.length > 0 ? 1 : 0);

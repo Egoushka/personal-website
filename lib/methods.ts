@@ -16,6 +16,22 @@ import type { TopicSlug } from "./topics";
  */
 const METHODS_DIR = path.join(process.cwd(), "content", "methods");
 
+/**
+ * One change to one claim in a method, as the page lists it. `claim` names the
+ * sentence or figure that changed in a few words, `was` is empty when the claim
+ * is new, `why` is the reason a reader can check, and `evidence` is a link or a
+ * commit. A method's history answers "what changed and why" without a diff.
+ */
+export type MethodChange = {
+  /** `YYYY-MM-DD`. */
+  date: string;
+  claim: string;
+  was: string;
+  now: string;
+  why: string;
+  evidence: string;
+};
+
 export type MethodMeta = {
   slug: string;
   /** The rule itself, in sentence case: an imperative or a plain claim. */
@@ -29,11 +45,28 @@ export type MethodMeta = {
   posts: string[];
   /** Slugs from lib/topics.ts, the one vocabulary. */
   topics: TopicSlug[];
+  /** Newest first as written; the page prints them in file order. */
+  changes: MethodChange[];
 };
 
 export type Method = MethodMeta & { content: string };
 
 const strings = (value: unknown): string[] => (Array.isArray(value) ? value.map(String) : []);
+
+const changesOf = (value: unknown): MethodChange[] =>
+  Array.isArray(value)
+    ? value.map((c) => {
+        const o = (c && typeof c === "object" ? c : {}) as Record<string, unknown>;
+        return {
+          date: String(o.date ?? ""),
+          claim: String(o.claim ?? ""),
+          was: String(o.was ?? ""),
+          now: String(o.now ?? ""),
+          why: String(o.why ?? ""),
+          evidence: String(o.evidence ?? ""),
+        };
+      })
+    : [];
 
 /** One method's file, parsed as-is: a method the validator would reject still reads. */
 export function parseMethod(slug: string, raw: string): Method {
@@ -46,6 +79,7 @@ export function parseMethod(slug: string, raw: string): Method {
     projects: strings(data.projects),
     posts: strings(data.posts),
     topics: strings(data.topics) as TopicSlug[],
+    changes: changesOf(data.changes),
     content,
   };
 }

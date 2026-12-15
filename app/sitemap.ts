@@ -4,6 +4,7 @@ import { getAllPosts, getNotes } from "@/lib/posts";
 import { getTopicUsage } from "@/lib/readings";
 import { getDocPages, getDocSources } from "@/lib/docs";
 import { getAllMethods } from "@/lib/methods";
+import { getCollectionSlugs } from "@/lib/collections";
 import { getChangelog, entries } from "@/lib/changelog";
 import { getNow } from "@/lib/now";
 
@@ -94,6 +95,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: m.lastReviewed,
       changeFrequency: "monthly" as const,
       priority: 0.6,
+    })),
+    // Reading paths (ADR 0015): the way in for a reader who arrives with a question.
+    ...getCollectionSlugs().map((slug) => ({
+      url: `${base}/collections/${slug}/`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     ...topics.map((t) => ({
       url: `${base}/topics/${t}/`,

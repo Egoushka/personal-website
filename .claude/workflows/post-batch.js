@@ -212,7 +212,7 @@ ${agreement(post)}
 2. Read the brief: a shared header, then this post's section (its evidence, scope, traps and suggested shape). Do what it says, with these exceptions:
 - Skip "agree three things with Yehor": the agreement above is that step, done. Where the brief proposes another slug, kind, project, topic or thesis, the agreement wins; note the difference in questionsForYehor.
 - You cannot ask Yehor anything. Where the brief or a skill says to ask him (a title, a contradiction to show him, which language a Cyrillic word is), put the question in questionsForYehor, and write any sentence that depends on the answer as a \`TODO:\`.
-- Skip its \`/review-post\` and \`stop-slop\` steps and its "When you finish" reply: another agent reviews the draft, and your result replaces the reply.
+- Skip its \`/review-post\` step, the \`stop-slop\` pass after the draft and its "When you finish" reply: another agent reviews the draft, and your result replaces the reply. Do not skip step 4's first bullet: read the workspace skills/stop-slop SKILL.md and references before the first sentence, and write to them.
 - Never commit, push, open a pull request, merge, or move a draft to content/posts/. Change no tracked file: the draft and its pack are gitignored, and they are all you write.
 
 3. Set up the post's worktree, W = MAIN/.claude/worktrees/post-${slug}, on branch post-${slug}.

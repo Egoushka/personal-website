@@ -5,6 +5,19 @@ lastReviewed: "2026-09-29"
 projects: ["chronicle", "trader"]
 posts: ["chronicle-vs-grep"]
 topics: ["retrieval", "python"]
+changes:
+  - date: "2026-11-27"
+    claim: "Trader's page link"
+    was: "A link into Trader's repository backed the claim that six hypotheses were registered and none survived."
+    now: "The text says Trader's repository is private and its project page is what a reader can open."
+    why: "The repository is private, so the link led nowhere for readers."
+    evidence: "Pull request 126 in the site's repository"
+  - date: "2026-09-29"
+    claim: "Whole page"
+    was: ""
+    now: "The pass bar goes in a file before the result"
+    why: "Chronicle and Trader wrote the bar first, because a seen number finds its own reason to count."
+    evidence: "/writing/chronicle-vs-grep/"
 ---
 
 ## Decide what a pass is before the number exists

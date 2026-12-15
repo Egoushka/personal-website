@@ -5,6 +5,19 @@ lastReviewed: "2026-09-29"
 projects: ["agent-skills", "chargehand", "chronicle"]
 posts: []
 topics: ["ci-cd", "mcp"]
+changes:
+  - date: "2026-11-27"
+    claim: "Source link"
+    was: "One sentence linked to the decision record in the site's repository."
+    now: "The sentence stands without the link."
+    why: "The site's repository became private, so readers outside it could not open the link."
+    evidence: "Pull request 126 in the site's repository"
+  - date: "2026-09-29"
+    claim: "Whole page"
+    was: ""
+    now: "Name the exact commit or version, and fail when the copy differs"
+    why: "Three projects pin what they depend on, and a check fails on drift."
+    evidence: "/projects/chargehand/"
 ---
 
 ## Name the exact thing, and check that you still have it

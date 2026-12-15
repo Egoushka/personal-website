@@ -68,8 +68,9 @@ The `kind` in the frontmatter says what the post promised (docs/writing/README.m
 
 ## 3. Voice
 
-Compare against `content/posts/homelab.md` and `content/posts/silent-deploys.md`.
-Flag: passive constructions, "In this post we will", tutorial register, hedging,
+Compare against `content/posts/homelab.md` and `content/posts/silent-deploys.md`, and
+against the workspace `skills/stop-slop` rules (the author read them before drafting;
+this read is the backstop). Flag: passive constructions, "In this post we will", tutorial register, hedging,
 bullet lists standing in for prose, a lesson stated before it was earned.
 
 ## 4. Structure and SEO

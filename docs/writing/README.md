@@ -6,13 +6,14 @@ one thing here that never expires (ADR 0002): what ships is what stays. Most of
 it is enforced — by `npm run validate`, `npm run evidence` and the `/post` and
 `/review-post` skills — and the rest is what `/review-post` reads for.
 
-## Three kinds of page
+## Four kinds of page
 
 | | What it is | Where | Changes |
 |---|---|---|---|
 | **Post** | A dated story with a finding | `/writing/<slug>/` | Only by correction (`updated` + `correction`) |
 | **Docs** | How to use one tool, versioned with it | `/projects/<slug>/docs/` | With each release of the tool |
-| **Methods** | How I work, where two or more projects do it the same way | `/methods/<slug>/` | Kept current, dated "last reviewed" |
+| **Methods** | How I work, where two or more projects do it the same way | `/methods/<slug>/` | Kept current; each change lists the claim, what it was, what it is and why |
+| **Collection** | A reader's question and the posts and methods that answer it, in reading order | `/collections/<slug>/` | When a post joins or the order changes |
 
 Docs are written in the tool's own repository and the site renders a copy at a
 pinned commit ([ADR 0006](../adr/0006-docs-are-written-where-the-code-is.md)), so
@@ -64,9 +65,61 @@ needs a row in `content/drafts/<slug>.evidence.md`, and
 `npm run evidence -- <slug>` reads `content/methods/<slug>.md` when no draft or
 post has that slug.
 
+A method changes, and the page says how. `changes` is a list in the frontmatter,
+newest first, one entry per claim that moved ([ADR 0015](../adr/0015-posts-are-doors-methods-are-living.md)):
+
+```md
+changes:
+  - date: "YYYY-MM-DD"
+    claim: "Source link"          # the sentence or figure, in a few words
+    was: "No link."               # empty when the claim is new
+    now: "Links the post."
+    why: "A reader could not find the story."
+    evidence: "/writing/silent-deploys/"   # a path, a URL or a commit
+```
+
+`npm run validate` fails a method with no `changes`, an entry without a claim, a
+reason or evidence, or entries out of date order. Each page prints the list under the
+body and links an issue form ("Propose a change") so a reader can argue with a claim.
+Change a method's text and its `changes` in the same pull request; a post is
+different, and changes only by correction.
+
 `projects` is the one field that ties a method to a project: a project's page
 lists the methods that name it, and a post in `posts` ends with one line
 linking the method.
+
+## Collections
+
+A collection is a reader's question with the posts that answer it, in an order that
+makes sense. It lives in `content/collections/<slug>.md` and renders at
+`/collections/<slug>/`. `/writing/` opens with the collections and lists every post
+below them, so a reader with a problem starts from the problem and a reader who
+wants everything still gets it.
+
+```md
+---
+title: "Run it on your own server"
+question: "I want my data on a machine I control. What does that take?"
+description: "At most 160 characters"
+posts:
+  - slug: homelab
+    note: "The base: what runs on one box."     # why it comes here, 140 characters at most
+  - slug: dns-is-not-access-control
+    note: "What went wrong first."
+methods: ["pin-it-to-a-commit"]                  # the pages that keep the current advice
+---
+```
+
+`npm run validate` fails a collection with fewer than two posts, a slug that is not a
+published post, a post with no note, and any published post that is in no collection.
+A new post needs a line in a collection in the same pull request. A post's "next read"
+is the next post on its path, unless its `related` field names another.
+
+## Page purposes
+
+`docs/page-purposes.md` has one row per route: job, reader, next step, evidence.
+`npm run validate` fails a route with no row and a row with no route. A page that
+cannot fill its job cell has no reason to exist yet.
 
 ## A post starts as one sentence
 
@@ -318,6 +371,13 @@ but the page may have gone stale. Change the value and the ref together. Like
 
 ## Voice
 
+Load the rules before the first sentence. Read
+[`skills/stop-slop/SKILL.md`](../../../../../skills/stop-slop/SKILL.md) and its
+`references/` (in the workspace), keep them in view while drafting, and write to them. An
+AI model reproduces its habits (em dashes, "not X, it's Y", three-item lists, quotable
+closers) unless the rules are in context at the start. A pass after the draft catches
+some and leaves the rest in the rhythm.
+
 Read [homelab](../../content/posts/homelab.md) and
 [silent-deploys](../../content/posts/silent-deploys.md) first; they are the
 reference, not this list.
@@ -344,12 +404,14 @@ reference, not this list.
 
 1. `npm run new -- <kind> <slug>` — the draft from its skeleton, and an empty pack.
 2. Fill the pack first: the thesis, then every figure with its source.
-3. Write the draft (`/post` does this with you, after interviewing me for the
-   moment), renaming every skeleton heading and replacing every `TODO:`.
+3. Read `stop-slop` (see [Voice](#voice)), then write the draft (`/post` does this
+   with you, after interviewing me for the moment), renaming every skeleton heading
+   and replacing every `TODO:`.
 4. `npm run evidence -- <slug> --verify` and `npm run validate -- --draft <slug>`
    until neither reports an error.
 5. `/review-post`, in a fresh session or by an agent that did not write the draft,
-   then a voice pass with `stop-slop`.
+   then a read against `stop-slop` as a backstop. The draft was written to it; this
+   read finds what slipped.
 6. Move the file to `content/posts/` on a branch and open a pull request: CI runs
    every gate, and prelive publishes a preview on the tailnet.
 7. Merge. The deploy is the merge.

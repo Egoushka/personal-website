@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import Byline from "@/components/Byline";
+import MethodHistory from "@/components/MethodHistory";
 import PostEnhancements from "@/components/PostEnhancements";
 import PostList from "@/components/PostList";
 import ProjectCard from "@/components/ProjectCard";
@@ -93,7 +94,9 @@ export default async function MethodPage({ params }: { params: Promise<Params> }
         </div>
 
         <div className="max-w-[46rem]">
-          <section className="mt-16" aria-labelledby="followed-in" data-pagefind-ignore>
+          <MethodHistory slug={slug} title={method.title} changes={method.changes} />
+
+          <section className="mt-14" aria-labelledby="followed-in" data-pagefind-ignore>
             <h2 id="followed-in" className="text-sm font-medium text-muted-foreground">
               Followed in
             </h2>

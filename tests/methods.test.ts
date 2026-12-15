@@ -36,6 +36,13 @@ test("methods: a file reads as it is written, and a missing list reads as empty"
       'projects: ["chronicle", "attest"]',
       'posts: ["story"]',
       'topics: ["debugging"]',
+      "changes:",
+      '  - date: "2026-09-02"',
+      '    claim: "The price"',
+      '    was: "Free."',
+      '    now: "A chore."',
+      '    why: "A year of use."',
+      '    evidence: "/projects/chronicle/"',
       "---",
       "",
       "## The rule",
@@ -53,16 +60,19 @@ test("methods: a file reads as it is written, and a missing list reads as empty"
       projects: ["chronicle", "attest"],
       posts: ["story"],
       topics: ["debugging"],
+      changes: [
+        { date: "2026-09-02", claim: "The price", was: "Free.", now: "A chore.", why: "A year of use.", evidence: "/projects/chronicle/" },
+      ],
       content: "## The rule\n\nText.",
     },
   );
   const bare = parseMethod("bare", '---\ntitle: "Bare"\n---\n\nText.\n');
-  assert.deepEqual([bare.projects, bare.posts, bare.topics, bare.lastReviewed], [[], [], [], ""]);
+  assert.deepEqual([bare.projects, bare.posts, bare.topics, bare.changes, bare.lastReviewed], [[], [], [], [], ""]);
 });
 
 test("methods: the one more projects follow comes first, then by title, then by slug", () => {
   const meta = (slug: string, title: string, followers: number): MethodMeta => ({
-    slug, title, description: "", lastReviewed: "", posts: [], topics: [],
+    slug, title, description: "", lastReviewed: "", posts: [], topics: [], changes: [],
     projects: Array.from({ length: followers }, (_, i) => `p${i}`),
   });
   const input = [meta("c", "Beta", 2), meta("d", "Alpha", 2), meta("b", "Gamma", 3), meta("a", "Alpha", 2)];
@@ -149,6 +159,7 @@ const FRONT: Record<string, string | undefined> = {
   projects: '["chronicle", "attest"]',
   posts: '["story"]',
   topics: '["debugging"]',
+  changes: `[{date: "${TODAY}", claim: "Whole page", was: "", now: "The rule", why: "Two projects follow it.", evidence: "/projects/chronicle/"}]`,
 };
 const RULE = "## A check counts once it has failed\n\nIt has three outcomes, and one looks like a pass.";
 const CAME = "## Two projects where it failed quietly\n\nIn [Chronicle](/projects/chronicle/) a rule never ran.\n\nIn [Attest](/projects/attest/docs/) the tests were fiction.";
@@ -249,6 +260,17 @@ test("validator: lastReviewed is a real, quoted date; an old one warns and never
   fails(method({ lastReviewed: '"2999-01-01"' }), /lastReviewed "2999-01-01" is in the future/);
   fails(method({ lastReviewed: "2026-01-10" }), /lastReviewed must be a quoted "YYYY-MM-DD" string/);
   fails(method({ lastReviewed: undefined }), /lastReviewed is required/);
+});
+
+test("validator: a method lists its changes, newest first, each with a claim, a reason and evidence", () => {
+  const entry = (date: string) => `{date: "${date}", claim: "Price", was: "", now: "A chore", why: "Seen twice", evidence: "/projects/chronicle/"}`;
+  passes(method({ changes: `[${entry("2026-10-02")}, ${entry("2026-09-02")}]` }));
+  fails(method({ changes: undefined }), /changes must list at least one change/);
+  fails(method({ changes: "[]" }), /changes must list at least one change/);
+  fails(method({ changes: `[${entry("2026-09-02")}, ${entry("2026-10-02")}]` }), /changes\[1\].date 2026-10-02 is newer than the entry above it/);
+  fails(method({ changes: '[{date: "2026-09-02", claim: "Price", now: "A chore", evidence: "x"}]' }), /changes\[0\].why is required/);
+  fails(method({ changes: '[{date: "2026-09-02", claim: "Price", now: "A chore", why: "y"}]' }), /changes\[0\].evidence is required/);
+  fails(method({ changes: '[{date: 2026-09-02, claim: "Price", now: "A chore", why: "y", evidence: "x"}]' }), /changes\[0\].date must be a quoted/);
 });
 
 test("validator: a method's frontmatter, a TODO, and a slug a post already has", () => {

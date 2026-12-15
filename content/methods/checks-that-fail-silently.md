@@ -5,6 +5,13 @@ lastReviewed: "2026-09-29"
 projects: ["homelab-gitops", "chronicle", "chargehand"]
 posts: ["silent-deploys"]
 topics: ["ci-cd", "debugging"]
+changes:
+  - date: "2026-09-29"
+    claim: "Whole page"
+    was: ""
+    now: "A check counts once I have watched it fail"
+    why: "Three projects had a check that never ran, or could not run, and looked like a pass."
+    evidence: "/writing/silent-deploys/"
 ---
 
 ## A check counts once I have watched it fail
