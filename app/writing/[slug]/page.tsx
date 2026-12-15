@@ -24,6 +24,7 @@ import {
 } from "@/lib/posts";
 import { nextStep } from "@/lib/next-step";
 import { getPostMethods } from "@/lib/methods";
+import { getPostCollections } from "@/lib/collections";
 import { getTopicUsage, n } from "@/lib/readings";
 import { TOPICS, isTopic, topicName } from "@/lib/topics";
 
@@ -72,6 +73,7 @@ export default async function PostPage(
   const usage = getTopicUsage();
   const project = projects.find((p) => p.slug === post.project);
   const methods = getPostMethods(slug);
+  const paths = getPostCollections(slug);
 
   return (
     <Shell current="writing">
@@ -172,6 +174,21 @@ export default async function PostPage(
               </Link>
             </p>
           ))}
+
+          {/* The reading paths this post sits on (ADR 0015): where a reader goes for the rest of the subject. */}
+          {paths.length > 0 && (
+            <p className="mt-4 text-sm text-muted-foreground">
+              On the {paths.length === 1 ? "path" : "paths"}{" "}
+              {paths.map((c, i) => (
+                <span key={c.slug}>
+                  {i > 0 && ", "}
+                  <Link prefetch={false} className="link" href={`/collections/${c.slug}/`}>
+                    {c.question}
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
 
           {project && (
             <section className="mt-14" aria-labelledby="about-project">

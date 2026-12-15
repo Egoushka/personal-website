@@ -39,6 +39,10 @@ if (!fs.existsSync(pack)) fs.writeFileSync(pack, initPack(slug));
 
 console.log(`wrote ${rel(draft)} (${kind}) and ${rel(pack)}
 
+Before the first sentence of prose, read the workspace skills/stop-slop/SKILL.md and its
+references/ and write to them (ADR 0015). Add the post to a collection in
+content/collections/ before it publishes.
+
 Next, in docs/writing/README.md order:
   1. the pack's Thesis: line, then a row for every figure with its source
   2. the draft: rename every heading, replace every TODO

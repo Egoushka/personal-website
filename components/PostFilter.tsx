@@ -14,7 +14,10 @@ import type { PostKind } from "@/lib/posts";
  * Every post is server-rendered into the static HTML, so the page is a complete
  * list before any JavaScript runs — the filter only ever *removes* rows, and the
  * sort only ever reorders ones already present. With JS off the controls are
- * hidden by CSS and you get every post, newest first, grouped by month.
+ * hidden by CSS and you get every post, newest first. The list is flat: a month
+ * heading says nothing a row's own date does not, and it hides the posts that
+ * share a subject behind the ones that share a month. Reading paths for a
+ * reader with a question sit above it (ADR 0015).
  *
  * Topics and projects are multi-select and union, not intersection: picking
  * Python and Chronicle shows everything about either. Intersection reads like a
@@ -35,8 +38,6 @@ export type PostRow = {
   /** ISO `YYYY-MM-DD`, for ordering. */
   date: string;
   dateLabel: string;
-  /** "July 2026" — the running head when the order is chronological. */
-  month: string;
   readingTime: number;
   wordCount: number;
   topics: string[];
@@ -85,19 +86,6 @@ export default function PostFilter({
         ? (a, b) => a.date.localeCompare(b.date) || bySlug(a, b)
         : (a, b) => b.date.localeCompare(a.date) || bySlug(a, b),
   );
-
-  // A running head only where it means something. Sorted by length, a month is
-  // not a fact about the group — it is noise beside a list that is no longer in
-  // date order at all.
-  const groups =
-    sort === "longest"
-      ? [{ head: "Longest first", rows: ordered }]
-      : ordered.reduce<{ head: string; rows: PostRow[] }[]>((acc, p) => {
-          const last = acc[acc.length - 1];
-          if (last && last.head === p.month) last.rows.push(p);
-          else acc.push({ head: p.month, rows: [p] });
-          return acc;
-        }, []);
 
   const toggle = (key: string) =>
     setActive((a) => (a.includes(key) ? a.filter((x) => x !== key) : [...a, key]));
@@ -169,49 +157,40 @@ export default function PostFilter({
         </div>
       </div>
 
-      {groups.map((g) => (
-        <section
-          className="post-group grid gap-3 border-b py-8 last:border-b-0 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8"
-          key={g.head}
-          aria-label={g.head}
-        >
-          <h2 className="text-sm font-medium text-muted-foreground md:pt-1">{g.head}</h2>
-          <ol className="post-list divide-y">
-            {g.rows.map((p) => (
-              <li className="post-row group relative py-5 first:pt-0 last:pb-0" key={p.slug}>
-                <h3 className="text-lg font-semibold tracking-tight text-balance">
+      <ol className="post-list divide-y border-b">
+        {ordered.map((p) => (
+          <li className="post-row group relative py-5" key={p.slug}>
+            <h3 className="text-lg font-semibold tracking-tight text-balance">
+              <Link
+                prefetch={false}
+                href={`/writing/${p.slug}/`}
+                className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4"
+              >
+                <Lang text={p.title} lang={p.cyrillic} />
+              </Link>
+            </h3>
+            <p className="mt-1 max-w-3xl text-[0.9375rem] leading-relaxed text-muted-foreground">{p.description}</p>
+            <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+              <KindLabel kind={p.kind} />{" "}
+              <span>{p.dateLabel}</span>{" "}
+              <span>{p.readingTime} min read</span>{" "}
+              <span>{p.wordCount.toLocaleString("en-GB")} words</span>
+              {p.project && (
+                <>
+                  {" "}
                   <Link
                     prefetch={false}
-                    href={`/writing/${p.slug}/`}
-                    className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4"
+                    href={`/projects/${p.project.slug}/`}
+                    className="relative z-10 inline-flex min-h-6 items-center rounded-md border px-2 font-medium text-foreground transition-colors hover:bg-accent"
                   >
-                    <Lang text={p.title} lang={p.cyrillic} />
+                    {p.project.name}
                   </Link>
-                </h3>
-                <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted-foreground">{p.description}</p>
-                <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                  <KindLabel kind={p.kind} />{" "}
-                  <span>{p.dateLabel}</span>{" "}
-                  <span>{p.readingTime} min read</span>{" "}
-                  <span>{p.wordCount.toLocaleString("en-GB")} words</span>
-                  {p.project && (
-                    <>
-                      {" "}
-                      <Link
-                        prefetch={false}
-                        href={`/projects/${p.project.slug}/`}
-                        className="relative z-10 inline-flex min-h-6 items-center rounded-md border px-2 font-medium text-foreground transition-colors hover:bg-accent"
-                      >
-                        {p.project.name}
-                      </Link>
-                    </>
-                  )}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
+                </>
+              )}
+            </p>
+          </li>
+        ))}
+      </ol>
 
       {ordered.length === 0 && <p className="py-10 text-muted-foreground">Nothing matches that filter.</p>}
     </>

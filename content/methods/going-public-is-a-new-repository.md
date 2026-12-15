@@ -5,6 +5,19 @@ lastReviewed: "2026-09-29"
 projects: ["oura-platform", "oura-mcp-app"]
 posts: ["making-a-repo-public"]
 topics: ["ci-cd", "infrastructure"]
+changes:
+  - date: "2026-11-27"
+    claim: "Source links"
+    was: "Three passages linked to files in the site's repository."
+    now: "The passages link to the post, which carries the count and the checks."
+    why: "The site's repository became private, so readers outside it could not open the links."
+    evidence: "Pull request 126 in the site's repository"
+  - date: "2026-09-29"
+    claim: "Whole page"
+    was: ""
+    now: "A repository goes public as a new repository"
+    why: "Two projects started the public copy over, and the old one stayed private."
+    evidence: "/writing/making-a-repo-public/"
 ---
 
 ## Publish a cleaned copy, not the old repository

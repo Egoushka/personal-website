@@ -1,0 +1,44 @@
+name: Change to a method
+description: A claim on a Methods page is wrong, out of date, or has a better wording
+title: "Method: "
+labels: ["method"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A method page lists every change with the claim, what it said, what it says now and why. If your change is accepted it appears there with your evidence. A disagreement with no evidence is still welcome as a comment.
+  - type: input
+    id: method
+    attributes:
+      label: Method page
+      description: The address, for example https://hrabovskyi.online/methods/pin-it-to-a-commit/
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim
+      description: Quote the sentence or figure.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What it should say
+      description: Your wording, or "remove it".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What you saw that the page does not account for.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A link, a command and its output, or a commit. Remove anything private.
+    validations:
+      required: false

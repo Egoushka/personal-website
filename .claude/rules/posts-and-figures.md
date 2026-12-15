@@ -28,6 +28,15 @@ paths:
 
 ## Posts, figures, methods, topics
 
+- **Prose is written to `skills/stop-slop` from the first sentence** (workspace skill; read
+  it and its `references/` before drafting a post, method, collection note or page
+  copy). A pass afterwards is a backstop. ADR 0015.
+- **Methods** carry a `changes` list (claim, was, now, why, evidence, date), newest
+  first; change the text and the list in one PR. **Collections**
+  (`content/collections/<slug>.md`) order posts by reader question; a new post joins one
+  in the same PR. **Routes** need a row in `docs/page-purposes.md`. The validator
+  enforces all three.
+
 - **Posts**: `content/posts/<slug>.md`, frontmatter `title`, `date` (quoted `YYYY-MM-DD`,
   not future), `description`, `topics`, optional `spanDays`, `updated`, `correction`
   (needs `updated`; both for factual changes only), and `cyrillic` (`"uk"`/`"ru"`,

@@ -9,6 +9,7 @@ import { getAllPosts, getNotes, getTopicCounts, formatDate } from "@/lib/posts";
 import { projects } from "@/lib/site";
 import { getReadings, n } from "@/lib/readings";
 import { topicName } from "@/lib/topics";
+import { getAllCollections } from "@/lib/collections";
 
 const description =
   "Notes on backend engineering, debugging, and running a homelab on one box — by Yehor Hrabovskyi.";
@@ -21,21 +22,13 @@ function projectOf(slug: string | undefined): PostRow["project"] {
   return project && { slug: project.slug, name: project.name };
 }
 
-/** `2026-07-28` → `July 2026`. The running head, one step coarser than the date. */
-function formatMonth(iso: string): string {
-  const d = new Date(`${iso}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return iso.slice(0, 7);
-  return d.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
-}
-
 export default function WritingIndex() {
   const r = getReadings();
+  const collections = getAllCollections();
 
   /*
-    Grouped by month: the finest grouping that still varies on a blog this
-    size. The order is the reader's to choose, so the running head follows the
-    sort. Formatting happens here because PostFilter is a client component and
-    lib/posts.ts reads the filesystem.
+    One flat list; the order is the reader's to choose. Formatting happens here
+    because PostFilter is a client component and lib/posts.ts reads the filesystem.
   */
   const rows: PostRow[] = getAllPosts().map((p) => ({
     slug: p.slug,
@@ -45,7 +38,6 @@ export default function WritingIndex() {
     kind: p.kind,
     date: p.date,
     dateLabel: formatDate(p.date),
-    month: formatMonth(p.date),
     readingTime: p.readingTime,
     wordCount: p.wordCount,
     topics: p.topics,
@@ -94,6 +86,30 @@ export default function WritingIndex() {
         }
       />
 
+      <section className="border-t pt-8 pb-10" aria-labelledby="start-with-a-question">
+        <h2 id="start-with-a-question" className="text-sm font-medium text-muted-foreground">
+          Start with a question
+        </h2>
+        <ul className="mt-4 grid gap-3 md:grid-cols-2">
+          {collections.map((c) => (
+            <li key={c.slug} className="group relative rounded-xl border p-5 transition-colors hover:border-input hover:bg-accent/40">
+              <Link
+                prefetch={false}
+                href={`/collections/${c.slug}/`}
+                className="font-semibold tracking-tight text-balance after:absolute after:inset-0 after:rounded-xl"
+              >
+                {c.question}
+              </Link>
+              <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted-foreground">{c.title}</p>
+              <p className="mt-3 text-xs text-muted-foreground">
+                {c.posts.length} posts{c.methods.length > 0 && <> · {c.methods.length} {c.methods.length === 1 ? "method" : "methods"}</>}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <h2 className="mb-4 text-sm font-medium text-muted-foreground">All posts</h2>
       <PostFilter posts={rows} topics={topics} projects={projectChips} />
 
       <div className="max-w-2xl">

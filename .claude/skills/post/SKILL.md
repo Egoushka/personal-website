@@ -62,6 +62,11 @@ stays a `TODO:`, never an invented scene.
 
 ## 4. Write the draft
 
+- Before the first sentence, read the workspace `skills/stop-slop/SKILL.md` and its
+  `references/` (phrases, structures, local additions), and keep them in view while you
+  write. You write to them; a check afterwards only finds what slipped. An AI draft
+  carries em dashes, "not X, it's Y" turns, three-item lists and quotable closers unless
+  the rules are in context from the start (ADR 0015).
 - Read `content/posts/homelab.md` and `content/posts/silent-deploys.md` for the voice.
 - Open on the moment, discoveries in the order they happened, plain words for the
   first two-thirds, the checkable detail in the closing `## Receipts` (README:
