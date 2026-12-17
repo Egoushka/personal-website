@@ -58,5 +58,5 @@ paths:
   island's cost added on purpose, through one shared post budget (`FIGURE_POST_BUDGET`)
   with the reason beside it, so a new post needs no line here.
 - **CLS**: smoke holds < 0.01 at 375 px on `/`, `/writing/`, a post and `/about/`, < 0.1
-  elsewhere. The home islands reserve their size (the box matrix's 133 cells, the coding bars'
-  `min-h`); re-measure when their content changes.
+  elsewhere. The /lab/ islands reserve their size (the box matrix's 133 cells);
+  re-measure when their content changes.

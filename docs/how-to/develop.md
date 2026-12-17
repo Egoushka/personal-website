@@ -68,7 +68,7 @@ app/                  routes (App Router)
   sitemap.ts robots.txt/route.ts manifest.ts icon.svg apple-icon.png
 components/           Shell, Nav, Footer, PageHead, Byline, PostList, PostFilter,
                       ProjectFilter, PostEnhancements, Comments, Search, ThemeToggle,
-                      Panel, UsesStatus, Measured, SkillsBoard, Journey, PrintCv,
+                      Panel, Measured, SkillsBoard, Journey, PrintCv,
                       Icon, Picture, JsonLd
 content/posts/*.md    published posts
 content/drafts/       drafts. Not built, not tracked: the repo is public, drafts stay local.

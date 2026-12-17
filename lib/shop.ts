@@ -143,37 +143,10 @@ export const STATE_NOTE = `${STATE_COUNTS.rebuilding} rebuilding, ${STATE_COUNTS
 /** The box's figures as last read, shown until /status.json answers or when it cannot. */
 export const BOX_FALLBACK = { generated: READ_AT, containers: 178, unhealthy: 0, uptimeDays: 0 };
 
-/** Coding time as last read; the file does not state a period, so none is claimed. */
-export const CODING_FALLBACK = {
-  hours: 160,
-  editor: "Claude",
-  editorPercent: 87,
-  languages: [
-    { name: "Markdown", hours: 67.4, percent: 42 },
-    { name: "Unknown", hours: 22.1, percent: 14 },
-    { name: "C#", hours: 21.1, percent: 13 },
-    { name: "Python", hours: 10.3, percent: 6 },
-    { name: "Text", hours: 8.9, percent: 6 },
-  ],
-};
-
 export const ATTEST_FALLBACK = { version: "1.2.1", downloads: 769 };
 
 /** GitHub, read by hand on READ_DATE. */
 export const CHARGEHAND = { prs: 787, version: "0.19.38" };
-
-export type FeedItem = { repo: string; sha: string; message: string; at: string };
-
-/** Public commits, newest first, read on READ_DATE. */
-export const FEED: FeedItem[] = [
-  { repo: "oura-platform", sha: "e1ee66a", message: "docs: give the MCP guide page its own order", at: "2026-12-02T02:02:45Z" },
-  { repo: "chargehand", sha: "94898a7", message: "ci: pin CodeQL actions to one version, retry the NuGet push, add Dependabot cooldown", at: "2026-12-02T01:30:35Z" },
-  { repo: "x402-mcp-dotnet", sha: "147cb80", message: "ci: keep skipping owner PRs in agent-checks", at: "2026-12-02T01:03:20Z" },
-  { repo: "attest", sha: "57fabd3", message: "ci: call the shared reusables (Egoushka/ci@v1)", at: "2026-12-02T00:49:08Z" },
-  { repo: "chargehand", sha: "8e2c622", message: "chore: night shift: an off-hours slot in the issue sweep schedule", at: "2026-12-01T23:45:12Z" },
-  { repo: "chargehand", sha: "4583a0c", message: "feat(bench): bench-arms/v1 file and --arms, unbuilt arms listed not faked", at: "2026-12-01T16:01:58Z" },
-];
-
 
 /** Fixed-locale date, so server and client print the same string. */
 export function shortDate(iso: string): string {

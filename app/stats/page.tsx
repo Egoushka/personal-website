@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Shell from "@/components/Shell";
 import PageHead from "@/components/PageHead";
-import Link from "next/link";
+import StatsPanel from "@/components/StatsPanel";
 import { getStats } from "@/lib/stats";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({ title: "Repository stats", desc
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 /**
- * One row per public, non-archived repository, from the same public/stats.json the home panel reads (scripts/stats.mjs).
+ * One row per public, non-archived repository, from public/stats.json (scripts/stats.mjs); the summary panel above it reads the same file.
  * A repo with nothing to show says why; zero is a figure, not a gap. Visitors is the sum of each day's unique visitors, so one
  * person on three days counts three times. Clones are mostly CI, agents and crawlers.
  */
@@ -28,22 +28,20 @@ export default function StatsPage() {
         lede={
           <>
             Every public repository with what GitHub reports about it, counted by a daily job that saves the traffic GitHub forgets
-            after 14 days. The summary is on the{" "}
-            <Link prefetch={false} href="/" className="text-brand-text underline underline-offset-4">home page</Link>.
+            after 14 days. Each figure says what it shows and what it does not: downloads include my own CI.
           </>
         }
         figures={
           s && rows ? (
             <>
               <span>{rows.length} public repos</span>
-              <span>{fmt(s.views ?? 0)} views</span>
-              <span>{fmt(s.visitors ?? 0)} visitor-days</span>
-              <span>counting since {s.since ?? "the first snapshot"}</span>
-              <span>read {s.generated.slice(0, 10)}</span>
             </>
           ) : undefined
         }
       />
+      <div className="mb-8">
+        <StatsPanel />
+      </div>
       {rows ? (
         <>
           <div className="table-scroll" role="region" aria-label="Per-repository statistics" tabIndex={0}>
