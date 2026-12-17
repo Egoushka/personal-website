@@ -5,7 +5,7 @@
   "description": "hrabovskyi.online — personal portfolio + blog",
   "scripts": {
     "dev": "next dev",
-    "build": "npm run images && npm run now && npm run stats && next build && npm run agent && npm run index",
+    "build": "npm run images && npm run now && npm run stats && npm run levelset && next build && npm run agent && npm run index",
     "typecheck": "tsc --noEmit",
     "validate": "node scripts/validate-content.mjs && node scripts/validate-radar.mjs",
     "evidence": "node scripts/evidence.mjs",
@@ -23,6 +23,7 @@
     "index": "pagefind --site out --output-subdir pagefind",
     "now": "node scripts/now.mjs",
     "stats": "node scripts/stats.mjs",
+    "levelset": "node scripts/levelset.mjs",
     "images": "node scripts/optimize-images.mjs",
     "test": "node --import tsx --test \"tests/**/*.test.ts\"",
     "agent": "node --import tsx scripts/agent-files.mjs",

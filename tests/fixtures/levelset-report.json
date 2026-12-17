@@ -1,0 +1,291 @@
+{
+ "schema": "levelset/v1",
+ "url": "https://hrabovskyi.online/",
+ "score": 94,
+ "grade": "A",
+ "categories": {
+  "webmcp": 91,
+  "mcp": null,
+  "x402": null,
+  "discovery": 96,
+  "hygiene": 100
+ },
+ "findings": [
+  {
+   "id": "DISC-020",
+   "severity": "warning",
+   "target": "/",
+   "message": "Accept: text/markdown does not return text/markdown",
+   "fix": {
+    "text": "Answer Accept: text/markdown with a markdown version of the page, Content-Type: text/markdown and Vary: Accept.",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/"
+  },
+  {
+   "id": "WM-013",
+   "severity": "warning",
+   "target": "tool:search_site",
+   "message": "property \"query\" has no description",
+   "fix": {
+    "text": "Describe each property in the schema (declarative forms: toolparamdescription, a label or aria-description).",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-013",
+   "severity": "warning",
+   "target": "tool:search_site",
+   "message": "property \"limit\" has no description",
+   "fix": {
+    "text": "Describe each property in the schema (declarative forms: toolparamdescription, a label or aria-description).",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-013",
+   "severity": "warning",
+   "target": "tool:list_posts",
+   "message": "property \"kind\" has no description",
+   "fix": {
+    "text": "Describe each property in the schema (declarative forms: toolparamdescription, a label or aria-description).",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-013",
+   "severity": "warning",
+   "target": "tool:list_posts",
+   "message": "property \"topic\" has no description",
+   "fix": {
+    "text": "Describe each property in the schema (declarative forms: toolparamdescription, a label or aria-description).",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-013",
+   "severity": "warning",
+   "target": "tool:get_post",
+   "message": "property \"slug\" has no description",
+   "fix": {
+    "text": "Describe each property in the schema (declarative forms: toolparamdescription, a label or aria-description).",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-013",
+   "severity": "warning",
+   "target": "tool:get_post",
+   "message": "property \"format\" has no description",
+   "fix": {
+    "text": "Describe each property in the schema (declarative forms: toolparamdescription, a label or aria-description).",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-013",
+   "severity": "warning",
+   "target": "tool:contact",
+   "message": "property \"subject\" has no description",
+   "fix": {
+    "text": "Describe each property in the schema (declarative forms: toolparamdescription, a label or aria-description).",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-013",
+   "severity": "warning",
+   "target": "tool:contact",
+   "message": "property \"message\" has no description",
+   "fix": {
+    "text": "Describe each property in the schema (declarative forms: toolparamdescription, a label or aria-description).",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-014",
+   "severity": "warning",
+   "target": "tool:search_site",
+   "message": "no outputSchema",
+   "fix": {
+    "text": "Add an outputSchema so an agent knows the shape of the result.",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-014",
+   "severity": "warning",
+   "target": "tool:list_posts",
+   "message": "no outputSchema",
+   "fix": {
+    "text": "Add an outputSchema so an agent knows the shape of the result.",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-014",
+   "severity": "warning",
+   "target": "tool:get_status",
+   "message": "no outputSchema",
+   "fix": {
+    "text": "Add an outputSchema so an agent knows the shape of the result.",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-014",
+   "severity": "warning",
+   "target": "tool:contact",
+   "message": "no outputSchema",
+   "fix": {
+    "text": "Add an outputSchema so an agent knows the shape of the result.",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-022",
+   "severity": "warning",
+   "target": "tool:get_post",
+   "message": "readOnlyHint is true but the name looks like a write",
+   "fix": {
+    "text": "Remove readOnlyHint: true or rename the tool; a name that reads like a write must not claim read-only.",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "DISC-002",
+   "severity": "info",
+   "target": "/llms-full.txt",
+   "message": "found",
+   "fix": {
+    "text": "Optional: /llms-full.txt holds the full text of your docs in one file.",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://llmstxt.org/"
+  },
+  {
+   "id": "DISC-011",
+   "severity": "info",
+   "target": "/robots.txt",
+   "message": "Content-Signal found",
+   "fix": {
+    "text": "Optional: add a Content-Signal line to say how your content may be used (search, ai-input, ai-train).",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://contentsignals.org/"
+  },
+  {
+   "id": "WM-001",
+   "severity": "info",
+   "target": "tool:search_site",
+   "message": "imperative tool (shim mode)",
+   "fix": {
+    "text": "Informational: register tools with document.modelContext.registerTool, or mark a form with toolname and tooldescription.",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-001",
+   "severity": "info",
+   "target": "tool:list_posts",
+   "message": "imperative tool (shim mode)",
+   "fix": {
+    "text": "Informational: register tools with document.modelContext.registerTool, or mark a form with toolname and tooldescription.",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-001",
+   "severity": "info",
+   "target": "tool:get_post",
+   "message": "imperative tool (shim mode)",
+   "fix": {
+    "text": "Informational: register tools with document.modelContext.registerTool, or mark a form with toolname and tooldescription.",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-001",
+   "severity": "info",
+   "target": "tool:get_status",
+   "message": "imperative tool (shim mode)",
+   "fix": {
+    "text": "Informational: register tools with document.modelContext.registerTool, or mark a form with toolname and tooldescription.",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  },
+  {
+   "id": "WM-001",
+   "severity": "info",
+   "target": "tool:contact",
+   "message": "imperative tool (shim mode)",
+   "fix": {
+    "text": "Informational: register tools with document.modelContext.registerTool, or mark a form with toolname and tooldescription.",
+    "snippet": null,
+    "dotNet": null
+   },
+   "spec": "https://webmachinelearning.github.io/webmcp/"
+  }
+ ],
+ "passed": [
+  "DISC-001",
+  "DISC-010",
+  "DISC-021",
+  "DISC-040",
+  "DISC-041",
+  "HYG-001",
+  "HYG-002",
+  "HYG-004",
+  "WM-002",
+  "WM-010",
+  "WM-011",
+  "WM-012",
+  "WM-020",
+  "WM-021",
+  "WM-023",
+  "WM-030",
+  "WM-033"
+ ],
+ "browser": {
+  "mode": "shim",
+  "chrome": "159.0.8154.6"
+ },
+ "durationMs": 5204
+}

@@ -202,6 +202,24 @@
 		header Vary Accept
 		file_server
 	}
+	# The home page's Markdown is the site index an agent starts from.
+	@mdhome {
+		header Accept *text/markdown*
+		path /
+	}
+	handle @mdhome {
+		rewrite * /llms.txt
+		header Content-Type "text/markdown; charset=utf-8"
+		header Cache-Control "private, no-store"
+		header Vary Accept
+		file_server
+	}
+	# The HTML of every URL above also varies on Accept, so a shared cache that
+	# honours Vary keeps the HTML and the Markdown apart instead of handing a
+	# cached HTML page to an agent that asked for Markdown. `+` adds to the Vary
+	# that encode sets (Accept-Encoding) instead of replacing it.
+	@negotiates path_regexp negotiates ^/(?:(?:projects/[^/]+/docs(?:/[^/]+)?|writing/[^/]+)/?)?$
+	header @negotiates +Vary Accept
 
 	# ── live state ────────────────────────────────────────────────────────────
 	# /status.json is written on the box every ten minutes (homelab-gitops

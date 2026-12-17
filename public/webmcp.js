@@ -4,7 +4,6 @@
 // /webmcp.json, /webmcp-posts.json and /status.json, written at build time.
 // Nothing here renders, writes storage, or sends anything.
 
-const text = (x) => JSON.stringify(x);
 const json = async (url) => {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url} answered ${r.status}`);
@@ -22,7 +21,10 @@ export function plain(md) {
     .trim();
 }
 
-/** Tool descriptors. `env` is injected so tests need no browser. */
+/**
+ * Tool descriptors. `env` is injected so tests need no browser. `execute` returns the
+ * value itself: the platform JSON-serializes it for the agent, so it must match `outputSchema`.
+ */
 export function tools(m, env) {
   const enumOf = (xs) => ({ type: "string", enum: xs });
   const ro = { readOnlyHint: true };
@@ -32,14 +34,31 @@ export function tools(m, env) {
       description: `Full-text search over ${m.site.name}'s site (posts, projects, docs, methods). Returns title, URL and excerpt.`,
       inputSchema: {
         type: "object",
-        properties: { query: { type: "string" }, limit: { type: "integer", minimum: 1, maximum: 10 } },
-        required: ["query"],
+        properties: {
+          query: { type: "string", description: "Words to look for, as typed into the site's search box." },
+          limit: { type: "integer", minimum: 1, description: "How many results to return, best first." },
+        },
+        required: ["query", "limit"],
+      },
+      outputSchema: {
+        description: "Matches, best first, or an object with an error key when the search index is not available.",
+        anyOf: [
+          {
+            type: "array",
+            items: {
+              type: "object",
+              properties: { title: { type: "string" }, url: { type: "string" }, excerpt: { type: "string" } },
+              required: ["title", "url", "excerpt"],
+            },
+          },
+          { type: "object", properties: { error: { type: "string" } }, required: ["error"] },
+        ],
       },
       annotations: ro,
-      async execute({ query, limit = 5 }) {
-        const found = await env.search(String(query));
-        if (!found) return text({ error: "The search index is not available here." });
-        return text(found.slice(0, Math.min(Math.max(+limit || 5, 1), 10)));
+      async execute({ query, limit }) {
+        const found = await env.search(String(query), Math.max(Math.trunc(+limit) || 1, 1));
+        if (!found) return { error: "The search index is not available here." };
+        return found;
       },
     },
     {
@@ -47,11 +66,19 @@ export function tools(m, env) {
       description: "List published posts, newest first, optionally filtered by kind and/or topic slug.",
       inputSchema: {
         type: "object",
-        properties: { kind: enumOf(m.kinds), topic: enumOf(m.topics.map((t) => t.slug)) },
+        properties: {
+          kind: { ...enumOf(m.kinds), description: "Only posts of this kind." },
+          topic: { ...enumOf(m.topics.map((t) => t.slug)), description: "Only posts tagged with this topic slug." },
+        },
+      },
+      outputSchema: {
+        type: "array",
+        description: "Post metadata without the body, newest first.",
+        items: { type: "object", properties: { slug: { type: "string" }, title: { type: "string" }, kind: { type: "string" }, topics: { type: "array", items: { type: "string" } } } },
       },
       annotations: ro,
       async execute({ kind, topic } = {}) {
-        return text(m.posts.filter((p) => (!kind || p.kind === kind) && (!topic || p.topics.includes(topic))));
+        return m.posts.filter((p) => (!kind || p.kind === kind) && (!topic || p.topics.includes(topic)));
       },
     },
     {
@@ -59,27 +86,41 @@ export function tools(m, env) {
       description: "Get one post's full text by slug (see list_posts), as Markdown or plain text.",
       inputSchema: {
         type: "object",
-        properties: { slug: enumOf(m.posts.map((p) => p.slug)), format: enumOf(["markdown", "text"]) },
+        properties: {
+          slug: { ...enumOf(m.posts.map((p) => p.slug)), description: "The post's slug, as returned by list_posts." },
+          format: { ...enumOf(["markdown", "text"]), description: "markdown keeps links and code fences; text strips them. Default markdown." },
+        },
         required: ["slug"],
+      },
+      outputSchema: {
+        type: "object",
+        description: "The post's metadata plus its body in the requested format, or an error key for an unknown slug.",
+        properties: { slug: { type: "string" }, title: { type: "string" }, format: { type: "string" }, body: { type: "string" }, error: { type: "string" } },
       },
       annotations: ro,
       async execute({ slug, format = "markdown" }) {
         const meta = m.posts.find((p) => p.slug === slug);
-        if (!meta) return text({ error: `No post "${slug}". Use list_posts.` });
+        if (!meta) return { error: `No post "${slug}". Use list_posts.` };
         const md = (await env.json("/webmcp-posts.json"))[slug];
-        return text({ ...meta, format, body: format === "text" ? plain(md) : md });
+        return { ...meta, format, body: format === "text" ? plain(md) : md };
       },
     },
     {
       name: "get_status",
       description: "Live state of the site's server and the owner's coding activity, from /status.json (aggregates only).",
       inputSchema: { type: "object", properties: {} },
+      outputSchema: {
+        type: "object",
+        description: "available is false when the status file is missing or stale; otherwise its aggregates.",
+        properties: { available: { type: "boolean" }, generated: { type: "string" } },
+        required: ["available"],
+      },
       annotations: ro,
       async execute() {
         const s = await env.json("/status.json").catch(() => null);
         const age = s ? (env.now() - Date.parse(s.generated)) / 36e5 : NaN;
-        if (!(age <= m.statusMaxAgeHours)) return text({ available: false });
-        return text({ available: true, ...s });
+        if (!(age <= m.statusMaxAgeHours)) return { available: false };
+        return { available: true, ...s };
       },
     },
     {
@@ -88,18 +129,26 @@ export function tools(m, env) {
         "How to reach the site's owner. The site has no contact form: this returns the email address and a mailto link prefilled with the given text. It sends nothing; the user must open the link and send the message themselves.",
       inputSchema: {
         type: "object",
-        properties: { subject: { type: "string", maxLength: 200 }, message: { type: "string", maxLength: 2000 } },
+        properties: {
+          subject: { type: "string", description: "Subject line to prefill in the mailto link." },
+          message: { type: "string", description: "Message text to prefill in the mailto link. Nothing is sent." },
+        },
+      },
+      outputSchema: {
+        type: "object",
+        properties: { email: { type: "string" }, page: { type: "string" }, mailto: { type: "string" }, sent: { type: "boolean" }, note: { type: "string" } },
+        required: ["mailto", "sent"],
       },
       annotations: ro,
       async execute({ subject = "", message = "" } = {}) {
         const q = new URLSearchParams({ subject, body: message }).toString().replace(/\+/g, "%20");
-        return text({
+        return {
           email: m.contact.email,
           page: m.contact.page,
           mailto: `mailto:${m.contact.email}${q ? `?${q}` : ""}`,
           sent: false,
           note: "Nothing was sent. Ask the user to confirm the text, then open the mailto link.",
-        });
+        };
       },
     },
   ];
@@ -120,12 +169,12 @@ export async function register(ctx, env) {
 // Pagefind by native import() with the URL in a variable: the CSP has no 'unsafe-eval'.
 let pagefind;
 const PAGEFIND = "/pagefind/pagefind.js";
-async function search(q) {
+async function search(q, n) {
   try {
     pagefind ??= await import(/* webpackIgnore: true */ PAGEFIND);
     await pagefind.init?.();
     const { results } = await pagefind.search(q);
-    const top = await Promise.all(results.slice(0, 10).map((r) => r.data()));
+    const top = await Promise.all(results.slice(0, n).map((r) => r.data()));
     return top.map((d) => ({
       title: d.meta?.title ?? d.url,
       url: new URL(d.url, location.origin).href,
