@@ -302,9 +302,9 @@ export const projects: Project[] = [
     ],
     tech: ["C#", ".NET Standard", "xUnit", "GitHub Actions", "NuGet"],
     summary:
-      "Validates national ID, tax ID, VAT and postal codes for 87 countries, against the rule each country publishes rather than a regex someone guessed.",
+      "Validates national ID, tax ID, VAT and postal codes for 87 countries, against the rule each country publishes.",
     description:
-      "A .NET library that validates national identification numbers, tax numbers, VAT codes and postal codes for 87 countries. It started as a fork of CountryValidator and the fork is the point: the original had the right shape and the wrong answers, and 197 defects in it are fixed here — checksums that accepted invalid numbers, formats that rejected valid ones, countries whose rule had changed since the code was written. Every country has its own test file, so a claim about Poland is a test about Poland rather than a line in a README. It is on NuGet, which makes it the only thing I have built that fails in public when I get it wrong.",
+      "A .NET library that validates national identification numbers, tax numbers, VAT codes and postal codes for 87 countries. It started as a fork of CountryValidator because the original had the right shape and the wrong answers; 197 defects in it are fixed here — checksums that accepted invalid numbers, formats that rejected valid ones, countries whose rule had changed since the code was written. Every country has its own test file, so a claim about Poland is a test about Poland rather than a line in a README. It is on NuGet, which makes it the only thing I have built that fails in public when I get it wrong.",
     resumeLine:
       "Published .NET validation library covering national ID, tax, VAT and postal codes for 87 countries; a fork of CountryValidator with 197 of its defects fixed.",
     topics: ["dotnet"],
@@ -359,7 +359,7 @@ export const projects: Project[] = [
     summary:
       "Makes seven and a half years of chat history searchable by an assistant, by refusing to index the 65% of it that says “ok”.",
     description:
-      "A personal event store that makes seven and a half years of chat history searchable by an assistant. I measured the archive before touching it rather than guessing at it, and the measurement is the whole story: 681,331 messages across 487 chats, of which 65% are under twenty characters. My previous setup embedded every one of them, so roughly 442,000 vectors stood for “ок”, “+1” and “да” — crowding out the 1.5% that carry an actual proposition. Chronicle groups events into segments using a time gap fitted per conversation, which turns 685,401 events into 51,044 segments and improves retrieval at the same time. It serves the result over MCP, so the assistant queries it directly — and the first version of that query path was 45× slower than it had to be, because a CTE hid the full-text index from the planner. It is scored against the obvious alternative, grep, on questions written from memory: the first run lost, 48.2% to 62.8%; the recall fixes brought it level at 63.5%; on 71 questions, with grep’s keywords held to the question’s own words, it found 71.1% against grep’s 54.2%, or 68.4% if grep may use the answer’s words; and once the segment size was measured instead of assumed, and the archive rebuilt at 15 events a segment rather than 30, it finds 75.4%.",
+      "A personal event store that makes seven and a half years of chat history searchable by an assistant. I measured the archive first: 681,331 messages across 487 chats, of which 65% are under twenty characters. My previous setup embedded every one of them, so roughly 442,000 vectors stood for “ок”, “+1” and “да” — crowding out the 1.5% that carry an actual proposition. Chronicle groups events into segments using a time gap fitted per conversation, which turns 685,401 events into 51,044 segments and improves retrieval at the same time. It serves the result over MCP, so the assistant queries it directly — and the first version of that query path was 45× slower than it had to be, because a CTE hid the full-text index from the planner. It is scored against the obvious alternative, grep, on questions written from memory: the first run lost, 48.2% to 62.8%; the recall fixes brought it level at 63.5%; on 71 questions, with grep’s keywords held to the question’s own words, it found 71.1% against grep’s 54.2%, or 68.4% if grep may use the answer’s words; and once the segment size was measured instead of assumed, and the archive rebuilt at 15 events a segment rather than 30, it finds 75.4%.",
     cyrillic: { "ок": "ru", "да": "ru" },
     resumeLine:
       "Event store over a 681k-message archive. Aggregates events into segments before indexing — 13.4× fewer units, 75.4% against grep’s 54.2% on 71 of its owner’s questions — served over MCP.",
@@ -488,7 +488,7 @@ export const projects: Project[] = [
     summary:
       "Every stack on the box, one directory each, with the secrets encrypted in the repository rather than living on the machine.",
     description:
-      `The whole homelab as a git repository: one directory per Docker Compose stack, secrets committed as SOPS+age encrypted files with the plaintext gitignored, and Traefik at the edge deciding what the internet is allowed to reach. The point of doing it this way is falsifiable — if the box disappeared, this repository is what would rebuild it, and the only way to know that is that it has had to. It is also the reason the writing on this site exists: the deploy that shipped nothing for ${inWords(silentDays)} days was found because the state of the machine is supposed to be reconstructable from here, and for ${inWords(silentDays)} days it was not.`,
+      `The whole homelab as a git repository: one directory per Docker Compose stack, secrets committed as SOPS+age encrypted files with the plaintext gitignored, and Traefik at the edge deciding what the internet is allowed to reach. If the box disappeared, this repository is what would rebuild it, and that has happened. It is also where the writing on this site comes from: the deploy that shipped nothing for ${inWords(silentDays)} days was found because the state of the machine is supposed to be reconstructable from here, and for ${inWords(silentDays)} days it was not.`,
     resumeLine:
       "Single-box homelab defined entirely in git: Compose stacks per service, SOPS+age encrypted secrets, Traefik edge, rebuildable from the repository.",
     topics: ["self-hosting", "infrastructure", "docker", "sops"],
@@ -540,7 +540,7 @@ export const projects: Project[] = [
       { label: "Tools an agent sees", value: "5, instead of hundreds", source: "one MCP app per scope; the README" },
       { label: "Writes", value: "approved per call, single-use", source: "Telegram, 50 s default, denied on timeout or outage" },
       { label: "First page", value: "6k characters at most", source: "the result trimmer", ref: "Egoushka/switchboard@36fb488:README.md#L13" },
-      { label: "Tokens", value: "82.9% fewer, 10 recorded tasks", source: "switchboard benchmark; the scripts mirror the recorded calls, they are not live agent runs" },
+      { label: "Tokens", value: "82.9% fewer, 10 recorded tasks", source: "switchboard benchmark; the scripts use copies of recorded calls rather than live runs" },
       { label: "Version, licence", value: "v1.2.0, MIT", source: "the repository release and LICENSE" },
       { label: "Users", value: "1 — me", source: "counted" },
     ],
@@ -602,7 +602,7 @@ export const projects: Project[] = [
     summary:
       "Lets a .NET MCP tool charge an AI agent per call in USDC over HTTP 402, and never charges for a call that failed.",
     description:
-      "The x402 MCP transport for the official MCP C# SDK. A tool marked [PaidTool] answers an unpaid call with a price; the agent signs a USDC transfer authorization and calls again with it in the call's metadata. The server checks that the payment is for this tool, at this price, to this address and inside its time window, has a facilitator verify it, runs the tool, and settles only after the tool succeeds: a tool that fails is never charged, and a settlement that fails withholds the output. The server never holds a key. It builds on michielpost/x402-dotnet for the wire types, the facilitator client and the wallet; other .NET x402 libraries charge for HTTP endpoints, and this one charges for tool calls. Tested against the public x402.org testnet facilitator up to verification.",
+      "The x402 MCP transport for the MCP C# SDK. A tool marked [PaidTool] answers an unpaid call with a price; the agent signs a USDC transfer authorization and calls again with it in the call's metadata. The server checks that the payment is for this tool, at this price, to this address and inside its time window, has a facilitator verify it, runs the tool, and settles only after the tool succeeds: a tool that fails is never charged, and a settlement that fails withholds the output. The server never holds a key. It builds on michielpost/x402-dotnet for the wire types, the facilitator client and the wallet; other .NET x402 libraries charge for HTTP endpoints, and this one charges for tool calls. Tested against the public x402.org testnet facilitator up to verification.",
     topics: ["dotnet", "mcp"],
     readings: [
       { label: "Price of the sample tool", value: "0.001 USDC a call", source: "README.md, in atomic units", ref: "Egoushka/x402-mcp-dotnet@6e758e4:README.md#L42" },
@@ -741,7 +741,7 @@ export const projects: Project[] = [
     visibility: "public",
     tech: ["C#", ".NET 10", "ASP.NET Core", "Postgres", "Dapper", "DbUp", "ONNX Runtime", "Silero VAD", "MCP", "Docker", "Kotlin", "xUnit", "Testcontainers"],
     phase:
-      "Server 0.36 and app 0.26, before 1.0. Capture, transcription, summaries, search, webhooks and MCP run. The week of wear with the official app uninstalled has not been verified, there are no live transcripts, and the app installs from a GitHub APK or Obtainium, not from F-Droid.",
+      "Server 0.36 and app 0.26, before 1.0. Capture, transcription, summaries, search, webhooks and MCP run. The week of wear with the Omi app uninstalled has not been verified, there are no live transcripts, and the app installs from a GitHub APK or Obtainium, not from F-Droid.",
     status: "building",
     name: "Nytka",
     lang: "C#", shape: "audio warehouse",
@@ -749,7 +749,7 @@ export const projects: Project[] = [
     summary:
       "Keeps an Omi pendant's recordings, transcripts and summaries on a server I run, instead of in the vendor's cloud.",
     description:
-      "A self-hosted server and an Android app for the Omi AI necklace. The app takes the pendant's audio over Bluetooth, queues it on the phone and uploads it; the server drops silence, sends the speech to a transcription endpoint I choose, groups it into conversations by capture time and, with a language model I choose, writes titles, summaries, tasks and memories. Search, webhooks and an MCP endpoint, mostly read-only, sit on top, so an assistant can read the conversations directly. The choice that shaped it is that times are capture times: the pendant stops sending in silence and Bluetooth drops frames, so a sample index never converts to a time by dividing by the sample rate. What is missing is the proof. A week of wear with the official app uninstalled and no lost audio is the milestone, the server has a coverage report to measure it, and the Bluetooth and sync fixes behind it are not yet verified. Live transcripts, F-Droid and a 1.0 release do not exist.",
+      "A self-hosted server and an Android app for the Omi AI necklace. The app takes the pendant's audio over Bluetooth, queues it on the phone and uploads it; the server drops silence, sends the speech to a transcription endpoint I choose, groups it into conversations by capture time and, with a language model I choose, writes titles, summaries, tasks and memories. Search, webhooks and an MCP endpoint, mostly read-only, sit on top, so an assistant can read the conversations directly. The choice that shaped it is that times are capture times: the pendant stops sending in silence and Bluetooth drops frames, so a sample index never converts to a time by dividing by the sample rate. What is missing is the proof. A week of wear with the Omi app uninstalled and no lost audio is the milestone, the server has a coverage report to measure it, and the Bluetooth and sync fixes behind it are not yet verified. Live transcripts, F-Droid and a 1.0 release do not exist.",
     resumeLine:
       "Self-hosted server for the Omi AI necklace in .NET 10 and Postgres: audio to transcripts, summaries and search on my own box, with an MCP endpoint, mostly read-only; Android app in Kotlin.",
     topics: ["dotnet", "aspnet", "postgres", "self-hosting", "mcp", "docker"],
@@ -838,11 +838,11 @@ export const projects: Project[] = [
     summary:
       "Checks the lines a change adds and fails with a message written to the coding agent that wrote them: what is wrong and what to do instead.",
     description:
-      "A command line tool in Python (3.11 or newer, standard library only at run time) that runs the same check in four places: on a Claude Code edit as a PostToolUse hook, on git commit through lefthook, on a pull request as a GitHub Action, and by hand or from an orchestrator. It looks only at lines the change adds, so old code never blocks new work. Three passes run in parallel: regular-expression rules on the added lines, structural rules run by ast-grep, and the linters typos, ruff and shellcheck filtered to the added lines. The rules catch skipped, focused or tautological tests, tests with no assertion, fixed sleeps in tests, deleted tests and assertions, empty catches, silenced warnings, weakened quality gates, stubs, to-do markers with no issue, commented-out code, committed private keys and .env files, and a few Docker Compose and .NET mistakes. It is a mechanism for repositories you own, not a prompt file. It is not a formatter, not a linter for old code (check --all is a report, not a gate), and it does not run builds or tests; the one exception is diff coverage, which reads a coverage report your tests already wrote.",
+      "A command line tool in Python (3.11 or newer, standard library only at run time) that runs the same check in four places: on a Claude Code edit as a PostToolUse hook, on git commit through lefthook, on a pull request as a GitHub Action, and from the command line or from an orchestrator. It looks only at lines the change adds, so old code never blocks new work. Three passes run in parallel: regular-expression rules on the added lines, structural rules run by ast-grep, and the linters typos, ruff and shellcheck filtered to the added lines. The rules catch skipped, focused or tautological tests, tests with no assertion, fixed sleeps in tests, deleted tests and assertions, empty catches, silenced warnings, weakened quality gates, stubs, to-do markers with no issue, commented-out code, committed private keys and .env files, and a few Docker Compose and .NET mistakes. It is a mechanism for repositories you own, not a prompt file. It is not a formatter, not a linter for old code (check --all is a report, not a gate), and it does not run builds or tests; the one exception is diff coverage, which reads a coverage report your tests already wrote.",
     topics: ["python", "ci-cd"],
     readings: [
       { label: "Release", value: "0.1.6", source: "version in pyproject.toml of the repository, and its git tag v0.1.6, read 2026-12-08" },
-      { label: "Runs in", value: "4 places", source: "counted in docs/guide/index.md of the repository on 2026-12-08: Claude Code hook, git commit, GitHub Action, by hand" },
+      { label: "Runs in", value: "4 places", source: "counted in docs/guide/index.md of the repository on 2026-12-08: Claude Code hook, git commit, GitHub Action, command line" },
       { label: "Distribution", value: "git tag only", source: "docs/guide/index.md of the repository: not on PyPI or the GitHub Marketplace yet" },
     ],
   },
@@ -859,7 +859,7 @@ export const projects: Project[] = [
     summary:
       "A SwiftBar menu-bar plugin for the Cloudflare WARP client, so the app window can be closed and the tunnel kept.",
     description:
-      "One shell script that SwiftBar runs every 10 seconds and draws as a menu-bar item. It talks to the WARP daemon through warp-cli, the same way the official app does. It shows a status icon (connected, connecting, disconnected, daemon down), connect and disconnect (hidden when your organization locks the switch), the countdown to your organization’s auto-reconnect after a manual disconnect, the organization, mode and tunnel protocol, a virtual-network switcher, and the split-tunnel list, where a click copies an entry. A red label appears when the network interface that carries Tailscale traffic changes 3 or more times in 5 minutes. Freeze stops and disables the WARP daemon so nothing can reconnect it; that switches off the daemon that enforces an organization’s policy, so it is for a machine where that is yours to decide. It does not override Zero Trust policy, it is not a WARP client (the Cloudflare app must be installed, because the daemon and warp-cli come with it), and it runs on macOS only.",
+      "One shell script that SwiftBar runs every 10 seconds and draws as a menu-bar item. It talks to the WARP daemon through warp-cli, the same way the Cloudflare WARP app does. It shows a status icon (connected, connecting, disconnected, daemon down), connect and disconnect (hidden when your organization locks the switch), the countdown to your organization’s auto-reconnect after a manual disconnect, the organization, mode and tunnel protocol, a virtual-network switcher, and the split-tunnel list, where a click copies an entry. A red label appears when the network interface that carries Tailscale traffic changes 3 or more times in 5 minutes. Freeze stops and disables the WARP daemon so nothing can reconnect it; that switches off the daemon that enforces an organization’s policy, so it is for a machine where that is yours to decide. It does not override Zero Trust policy, it is not a WARP client (the Cloudflare app must be installed, because the daemon and warp-cli come with it), and it runs on macOS only.",
     topics: ["tailscale"],
     readings: [
       { label: "Release", value: "v0.1.0", source: "the xbar.version line of warp.10s.sh in the repository, read 2026-12-08" },
@@ -1253,8 +1253,8 @@ export const eras: Era[] = [
     jobs: ["UKAD", "Atlas Recruiting"],
     body: [
       "Umbraco, Optimizely and Azure: features across several .NET systems, legacy applications modernised, a VPN-to-Azure Identity migration tool. I got in on a take-home I put 348 commits into over eight days, with three rounds of feedback from someone who had no obligation to give any.",
-      "When it ended I worked for myself for most of a year. A WordPress estate rescued while it was half down, Telegram bots, Python scrapers and parsers, sites in .NET, PHP and JS frameworks. None of it is on GitHub and none of it has a public URL I can show you — it was other people's businesses — but it is where the scraping and automation work in my side projects actually comes from.",
-      `Then two months selling logistics over the phone to US clients, which I took deliberately rather than sit still. It is on this page for the same reason the ${inWords(silentDays)} days are: a record with the awkward parts removed is worth less than one without.`,
+      "When it ended I worked for myself for most of a year. A WordPress estate rescued while it was half down, Telegram bots, Python scrapers and parsers, sites in .NET, PHP and JS frameworks. None of it is on GitHub and none of it has a public URL I can show you — it was other people's businesses — but it is where the scraping and automation work in my side projects comes from.",
+      `Then two months selling logistics over the phone to US clients. It stays on this page for the same reason the ${inWords(silentDays)} days are: a record with the awkward parts removed is worth less than one without.`,
     ],
   },
   {
@@ -1390,7 +1390,7 @@ export const education = [
 export type StackItem = {
   name: string;
   desc: string;
-  /** Official project page. Renders as the word "site"; omit if there isn't one. */
+  /** Project's own page. Renders as the word "site"; omit if there isn't one. */
   href?: string;
   /** Links the row to a topic page, when the thing is one. */
   topic?: TopicSlug;
@@ -1440,7 +1440,7 @@ export const uses: { group: string; items: StackItem[] }[] = [
       { name: "Claude Code", href: "https://claude.com/claude-code", desc: "Most of my measured editor time, which was not the plan and is now the fact." },
       { name: "JetBrains Rider", href: "https://www.jetbrains.com/rider/", desc: "Anything with a .sln. The debugger is the whole reason." },
       { name: "VS Code", href: "https://code.visualstudio.com", desc: "Everything else — TypeScript, markdown, config." },
-      { name: "MCP", href: "https://modelcontextprotocol.io", desc: "How the assistant reaches my own data instead of guessing at it." },
+      { name: "MCP", href: "https://modelcontextprotocol.io", desc: "How the assistant reaches my own data directly." },
     ],
   },
 ];

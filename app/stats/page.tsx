@@ -27,8 +27,8 @@ export default function StatsPage() {
         title="Repository stats"
         lede={
           <>
-            Every public repository with what GitHub reports about it, counted by a daily job that saves the traffic GitHub forgets
-            after 14 days. Each figure says what it shows and what it does not: downloads include my own CI.
+            Every public repository and what GitHub reports about it, saved daily before GitHub drops the traffic after
+            14 days. Each figure says what it includes and what it does not: downloads include my own CI.
           </>
         }
         figures={
@@ -107,7 +107,7 @@ export default function StatsPage() {
         </>
       ) : (
         <p className="text-muted-foreground">
-          The statistics file was not available when this page was built, so it shows nothing instead of guessing. The repositories
+          The statistics file was not available when this page was built, so this page has no figures. The repositories
           are at{" "}
           <a href={site.github} rel="noopener" className="text-brand-text underline underline-offset-4">
             github.com/Egoushka
