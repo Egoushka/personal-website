@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 
 /**
  * The record on a time axis. The page computes every figure; this only draws
@@ -114,9 +113,8 @@ export default function Journey({
                 </span>
                 <span className="jr-track">
                   {r.era ? (
-                    <Link
-                      prefetch={false}
-                      href={`/cv/#${r.era}`}
+                    <a
+                      href={`#${r.era}`}
                       className="jr-bar"
                       style={geometry}
                       onFocus={() => setActive(r.label)}
@@ -139,7 +137,7 @@ export default function Journey({
             <span className="jr-read-head">
               <strong>{shown.label}</strong>
               <span>{shown.when}</span>
-              {shown.era && <Link prefetch={false} href={`/cv/#${shown.era}`}>read the chapter</Link>}
+              {shown.era && <a href={`#${shown.era}`}>read the chapter</a>}
             </span>
             <span className="jr-read-tags">
               {shown.tags.map((t) => <span key={t}>{t}</span>)}

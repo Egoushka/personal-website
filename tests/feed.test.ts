@@ -11,6 +11,7 @@ import { getTopicUsage } from "../lib/readings";
 import { site } from "../lib/site";
 import { topicName } from "../lib/topics";
 import sitemap from "../app/sitemap";
+import { buildShipped } from "../lib/live";
 
 /** Every href/src in an HTML body that a feed reader could not resolve on its own. */
 function relativeLinks(html: string): string[] {
@@ -139,3 +140,112 @@ test("notes: every feed carries a note with its kind as a category", () => {
   const item = items.find((i: any) => i.link._text === `${site.url}/writing/second-note/?utm_source=feed&utm_medium=rss`);
   assert.deepEqual([item.category].flat().map((c: any) => c._text), ["Note", topicName("dotnet")]);
 });
+
+// ── one shipped feed (S3) ─────────────────────────────────────────────────────
+
+const LIVE_NOW = new Date("2026-12-14T12:00:00Z");
+const liveDoc = {
+  generated: "2026-12-14T12:00:00Z",
+  feed: {
+    at: "2026-12-14T12:00:00Z",
+    rows: [
+      { repo: "chargehand", sha: "aaaaaaa", message: "feat: newest commit", at: "2026-12-14T11:00:00Z" },
+      { repo: "attest", sha: "bbbbbbb", message: "fix: older commit", at: "2026-12-10T09:00:00Z" },
+      { repo: "attest", sha: "ccccccc", message: "fix: outside the window", at: "2026-10-01T09:00:00Z" },
+    ],
+    latest: {},
+  },
+  releases: {
+    at: "2026-12-14T12:00:00Z",
+    rows: [
+      {
+        repo: "chargehand",
+        tag: "v0.19.60",
+        name: "0.19.60",
+        at: "2026-12-13T08:00:00Z",
+        url: "https://github.com/Egoushka/chargehand/releases/tag/v0.19.60",
+      },
+    ],
+  },
+};
+
+test("shipped feed: commits, releases and posts form one sorted, dated list", () => {
+  const items = buildShipped({
+    live: liveDoc,
+    posts: [
+      { slug: "silent-deploys", title: "Sixteen silent deploys", date: "2026-12-12" },
+      { slug: "old-post", title: "An old post", date: "2026-10-01" },
+    ],
+    now: LIVE_NOW,
+    days: 30,
+    limit: 40,
+  });
+  assert.deepEqual(
+    items.map((i) => `${i.kind}:${i.date}:${i.title}`),
+    [
+      "commit:2026-12-14:feat: newest commit",
+      "release:2026-12-13:v0.19.60 — 0.19.60",
+      "post:2026-12-12:Sixteen silent deploys",
+      "commit:2026-12-10:fix: older commit",
+    ],
+  );
+  assert.equal(items[0].href, "https://github.com/Egoushka/chargehand/commit/aaaaaaa");
+  assert.equal(items[1].href, "https://github.com/Egoushka/chargehand/releases/tag/v0.19.60");
+  assert.equal(items[2].href, "/writing/silent-deploys/");
+  assert.ok(!items.some((i) => i.title === "fix: outside the window" || i.title === "An old post"));
+});
+
+test("shipped feed: getShipped reads public/live.json and adds the site's posts", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "live-feed-"));
+  try {
+    fs.mkdirSync(path.join(dir, "public"), { recursive: true });
+    fs.writeFileSync(path.join(dir, "public", "live.json"), JSON.stringify(liveDoc));
+    fs.symlinkSync(path.resolve("content"), path.join(dir, "content"), "dir");
+    const run = spawnSync(
+      process.execPath,
+      [
+        "--import",
+        "tsx",
+        "--eval",
+        `process.chdir(${JSON.stringify(dir)});
+        const live = require(${JSON.stringify(path.resolve("lib/live.ts"))});
+        console.log(JSON.stringify(live.getShipped(new Date("2026-12-14T12:00:00Z"))));`,
+      ],
+      { encoding: "utf8" },
+    );
+    assert.equal(run.status, 0, run.stderr);
+    const items = JSON.parse(run.stdout) as { kind: string; href: string; date: string }[];
+    assert.ok(items.some((i) => i.kind === "commit" && i.href.includes("/Egoushka/chargehand/commit/")));
+    assert.ok(items.some((i) => i.kind === "release" && i.href.includes("/releases/tag/v0.19.60")));
+    assert.ok(items.some((i) => i.kind === "post" && i.href.startsWith("/writing/")));
+    const dates = items.map((i) => i.date);
+    assert.deepEqual(dates, [...dates].sort().reverse());
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("shipped feed: the generator is wired, home and /shipped/ read it, old pages are gone", () => {
+  const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+  assert.equal(pkg.scripts.live, "node scripts/live.mjs");
+  assert.match(pkg.scripts.build, /npm run live/);
+  const gen = fs.readFileSync("scripts/live.mjs", "utf8");
+  assert.match(gen, /api\.github\.com/);
+  assert.match(gen, /releases: true/);
+  assert.match(gen, /"live\.json"/);
+  assert.match(fs.readFileSync("app/page.tsx", "utf8"), /ShippedFeed/);
+  assert.match(fs.readFileSync("app/shipped/page.tsx", "utf8"), /getShipped/);
+  for (const old of ["app/now/page.tsx", "app/lab/page.tsx", "app/changelog/page.tsx", "scripts/now.mjs"]) {
+    assert.equal(fs.existsSync(old), false, `${old} is gone`);
+  }
+});
+
+test("shipped feed: /now, /changelog and /lab redirect to /shipped/ at the edge", () => {
+  const caddy = fs.readFileSync("deploy/Caddyfile", "utf8");
+  assert.match(caddy, /handle \/now\* \{\s*redir \* \/shipped\/ permanent\s*\}/);
+  assert.match(caddy, /@oldchangelog path \/changelog \/changelog\/\s*handle @oldchangelog \{\s*redir \* \/shipped\/ permanent\s*\}/);
+  assert.match(caddy, /handle \/lab\* \{\s*redir \* \/shipped\/ permanent\s*\}/);
+  const ctest = fs.readFileSync("scripts/caddy-test.sh", "utf8");
+  for (const from of ["/now/", "/changelog/", "/lab/"]) assert.ok(ctest.includes(`moved ${from} /shipped/`));
+});
+

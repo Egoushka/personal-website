@@ -36,7 +36,7 @@ const POST = "/writing/silent-deploys/";
 // A chart and a diagram (ADR 0010): axe runs over both, in both widths and both themes.
 const CHART_POST = "/writing/chronicle-vs-grep/";
 const DIAGRAM_POST = "/writing/homelab/";
-const SMOKE_SET = ["/", "/writing/", POST, "/projects/", "/projects/attest/", "/about/", "/shop/", "/partner/", "/lab/", "/cv/", "/404.html", CHART_POST, DIAGRAM_POST];
+const SMOKE_SET = ["/", "/writing/", POST, "/projects/", "/projects/attest/", "/about/", "/shop/", "/partner/", "/journey/", "/shipped/", "/404.html", CHART_POST, DIAGRAM_POST];
 // CLS below 0.01 on the pages people land on, below 0.1 everywhere else (BRIEF §16).
 const STRICT_CLS = new Set(["/", "/writing/", POST, "/about/"]);
 // Local servers have no Umami, no status cron and no Remark42; their 404s are expected.
@@ -54,7 +54,6 @@ const JS_BUDGET = {
   "/skills/": 177579,
   "/journey/": 179013,
   "/about/": 152072,
-  "/cv/": 152305,
   "/links/": 151704,
   "/projects/attest/": 152064,
   "/projects/chronicle/": 152064,
@@ -459,18 +458,13 @@ console.log("\n6. JavaScript disabled");
   await ctx.close();
 }
 
-// ── 7. the CV prints on one page (R-22) ──────────────────────────────────────
-console.log("\n7. /cv/ as A4");
+// ── 7. the CV PDF is served as a real file (R-22) ───────────────────────────
+console.log("\n7. /cv.pdf");
 {
-  const ctx = await context();
-  const page = await ctx.newPage();
-  await page.goto(`${BASE}/cv/`);
-  await settle(page);
-  const pdf = (await page.pdf({ format: "A4", printBackground: true })).toString("latin1");
-  const pages = (pdf.match(/\/Type\s*\/Page\b(?!s)/g) ?? []).length;
-  console.log(`  pages: ${pages}`);
-  if (pages !== 1) fail("R-22", "/cv/", `prints to ${pages} A4 pages, expected 1`);
-  await ctx.close();
+  const res = await fetch(`${BASE}/cv.pdf`);
+  const body = Buffer.from(await res.arrayBuffer()).toString("latin1");
+  console.log(`  status ${res.status}, ${res.headers.get("content-type") ?? "?"}, ${body.length} bytes`);
+  if (res.status !== 200 || !/^%PDF-/.test(body)) fail("R-22", "/cv.pdf", `status ${res.status}, starts "${body.slice(0, 8)}"`);
 }
 
 // ── 8. layout shift on load (R-05, R-04) ─────────────────────────────────────

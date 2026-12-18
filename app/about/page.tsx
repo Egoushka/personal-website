@@ -138,7 +138,7 @@ export default function About() {
                 </li>
               ))}
               <li className="group relative rounded-xl border p-4 transition-colors hover:border-input hover:bg-accent/40">
-                <Link prefetch={false} href="/cv/" className="font-medium after:absolute after:inset-0 after:rounded-xl">
+                <Link prefetch={false} href="/journey/" className="font-medium after:absolute after:inset-0 after:rounded-xl">
                   CV
                 </Link>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">The record, on one printable page.</p>
@@ -169,7 +169,7 @@ export default function About() {
               <li><a className="link inline-flex min-h-6 items-center" href={`mailto:${site.email}`}>Email</a></li>
               <li><a className="link inline-flex min-h-6 items-center" href={site.github} rel="noopener">GitHub</a></li>
               <li><a className="link inline-flex min-h-6 items-center" href={site.linkedin} rel="noopener">LinkedIn</a></li>
-              <li><Link className="link inline-flex min-h-6 items-center" prefetch={false} href="/cv/">CV</Link></li>
+              <li><Link className="link inline-flex min-h-6 items-center" prefetch={false} href="/journey/">Journey</Link></li>
             </ul>
           </div>
         </aside>

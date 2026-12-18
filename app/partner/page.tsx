@@ -4,7 +4,9 @@ import PartnerComposer from "@/components/PartnerComposer";
 import StatusFig from "@/components/StatusFig";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
-import { ATTEST_FALLBACK, BOX_FALLBACK, CHANNELS, CHARGEHAND } from "@/lib/shop";
+import { CHANNELS } from "@/lib/shop";
+import { getLive } from "@/lib/live";
+import { formatDate } from "@/lib/posts";
 import { Users, Plug, Megaphone, MessageSquare, Mail } from "@/components/ui/icons";
 
 const description =
@@ -22,6 +24,9 @@ const STEPS = [
 ];
 
 export default function Partner() {
+  const live = getLive();
+  const attest = live?.attest;
+  const chargehand = live?.chargehand;
   return (
     <Shell current="partner">
       <header className="hero hero-slim">
@@ -77,18 +82,27 @@ export default function Partner() {
           <ul className="bring">
             <li>
               <span className="figv">
-                <StatusFig pick="downloads" fallback={String(ATTEST_FALLBACK.downloads)} />
+                {attest ? <StatusFig pick="downloads" fallback={String(attest.downloads)} /> : "–"}
               </span>
               <div>
                 <b>A .NET backend that holds up.</b>
-                <p>Attest validates 87 countries with 197 upstream defects fixed; its NuGet downloads are the figure at left.</p>
+                <p>
+                  Attest validates 87 countries with 197 upstream defects fixed.
+                  {attest
+                    ? ` Its NuGet downloads are the figure at left, read ${formatDate(attest.at.slice(0, 10))}.`
+                    : " No NuGet reading answered in the last build."}
+                </p>
               </div>
             </li>
             <li>
-              <span className="figv">{CHARGEHAND.prs}</span>
+              <span className="figv">{chargehand ? chargehand.prs : "–"}</span>
               <div>
                 <b>Agent tooling, measured.</b>
-                <p>chargehand: {CHARGEHAND.prs} pull requests to v{CHARGEHAND.version}, and the blind test it lost is published.</p>
+                <p>
+                  {chargehand
+                    ? `chargehand: ${chargehand.prs} pull requests to v${chargehand.version}, read ${formatDate(chargehand.at.slice(0, 10))}. The blind test it lost is published.`
+                    : "chargehand: no pull-request reading answered in the last build."}
+                </p>
               </div>
             </li>
             <li>
@@ -100,7 +114,7 @@ export default function Partner() {
             </li>
             <li>
               <span className="figv">
-                <StatusFig pick="containers" fallback={String(BOX_FALLBACK.containers)} />
+                <StatusFig pick="containers" fallback="–" />
               </span>
               <div>
                 <b>A box that is boring on purpose.</b>

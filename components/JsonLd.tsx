@@ -203,9 +203,9 @@ export function ProfilePageLd() {
         "@graph": [
           {
             "@type": "ProfilePage",
-            "@id": `${site.url}/cv/`,
-            url: `${site.url}/cv/`,
-            name: `CV — ${site.name}`,
+            "@id": `${site.url}/journey/`,
+            url: `${site.url}/journey/`,
+            name: `Journey — ${site.name}`,
             mainEntity: { "@id": personId },
           },
           fullPerson(),

@@ -3,6 +3,7 @@ import Shell from "@/components/Shell";
 import ProductList from "@/components/ProductList";
 import { pageMetadata } from "@/lib/metadata";
 import { PRODUCTS, STATE_NOTE, READ_DATE } from "@/lib/shop";
+import { getLive } from "@/lib/live";
 
 const description =
   "Seven tools for running agents calmly, each on its own address. The essentials are free; what is paid is stated before you click, and no price is set yet.";
@@ -11,6 +12,7 @@ export const metadata: Metadata = pageMetadata({ title: "Shop", description, pat
 
 /** The product board. Every row is the state as read on READ_DATE, never a price that does not exist. */
 export default function Shop() {
+  const live = getLive();
   return (
     <Shell current="shop">
       <header className="hero hero-slim">
@@ -43,7 +45,7 @@ export default function Shop() {
         <div className="pn-head">
           <h2 id="board-h">Product board</h2>
         </div>
-        <ProductList full />
+        <ProductList full live={live} />
         <div className="pn-foot">
           <span>usage comes from each product&apos;s own counter once it exists</span>
           <span>&quot;coming&quot; = not deployed, read {READ_DATE}</span>

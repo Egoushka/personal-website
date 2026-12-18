@@ -7,6 +7,19 @@ export const QUADRANTS = ["infra", "data", "tooling", "process"] as const;
 export type Ring = (typeof RINGS)[number];
 export type Quadrant = (typeof QUADRANTS)[number];
 
+export type AffectEcosystem = "nuget" | "npm" | "docker";
+
+export type Affect = {
+  ecosystem: AffectEcosystem;
+  name: string;
+  /** Version range the installed version falls in, e.g. ">=18.0.0 <18.7.0". */
+  affected: string;
+  /** First fixed version. */
+  fixed: string;
+  /** One line the visitor can act on. */
+  fix: string;
+};
+
 export type RadarEntry = {
   name: string;
   quadrant: Quadrant;
@@ -15,6 +28,7 @@ export type RadarEntry = {
   reason: string;
   result?: string;
   repoKind: "personal";
+  affects?: Affect[];
 };
 
 export const RING_MEANING: Record<Ring, string> = {

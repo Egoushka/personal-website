@@ -112,7 +112,7 @@ export function ProductNav({ products, current }: { products: { slug: string; co
     <nav aria-label="Products" data-pagefind-ignore>
       <ul className="flex flex-wrap gap-2">
         <li>
-          <ProductLink href="/changelog/" current={current === undefined}>
+          <ProductLink href="/shipped/" current={current === undefined}>
             All products
           </ProductLink>
         </li>

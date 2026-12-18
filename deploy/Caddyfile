@@ -124,7 +124,7 @@
 	header @rsc Cache-Control "public, max-age=0, s-maxage=600, stale-while-revalidate=86400"
 
 	@feeds {
-		path /feed.xml /atom.xml /changelog.xml /feed.json /sitemap.xml /robots.txt /webmcp.json /webmcp-posts.json
+		path /feed.xml /atom.xml /changelog.xml /feed.json /radar.json /radar.xml /sitemap.xml /robots.txt /webmcp.json /webmcp-posts.json
 		file
 	}
 	header @feeds Cache-Control "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
@@ -244,8 +244,24 @@
 	handle /blog* {
 		redir * /writing/ permanent
 	}
+	# One shipped feed replaced /now/, the changelog index and /lab/.
+	handle /now* {
+		redir * /shipped/ permanent
+	}
+	@oldchangelog path /changelog /changelog/
+	handle @oldchangelog {
+		redir * /shipped/ permanent
+	}
+	handle /lab* {
+		redir * /shipped/ permanent
+	}
 	handle /resume* {
-		redir * /cv/ permanent
+		redir * /journey/ permanent
+	}
+	# The CV is merged into Journey; its PDF stays a file at /cv.pdf.
+	@oldcv path /cv /cv/
+	handle @oldcv {
+		redir * /journey/ permanent
 	}
 	# /uses/ is a section of /about/ now, not a page. /now/ is a page again (#103).
 	handle /uses* {

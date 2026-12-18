@@ -55,7 +55,7 @@ export default async function ProductChangelogPage({ params }: { params: Promise
       <Breadcrumb className="pt-8 md:pt-10" data-pagefind-ignore>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="/changelog/">What&apos;s new</BreadcrumbLink>
+            <BreadcrumbLink href="/shipped/">What&apos;s new</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>

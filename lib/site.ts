@@ -1282,7 +1282,7 @@ export const eras: Era[] = [
   },
 ];
 
-/** Source of truth for /about/, /cv/, /journey/, the JSON-LD and every topic page. Mirrors LinkedIn. */
+/** Source of truth for /about/, /journey/, the JSON-LD and every topic page. Mirrors LinkedIn. */
 export const experience: Job[] = [
   {
     start: "2025-08", end: null,
