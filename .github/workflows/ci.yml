@@ -154,10 +154,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # Prints short hashes only: echoing the offending address would publish it in the log.
+      # Only the event's own commits are checked: an old commit's address cannot be changed
+      # without rewriting main, so scanning all history would keep main red forever.
       - name: Every commit uses a GitHub noreply address
+        env:
+          FROM: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          TO: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
         run: |
-          bad=$(git log --format='%h %ae%n%h %ce' \
-            | grep -vE ' ([^ @]+@users\.noreply\.github\.com|noreply@github\.com)$' || true)
+          if [ -z "$FROM" ] || [ "$FROM" = "0000000000000000000000000000000000000000" ]; then
+            bad=$(git log -1 --format='%h %ae%n%h %ce' "$TO" \
+              | grep -vE ' ([^ @]+@users\.noreply\.github\.com|noreply@github\.com)$' || true)
+          else
+            bad=$(git log --format='%h %ae%n%h %ce' "$FROM..$TO" \
+              | grep -vE ' ([^ @]+@users\.noreply\.github\.com|noreply@github\.com)$' || true)
+          fi
           if [ -n "$bad" ]; then
             echo "Commits with an address that is not a GitHub noreply one:"
             echo "$bad" | cut -d' ' -f1 | sort -u
