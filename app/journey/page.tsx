@@ -8,7 +8,6 @@ import { experience, eras } from "@/lib/site";
 import { topicName } from "@/lib/topics";
 import { formatSpan, yearFraction, yearFractionEnd } from "@/lib/dates";
 import { n } from "@/lib/readings";
-import { getSpanDays, inWords } from "@/lib/posts";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
@@ -92,10 +91,10 @@ export default function JourneyPage() {
           <>
             <span>{from} — now</span>{" "}
             <span>{n(roles.length)} roles</span>{" "}
-            <span>gaps included</span>
+            <span>{gaps.length} {gaps.length === 1 ? "gap" : "gaps"}</span>
           </>
         }
-        lede="Not the stack — how it was acquired. Every bar is a date from the record, every tag a technology that role actually used, and the shaded stretches are the months with no employer."
+        lede="The record on a time axis: every paid role, the technology it used, and the months in between with no employer."
       />
 
       <div className="rounded-xl border bg-card p-5 md:p-6">
@@ -106,16 +105,14 @@ export default function JourneyPage() {
       >
         <p className="jr-note">
           <Icon name="job" /> Every bar is a date from the record and every tag a
-          technology that role actually used — the same fields the CV reads. The
-          shaded stretches are months with no employer: two of them are a
-          freelance year and a deliberate detour into sales, and they are on the
-          page for the same reason the {inWords(getSpanDays("silent-deploys"))} days are.
+          technology that role used. The shaded stretches are months with no
+          employer, including a freelance year and two months in sales.
         </p>
       </Journey>
       </div>
 
       <p className="mt-6 text-sm text-muted-foreground">
-        The same record, told as chapters, is on <Link className="link" prefetch={false} href="/cv/">the CV</Link>.
+        The same record by chapter is on <Link className="link" prefetch={false} href="/cv/">the CV</Link>.
       </p>
 
     </Shell>

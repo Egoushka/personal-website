@@ -12,7 +12,7 @@ import { formatDate, getAllPosts } from "@/lib/posts";
 import SubscribeForm from "@/components/SubscribeForm";
 import { getReadings, getTopicUsage } from "@/lib/readings";
 import { topicName } from "@/lib/topics";
-import { CHANNELS, PRODUCTS, SELF_CHECK } from "@/lib/shop";
+import { CHANNELS, PRODUCTS, READ_DATE, SELF_CHECK } from "@/lib/shop";
 
 const ICON = { users: Users, plug: Plug, megaphone: Megaphone, message: MessageSquare };
 
@@ -58,8 +58,8 @@ export default function Home() {
           <h1>{site.intro}</h1>
           <p className="lede">
             Small tools for .NET backends and for the AI agents that call them, and notes on what broke while
-            building them. The essentials of every tool are free. Only the truly advanced parts will cost money, and
-            none has a price yet.
+            building them. The essentials of every tool are free; where a paid part exists, it is listed, and none has
+            a price yet.
           </p>
           <div className="acts">
             <Link className="key key-primary key-lg" href="/shop/">
@@ -112,15 +112,15 @@ export default function Home() {
 
         <section className="pn wide" style={{ "--c": 12 } as React.CSSProperties} aria-labelledby="check-h">
           <div className="pn-head">
-            <h2 id="check-h">This site, checked the way the checker will check yours</h2>
-            <span className="chip">recorded by hand</span>
+            <h2 id="check-h">This site, checked by my own checker</h2>
+            <span className="chip">Levelset</span>
           </div>
           <div className="score">
             <b>
               {SELF_CHECK.filter((c) => c.ok).length}/{SELF_CHECK.filter((c) => !c.na).length}
             </b>
-            <span className="text-sm text-muted-foreground">checks pass, fetched against the built site; x402 does not apply here</span>
-            <span className="text-xs text-muted-foreground">2026-11-11 02:10 UTC</span>
+            <span className="text-sm text-muted-foreground">checks pass against the built site; x402 does not apply here</span>
+            <span className="text-xs text-muted-foreground">read {formatDate(READ_DATE)}</span>
           </div>
           <ul className="sc">
             {SELF_CHECK.map((c) => (
@@ -138,7 +138,7 @@ export default function Home() {
           </ul>
           <div className="pn-foot">
             <span>Levelset: public repo, not deployed</span>
-            <span>hand-recorded, not live</span>
+            <span>snapshot from {formatDate(READ_DATE)}</span>
           </div>
         </section>
 

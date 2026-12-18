@@ -7,7 +7,7 @@ import { LAB_METRICS } from "@/lib/lab";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "What my own box measures about itself: uptime from its health checks, live every ten minutes, and the agent merge rate, rebuild time and open findings, each dated until the box publishes it.";
+  "What my own server measures about itself: uptime, agent merge rate, rebuild time and open findings, read every ten minutes.";
 
 export const metadata: Metadata = pageMetadata({ title: "Lab", description, path: "/lab/" });
 
@@ -23,8 +23,8 @@ export default function LabPage() {
         title="Lab"
         lede={
           <>
-            What my server measures about itself, refreshed every ten minutes. A figure without a source yet
-            says so instead of guessing. The raw file is{" "}
+            What my server measures about itself, refreshed every ten minutes. A figure with no reading yet
+            says so. The raw file is{" "}
 <code>/status.json</code>
             .
           </>

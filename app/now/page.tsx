@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "What I shipped in the last thirty days, read from public signals at build time: merged pull requests and releases in my public repositories, NuGet versions and posts. Each row is dated and links to its source.";
+  "What I shipped in the last thirty days: merged pull requests, releases and NuGet packages in my public repositories, and posts. Each row is dated and links to its source.";
 
 export const metadata: Metadata = pageMetadata({ title: "Now", description, path: "/now/" });
 
@@ -33,8 +33,8 @@ export default function NowPage() {
         title="Now"
         lede={
           <>
-            What I shipped since {formatDate(now.since)}, counted from public sources rather than written by hand.
-            Public repositories only; every row links to where it happened. What the server measures lives on{" "}
+            What I shipped since {formatDate(now.since)}: merged pull requests, releases, NuGet packages and posts from
+            my public repositories. Each row links to its source. What the server measures lives on{" "}
             <Link prefetch={false} href="/lab/" className="text-brand-text underline underline-offset-4">Lab</Link>.
           </>
         }
@@ -54,7 +54,7 @@ export default function NowPage() {
           <NowFeed items={now.items} />
         ) : (
           <p className="text-muted-foreground">
-            No source answered when this page was built, so it shows nothing instead of guessing. The work is at{" "}
+            No source returned data when this page was built, so this list is empty. The work is at{" "}
             <a href={site.github} rel="noopener" className="text-brand-text underline underline-offset-4">
               github.com/Egoushka
             </a>

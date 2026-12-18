@@ -39,7 +39,7 @@ export const TOPICS = {
   debugging: {
     name: "Debugging",
     kind: "theme",
-    blurb: "Bugs worth writing down, and how they actually got found.",
+    blurb: "Bugs worth writing down, and how they got found.",
   },
   "ci-cd": {
     name: "CI/CD",
@@ -71,7 +71,7 @@ export const TOPICS = {
   aspnet: {
     name: "ASP.NET Core",
     kind: "technology",
-    blurb: "Where the backend services actually live.",
+    blurb: "Where the backend services run.",
   },
   postgres: {
     name: "PostgreSQL",
@@ -86,7 +86,7 @@ export const TOPICS = {
   mcp: {
     name: "MCP",
     kind: "technology",
-    blurb: "How my assistants reach my own data and tools instead of guessing at them.",
+    blurb: "How my assistants reach my own data and tools.",
   },
   angular: {
     name: "Angular",
@@ -101,7 +101,7 @@ export const TOPICS = {
   caddy: {
     name: "Caddy",
     kind: "technology",
-    blurb: "Serves this page. The only networking config I still keep by hand.",
+    blurb: "Serves this page. The only networking config I still edit directly.",
   },
   tailscale: {
     name: "Tailscale and Headscale",
@@ -121,7 +121,7 @@ export const TOPICS = {
   linux: {
     name: "Linux",
     kind: "technology",
-    blurb: "Ubuntu, unattended upgrades, and nothing installed by hand.",
+    blurb: "Ubuntu, unattended upgrades, and no manual installs.",
   },
   hetzner: {
     name: "Dedicated server",
@@ -136,7 +136,7 @@ export const TOPICS = {
   flutter: {
     name: "Flutter",
     kind: "technology",
-    blurb: "One app, on my own phone, built to prove a point about measurement.",
+    blurb: "One app, on my own phone, built to measure perceived change.",
   },
 } as const satisfies Record<string, Topic>;
 
