@@ -163,10 +163,10 @@ jobs:
         run: |
           if [ -z "$FROM" ] || [ "$FROM" = "0000000000000000000000000000000000000000" ]; then
             bad=$(git log -1 --format='%h %ae%n%h %ce' "$TO" \
-              | grep -vE ' ([^ @]+@users\.noreply\.github\.com|noreply@github\.com)$' || true)
+              | grep -vE ' ([^ @]+@users\.noreply\.github\.com|noreply@github\.com)$' || :)
           else
             bad=$(git log --format='%h %ae%n%h %ce' "$FROM..$TO" \
-              | grep -vE ' ([^ @]+@users\.noreply\.github\.com|noreply@github\.com)$' || true)
+              | grep -vE ' ([^ @]+@users\.noreply\.github\.com|noreply@github\.com)$' || :)
           fi
           if [ -n "$bad" ]; then
             echo "Commits with an address that is not a GitHub noreply one:"
