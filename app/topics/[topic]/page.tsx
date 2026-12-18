@@ -138,7 +138,7 @@ export default async function TopicPage({ params }: { params: Promise<Params> })
             ))}
           </ul>
           <p className="mt-4 text-sm text-muted-foreground">
-            The whole record is on the <Link className="link" prefetch={false} href="/cv/">CV</Link>.
+            The whole record is on the <Link className="link" prefetch={false} href="/journey/">Journey</Link>.
           </p>
         </section>
       )}

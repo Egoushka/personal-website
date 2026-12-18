@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Shell from "@/components/Shell";
 import PageHead from "@/components/PageHead";
+import RadarChecker from "@/components/RadarChecker";
 import { getRadar, byRing, RINGS, RING_MEANING, type Ring } from "@/lib/radar";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -37,6 +38,15 @@ export default function Radar() {
         ))}
       />
 
+      <div className="mb-8">
+        <RadarChecker entries={entries} />
+      </div>
+
+      <p className="mb-6 text-sm text-muted-foreground">
+        Machine-readable copies: <a className="link" href="/radar.json">JSON</a> and{" "}
+        <a className="link" href="/radar.xml">Atom</a>.
+      </p>
+
       {entries.length === 0 && <p className="text-muted-foreground">Nothing is on the radar yet.</p>}
 
       <div className="grid gap-10 pb-8">
@@ -64,6 +74,16 @@ export default function Radar() {
                         <span className="font-medium text-foreground">Result: </span>
                         {e.result}
                       </p>
+                    )}
+                    {e.affects && e.affects.length > 0 && (
+                      <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+                        {e.affects.map((a) => (
+                          <li key={`${a.ecosystem}:${a.name}:${a.affected}`}>
+                            <span className="font-medium text-foreground">Affects {a.ecosystem} {a.name}</span>{" "}
+                            {a.affected} · fixed in {a.fixed}: {a.fix}
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </li>
                 ))}

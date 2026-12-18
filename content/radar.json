@@ -8,7 +8,23 @@
       "since": "2026-11-19",
       "reason": "CVE-2026-6460 is fixed in 18.7 and 17.12, and every Postgres server I run was below the fix.",
       "result": "13 of 13 running servers were below the fix (12 on 18.6, 1 on 17.11). Patched. Postgres 19 stays on hold: pgvector has no pg19 tag yet.",
-      "repoKind": "personal"
+      "repoKind": "personal",
+      "affects": [
+        {
+          "ecosystem": "docker",
+          "name": "postgres",
+          "affected": ">=18.0.0 <18.7.0",
+          "fixed": "18.7.0",
+          "fix": "Upgrade the postgres image to 18.7 or later."
+        },
+        {
+          "ecosystem": "docker",
+          "name": "postgres",
+          "affected": ">=17.0.0 <17.12.0",
+          "fixed": "17.12.0",
+          "fix": "Upgrade the postgres image to 17.12 or later."
+        }
+      ]
     },
     {
       "name": "MCP tool description trimming",

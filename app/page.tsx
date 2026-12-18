@@ -3,8 +3,9 @@ import Link from "next/link";
 import Shell from "@/components/Shell";
 import { PersonAndSiteLd } from "@/components/JsonLd";
 import NextStep from "@/components/NextStep";
+import ShippedFeed from "@/components/ShippedFeed";
 import ProductList from "@/components/ProductList";
-import { ArrowRight, Check, X, Users, Plug, Megaphone, MessageSquare } from "@/components/ui/icons";
+import { ArrowRight, Users, Plug, Megaphone, MessageSquare } from "@/components/ui/icons";
 import { site } from "@/lib/site";
 import { pickNext } from "@/lib/next-step";
 import { pageMetadata } from "@/lib/metadata";
@@ -12,7 +13,8 @@ import { formatDate, getAllPosts } from "@/lib/posts";
 import SubscribeForm from "@/components/SubscribeForm";
 import { getReadings, getTopicUsage } from "@/lib/readings";
 import { topicName } from "@/lib/topics";
-import { CHANNELS, PRODUCTS, READ_DATE, SELF_CHECK } from "@/lib/shop";
+import { getLive, getShipped } from "@/lib/live";
+import { CHANNELS, PRODUCTS } from "@/lib/shop";
 
 const ICON = { users: Users, plug: Plug, megaphone: Megaphone, message: MessageSquare };
 
@@ -48,6 +50,8 @@ export default function Home() {
     nothing links to is orphaned.
   */
   const topics = getTopicUsage();
+  const shipped = getShipped();
+  const live = getLive();
 
   return (
     <Shell current="home">
@@ -95,6 +99,34 @@ export default function Home() {
         <NextStep step={start} from="home" event="home" heading="Start here" />
       </div>
 
+      <section className="pn mb-4" style={{ "--c": 12 } as React.CSSProperties} aria-labelledby="shipped-h">
+        <div className="pn-head">
+          <h2 id="shipped-h">Recently shipped</h2>
+          <Link className="key key-ghost key-sm" href="/shipped/">
+            All shipped
+          </Link>
+        </div>
+        <div className="pn-body">
+          {shipped.length > 0 ? (
+            <ShippedFeed items={shipped.slice(0, 5)} />
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              No source answered when this page was built. The work is on{" "}
+              <a href={site.github} rel="noopener" className="text-brand-text underline underline-offset-4">
+                GitHub
+              </a>
+              .
+            </p>
+          )}
+        </div>
+        <div className="pn-foot">
+          <Link prefetch={false} href="/shipped/">
+            full feed
+          </Link>
+          <span>public commits, releases and posts</span>
+        </div>
+      </section>
+
       <div className="mc-grid">
         <section className="pn wide" style={{ "--c": 12 } as React.CSSProperties} aria-labelledby="prod-h">
           <div className="pn-head">
@@ -103,42 +135,10 @@ export default function Home() {
               Shop
             </Link>
           </div>
-          <ProductList />
+          <ProductList live={live} />
           <div className="pn-foot">
             <Link href="/projects/">all {r.projects} projects</Link>
             <span>free part listed before the paid part</span>
-          </div>
-        </section>
-
-        <section className="pn wide" style={{ "--c": 12 } as React.CSSProperties} aria-labelledby="check-h">
-          <div className="pn-head">
-            <h2 id="check-h">This site, checked by my own checker</h2>
-            <span className="chip">Levelset</span>
-          </div>
-          <div className="score">
-            <b>
-              {SELF_CHECK.filter((c) => c.ok).length}/{SELF_CHECK.filter((c) => !c.na).length}
-            </b>
-            <span className="text-sm text-muted-foreground">checks pass against the built site; x402 does not apply here</span>
-            <span className="text-xs text-muted-foreground">read {formatDate(READ_DATE)}</span>
-          </div>
-          <ul className="sc">
-            {SELF_CHECK.map((c) => (
-              <li key={c.name}>
-                <span className={c.na ? "sci sci-na" : c.ok ? "sci sci-ok" : "sci sci-no"}>
-                  {c.na ? <span aria-hidden="true">–</span> : c.ok ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
-                  <span className="visually-hidden">{c.na ? "not applicable" : c.ok ? "passes" : "fails"}</span>
-                </span>
-                <b>{c.name}</b>
-                <code className="num truncate text-xs">{c.target}</code>
-                <span className="num text-xs">{c.code}</span>
-                <span className="col-span-4 text-xs text-muted-foreground">{c.note}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="pn-foot">
-            <span>Levelset: public repo, not deployed</span>
-            <span>snapshot from {formatDate(READ_DATE)}</span>
           </div>
         </section>
 

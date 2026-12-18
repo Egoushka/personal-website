@@ -6,7 +6,7 @@ import RememberMe from "@/components/RememberMe";
 
 /**
  * The footer carries what is not a section: the journey, how to reach me, the
- * feed and the source. /journey/ and /lab/ and /radar/ are here because nothing else links to them, and a
+ * feed and the source. /shipped/ and /radar/ are here because nothing else links to them, and a
  * finished page nobody can navigate to is the same as a missing one.
  *
  * Below xl the links sit in a grid whose column count depends on the viewport alone, so the
@@ -16,12 +16,10 @@ import RememberMe from "@/components/RememberMe";
  */
 const LINKS = [
   { href: "/journey/", label: "Journey", internal: true },
-  { href: "/now/", label: "Now", internal: true },
-  { href: "/lab/", label: "Lab", internal: true },
+  { href: "/shipped/", label: "Shipped", internal: true },
   { href: "/radar/", label: "Radar", internal: true },
   { href: "/writing/", label: "Writing", internal: true },
-  { href: "/changelog/", label: "What's new", internal: true },
-  { href: "/stats/", label: "Stats", internal: true },
+  { href: "/stats/", label: "Statistics", internal: true },
   { href: "/about/#contact", label: "Contact", internal: true },
   { href: `mailto:${site.email}`, label: "Email" },
   { href: "/feed.xml", label: "RSS" },

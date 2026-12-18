@@ -457,34 +457,30 @@ for (const { file, html } of pages) {
   }
 }
 
-// ── /now/ (public signals only, each row dated and sourced) ──────────────────
+// ── /shipped/ (one feed: public commits, releases and posts, each dated and sourced) ──
 {
-  const file = at("now", "index.html");
-  if (!fs.existsSync(file)) fail("NOW-1", file, "missing");
+  const file = at("shipped", "index.html");
+  if (!fs.existsSync(file)) fail("SHIP-1", file, "missing");
   else {
     const html = read(file);
     for (const sec of html.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)) {
-      if (!/<time\b[^>]*datetime="\d{4}-\d\d-\d\d"/i.test(sec[1])) fail("NOW-2", file, "a group has no dated <time>");
+      if (!/<time\b[^>]*datetime="\d{4}-\d\d-\d\d"/i.test(sec[1])) fail("SHIP-2", file, "a group has no dated <time>");
     }
-    const rows = [...html.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]).filter((r) => r.includes("data-umami-event=\"now-click\""));
+    const rows = [...html.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]).filter((r) => r.includes("data-umami-event=\"shipped-click\""));
     for (const row of rows) {
       const href = row.match(/href="([^"]+)"/)?.[1] ?? "";
-      if (!/^(\/writing\/|https:\/\/github\.com\/Egoushka\/|https:\/\/www\.nuget\.org\/packages\/)/.test(href)) fail("NOW-3", file, `a row links outside my public sources: ${href}`);
+      if (!/^(\/writing\/|https:\/\/github\.com\/Egoushka\/)/.test(href)) fail("SHIP-3", file, `a row links outside the shipped sources: ${href}`);
     }
-    if (rows.length === 0 && !/No source answered/.test(html)) fail("NOW-4", file, "no rows and no empty-state wording");
+    if (rows.length === 0 && !/No source answered/.test(html)) fail("SHIP-4", file, "no rows and no empty-state wording");
+    if (fs.existsSync(at("now", "index.html"))) fail("SHIP-1", at("now", "index.html"), "old /now/ page is still built");
   }
 }
 
-// ── What's new: /changelog/, a page per product, /changelog.xml, from content/changelog/releases.json ──
+// ── What's new: a page per product, /changelog.xml, from content/changelog/releases.json ──
 {
   const log = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "changelog", "releases.json"), "utf8"));
   const total = log.products.reduce((n, p) => n + p.releases.length, 0);
-  const index = at("changelog/index.html");
-  if (!fs.existsSync(index)) fail("CL-1", index, "missing");
-  else {
-    const articles = (read(index).match(/<article\b/g) ?? []).length;
-    if (articles !== total) fail("CL-1", index, `${articles} <article> rows, releases.json has ${total} releases`);
-  }
+  if (fs.existsSync(at("changelog", "index.html"))) fail("CL-1", at("changelog", "index.html"), "the old changelog index is still built");
   for (const p of log.products) {
     const file = at(`changelog/${p.slug}/index.html`);
     if (!fs.existsSync(file)) {

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useStatus } from "@/lib/status";
 import { PRODUCTS, STATE_COUNTS, STATE_NOTE, shortDate, type ProductState } from "@/lib/shop";
+import type { LiveDoc } from "@/lib/live";
 import { ArrowUpRight, Plus } from "@/components/ui/icons";
 
 const CHIP: Record<ProductState, string> = {
@@ -19,10 +20,10 @@ type Filter = "all" | ProductState;
  * heads; without it, the compact list on the home. Rows are details elements,
  * so they open without JS; only the filter needs it.
  */
-export default function ProductList({ full = false }: { full?: boolean }) {
+export default function ProductList({ full = false, live = null }: { full?: boolean; live?: LiveDoc | null }) {
   const [f, setF] = useState<Filter>("all");
   const s = useStatus();
-  const attest = s?.package ?? undefined;
+  const attest = s?.package ?? live?.attest;
 
   return (
     <>
@@ -57,6 +58,7 @@ export default function ProductList({ full = false }: { full?: boolean }) {
         {PRODUCTS.map((p) => {
           const usage =
             p.id === "attest" && attest ? `${attest.downloads} NuGet downloads · v${attest.version}` : p.usage;
+          const last = p.repo ? live?.feed?.latest?.[p.repo] : undefined;
           const internal = p.key.href.startsWith("/");
           return (
             <details
@@ -92,12 +94,14 @@ export default function ProductList({ full = false }: { full?: boolean }) {
                     <dd>{p.paid}</dd>
                   </div>
                 </dl>
-                {p.last ? (
-                  <a className="lastc" href={p.last.href} rel="noopener">
+                {last ? (
+                  <a className="lastc" href={`https://github.com/Egoushka/${last.repo}/commit/${last.sha}`} rel="noopener">
                     <span>Last commit</span>
-                    <span className="num">{shortDate(p.last.at)}</span>
-                    <span>{p.last.label}</span>
+                    <span className="num">{shortDate(last.at)}</span>
+                    <span>{last.message}</span>
                   </a>
+                ) : p.repo ? (
+                  <p>No commit read in the last build.</p>
                 ) : (
                   <p>No public repository yet.</p>
                 )}
@@ -117,4 +121,3 @@ export default function ProductList({ full = false }: { full?: boolean }) {
     </>
   );
 }
-

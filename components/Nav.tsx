@@ -22,7 +22,7 @@ const SECTIONS = [
   { key: "partner", href: "/partner/", label: "Partner" },
   { key: "docs", href: "/docs/", label: "Docs" },
   { key: "about", href: "/about/", label: "About" },
-  { key: "cv", href: "/cv/", label: "CV" },
+  { key: "journey", href: "/journey/", label: "Journey" },
 ] as const;
 
 export type Section = (typeof SECTIONS)[number]["key"] | "home";

@@ -90,7 +90,7 @@ if [ -f .next/BUILD_ID ]; then
   fi
 fi
 
-for path in / /writing/ /projects/ /about/ /cv/ /writing/silent-deploys/ /feed.xml; do
+for path in / /writing/ /projects/ /about/ /journey/ /shipped/ /radar/ /writing/silent-deploys/ /feed.xml; do
   get "$path"
   same "$path answers" 200 "$code"
 done
@@ -105,10 +105,21 @@ moved /blog/ /writing/
 moved /posts/silent-deploys/ /writing/silent-deploys/
 moved /posts/silent-deploys/opengraph-image /writing/silent-deploys/opengraph-image
 moved /tags/debugging/ /topics/debugging/
-moved /resume/ /cv/
+moved /resume/ /journey/
+moved /cv/ /journey/
+moved /cv /journey/
 moved /uses/ /about/
 moved /links/ /about/
+moved /now/ /shipped/
+moved /changelog/ /shipped/
+moved /lab/ /shipped/
 moved /writing/chargehand-0-8-0/ /projects/chargehand/docs/support-and-signing/
+get /cv.pdf
+if [ "$code" = 200 ] && hdr content-type | grep -qi '^application/pdf'; then
+  ok "/cv.pdf answers as a PDF"
+else
+  fail "/cv.pdf answers as a PDF" "200 application/pdf" "$code $(hdr content-type)"
+fi
 get /writing/charts-diagrams-and-captioned-images-in-posts-adr-0010/
 same "the retired charts post redirects to ADR 0010" \
   "301 https://github.com/Egoushka/personal-website/blob/main/docs/adr/0010-posts-may-carry-interactive-figures.md" "$code $loc"
@@ -200,7 +211,7 @@ if [ -z "$live" ]; then
   same "an RSC payload caches like HTML" "200 $html" "$code $(hdr cache-control)"
   # derive: the @feeds header in deploy/Caddyfile
   feeds="public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
-  for feed in /robots.txt /changelog.xml; do
+  for feed in /robots.txt /changelog.xml /radar.json /radar.xml; do
     get "$feed"
     same "$feed caches like the feeds" "200 $feeds" "$code $(hdr cache-control)"
   done

@@ -1,31 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import React from "react";
 import Shell from "@/components/Shell";
 import PageHead from "@/components/PageHead";
+import { ProfilePageLd } from "@/components/JsonLd";
 import Journey, { type JourneyRow } from "@/components/Journey";
 import Icon from "@/components/Icon";
-import { experience, eras } from "@/lib/site";
+import { site, experience, education, projects, skills, eras } from "@/lib/site";
 import { topicName } from "@/lib/topics";
 import { formatSpan, yearFraction, yearFractionEnd } from "@/lib/dates";
-import { n } from "@/lib/readings";
+import { getTopicUsage, n } from "@/lib/readings";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
- * /journey/ — the record as a shape.
+ * /journey/ — the record as a time axis and as chapters.
  *
- * The CV tells this as chapters and the stack tells it as a readout; this
- * tells it as a length of time, which is the only telling where the gaps are
- * visible. Each bar links back to the chapter it belongs to, so the page is a
- * way into the CV rather than a second copy of it.
+ * The CV is merged here: the same record tells its length (the chart, where
+ * the gaps are visible), its eras (the chapters), its projects, skills and
+ * education. The downloadable PDF stays one link away and is not the front
+ * door.
  *
  * Every figure is worked out here, at build, from `experience[].start`/`end`
- * and `experience[].topics` — the fields the CV reads. The client component
- * gets percentages and strings, and nothing else from lib/site.ts.
- *
- * It shows the **gaps**, and they are the point: two months selling
- * logistics, a summer with no employer, a freelance year with no public
- * artefact. A CV closes those by listing only the good parts; a timeline
- * cannot. Only paid roles are drawn: projects have no dates on record.
+ * and `experience[].topics` — the fields the timeline reads. The client
+ * component gets percentages and strings, and nothing else from lib/site.ts.
  */
 
 // The axis ends today. The build clock is the only clock this site has.
@@ -61,7 +58,7 @@ for (const r of roles.slice(1)) {
 
 const years = roles.reduce((sum, r) => sum + (r.end - r.start), 0);
 
-const description = `${n(Math.floor(nowYear - from))} years on a time axis: every paid role, what it was built with, and the months in between with no employer at all.`;
+const description = `${n(Math.floor(nowYear - from))} years on a time axis: every paid role, what it was built with, the months in between with no employer, and the CV chapters behind it.`;
 
 export const metadata: Metadata = pageMetadata({ title: "Journey", description, path: "/journey/" });
 
@@ -82,8 +79,16 @@ export default function JourneyPage() {
     now: pct(nowYear),
   };
 
+  // Only link a skill whose hub exists: a static file server cannot redirect a
+  // dangling link away, so the vocabulary is checked against the topic usage.
+  const hasPage = new Set(getTopicUsage().map((t) => t.slug));
+
+  /** A section of the record: its label in a column of its own on a wide screen. */
+  const SECTION = "cv-section grid gap-4 border-b py-10 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12";
+
   return (
-    <Shell>
+    <Shell current="journey" className="cv">
+      <ProfilePageLd />
 
       <PageHead
         title="Journey"
@@ -94,27 +99,143 @@ export default function JourneyPage() {
             <span>{gaps.length} {gaps.length === 1 ? "gap" : "gaps"}</span>
           </>
         }
-        lede="The record on a time axis: every paid role, the technology it used, and the months in between with no employer."
+        lede="The record on a time axis: every paid role, the technology it used, the months in between with no employer, and the chapters, projects, skills and education behind it."
       />
 
-      <div className="rounded-xl border bg-card p-5 md:p-6">
-      <Journey
-        rows={rows}
-        axis={axis}
-        idle={`${n(roles.length)} paid roles, ${years.toFixed(1)} years of them, and the gaps in between`}
-      >
-        <p className="jr-note">
-          <Icon name="job" /> Every bar is a date from the record and every tag a
-          technology that role used. The shaded stretches are months with no
-          employer, including a freelance year and two months in sales.
-        </p>
-      </Journey>
+      <div className="masthead-rail mb-6 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm" data-pagefind-body>
+        <a className="link" href={`mailto:${site.email}`}>{site.email}</a>
+        <a className="link" href={site.url}>{site.domain}</a>
+        <a className="link" href={site.github} rel="noopener">github.com/{site.githubHandle}</a>
+        <a className="link" href={site.linkedin} rel="noopener">linkedin.com/in/{site.linkedinHandle}</a>
+        <span className="text-muted-foreground">{site.location}</span>
+        <a
+          className="key key-sm"
+          href="/cv.pdf"
+          download="yehor-hrabovskyi-cv.pdf"
+          data-umami-event="cv-save-pdf"
+        >
+          Download CV (PDF)
+        </a>
       </div>
 
-      <p className="mt-6 text-sm text-muted-foreground">
-        The same record by chapter is on <Link className="link" prefetch={false} href="/cv/">the CV</Link>.
-      </p>
+      <div className="rounded-xl border bg-card p-5 md:p-6">
+        <Journey
+          rows={rows}
+          axis={axis}
+          idle={`${n(roles.length)} paid roles, ${years.toFixed(1)} years of them, and the gaps in between`}
+        >
+          <p className="jr-note">
+            <Icon name="job" /> Every bar is a date from the record and every tag a
+            technology that role used. The shaded stretches are months with no
+            employer, including a freelance year and two months in sales.
+          </p>
+        </Journey>
+      </div>
 
+      {eras.map((era) => (
+        <section
+          className={`${SECTION} cv-era${era.jobs.length === 0 ? " print-hide" : ""}`}
+          id={era.slug}
+          key={era.slug}
+          data-pagefind-body
+        >
+          <div>
+            <p className="cv-section-label screen-only lg:sticky lg:top-20">{era.years}</p>
+          </div>
+          <div className="min-w-0 max-w-3xl">
+            <h2 className="era-title font-display text-3xl font-semibold tracking-tight">{era.title}</h2>
+            {era.body.map((paragraph) => (
+              <p className="era-prose mt-4 text-lg leading-relaxed text-foreground/90" key={paragraph.slice(0, 40)}>
+                {paragraph}
+              </p>
+            ))}
+            {era.obstacle && (
+              <p className="era-obstacle">
+                <span className="era-obstacle-label">What went wrong</span>
+                {era.obstacle}
+              </p>
+            )}
+
+            {experience
+              .filter((job) => era.jobs.includes(job.company))
+              .map((job) => (
+                <div className={`job${job.resumeCompact ? " job--compact" : ""}`} key={job.company + job.start}>
+                  <div className="job-head">
+                    <h3 className="job-name">{job.company}</h3>
+                    <span className="job-dates">{formatSpan(job, "numeric")}</span>
+                  </div>
+                  <p className="job-meta">
+                    {[job.role, job.focus, job.location, job.mode].filter(Boolean).join(" · ")}
+                  </p>
+                  <ul>
+                    {job.points.map((pt, j) => (
+                      <li key={j}>{pt.text}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+          </div>
+        </section>
+      ))}
+
+      <section className={SECTION} data-pagefind-body>
+        <h2 className="cv-section-label">Projects</h2>
+        <div className="min-w-0 max-w-3xl">
+          {projects.map((p) => (
+            <div className="job" key={p.slug}>
+              <div className="job-head">
+                <h3 className="job-name">
+                  {p.href ? <a className="link" href={p.href} rel="noopener">{p.name}</a> : p.name}
+                </h3>
+                <span className="job-dates">{p.lang}</span>
+              </div>
+              <p className="job-meta project-stack">{p.tech.slice(0, 6).join(" · ")}</p>
+              <ul><li>{p.resumeLine ?? p.summary}</li></ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={SECTION} data-pagefind-body>
+        <h2 className="cv-section-label">
+          <Link className="hover:text-foreground" prefetch={false} href="/skills/">Skills</Link>
+        </h2>
+        <div className="skill-groups grid gap-8 sm:grid-cols-2">
+          {skills.map((group) => (
+            <div className="skill-group" key={group.group}>
+              <h3 className="text-sm font-semibold">{group.group}</h3>
+              <dl className="mt-3 space-y-3">
+                {group.items.map((skill) => (
+                  <React.Fragment key={skill.name}>
+                    <dt className="font-medium">
+                      {skill.topic && hasPage.has(skill.topic)
+                        ? <Link className="link" prefetch={false} href={`/topics/${skill.topic}/`}>{skill.name}</Link>
+                        : skill.name}
+                    </dt>
+                    <dd className="-mt-2 text-sm leading-relaxed text-muted-foreground">{skill.now}</dd>
+                  </React.Fragment>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={SECTION} data-pagefind-body>
+        <h2 className="cv-section-label">Education</h2>
+        <div className="min-w-0 max-w-3xl">
+          {education.map((e) => (
+            <div className="job edu" key={e.school}>
+              <div className="job-head">
+                <h3 className="job-name">{e.school}</h3>
+                <span className="job-dates">{e.when}</span>
+              </div>
+              <p className="job-meta">{[e.degree, e.detail].filter(Boolean).join(" · ")}</p>
+              <ul><li>{e.note}</li></ul>
+            </div>
+          ))}
+        </div>
+      </section>
     </Shell>
   );
 }
