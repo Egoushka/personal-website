@@ -124,7 +124,7 @@ that is missing, older than 48 hours, or malformed as absent. What each consumer
   document missing an optional half gets a line naming what is absent. Its height is
   reserved by `.panel-body` in `globals.css`; re-measure it when the figures, their
   source text or the layout change.
-- **`UsesStatus` (`/about/`) and `Measured` (the CV) render nothing** without a
+- **`Measured` (the CV) renders nothing** without a
   valid document.
 
 Local builds have no `/status.json`; `tests/fixtures/status.json` is a complete one for
