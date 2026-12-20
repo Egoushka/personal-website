@@ -71,13 +71,13 @@ website-router:
   service: website-service      # -> http://100.64.0.2:8090
 ```
 
-Umami is routed from the same file (`/s/script.js` and `/api/send` to `umami:3000`), so
-the tracker is first-party. The tracker derives its endpoint from its script's path, so
-it may post to `/s/api/send` instead; check in DevTools that pageviews reach Umami.
+Waymark is routed from the same file (`/track.js` and `/api/track` to `waymark:3000`), so
+the tracker is first-party. The script posts page views and events to `/api/track` on this
+origin; check in DevTools that they return 204.
 
-The owner's own visits are kept out by a cookie: opening `/umami-off/` once in a browser sets it
-(deploy/Caddyfile), and `umamiBeforeSend` ([lib/umami.ts](../../lib/umami.ts)) then sends nothing.
-It is per browser; the phone needs one visit too.
+The owner's own visits are kept out by a cookie: opening `/waymark-off/` once in a browser sets it
+(deploy/Caddyfile), and Waymark's tracker and ingest then drop everything from that browser. An
+older `umami-off=1` cookie is still honoured. It is per browser; the phone needs one visit too.
 
 **Cloudflare is in front** (`server: cloudflare` on every live response), so the browser
 terminates TLS at Cloudflare. Before debugging anything header- or crawler-related:

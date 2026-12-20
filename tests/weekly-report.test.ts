@@ -1,25 +1,40 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseLabRows, reportSql, humanSessionsSql } from "../scripts/weekly-report.mjs";
+import { analyticsLines, daysFor, parseMcpText } from "../scripts/weekly-report.mjs";
 
-test("lab's text table becomes one object per row", () => {
-  const out = "sec       wk          a        n1\nsessions  2026-11-09  -        127\nchannels  2026-11-09  direct   45\n(2 rows)\n";
-  assert.deepEqual(parseLabRows(out), [
-    { sec: "sessions", wk: "2026-11-09", a: "-", n1: "127" },
-    { sec: "channels", wk: "2026-11-09", a: "direct", n1: "45" },
-  ]);
+test("weeks map to the overview windows Waymark accepts", () => {
+  assert.equal(daysFor(1), 7);
+  assert.equal(daysFor(4), 30);
+  assert.equal(daysFor(13), 90);
 });
 
-test("the report is one read statement lab will accept: no comments, no semicolons", () => {
-  const sql = reportSql(4);
-  assert.ok(/^with /.test(sql.trim()));
-  assert.ok(!sql.includes("--") && !sql.includes(";"));
-  assert.ok(sql.includes("interval '21 days'"), "4 weeks reach back to the Monday 3 weeks before this one");
+test("MCP text content is parsed as JSON and errors are raised", () => {
+  assert.deepEqual(parseMcpText({ result: { content: [{ type: "text", text: "{\"ok\":true}" }] } }), { ok: true });
+  assert.deepEqual(parseMcpText({ result: { content: [{ type: "text", text: "plain" }] } }), { text: "plain" });
+  assert.throws(() => parseMcpText({ error: { message: "boom" } }), /Waymark MCP error/);
 });
 
-test("the human rule keeps the documented thresholds", () => {
-  const sql = humanSessionsSql(0);
-  assert.ok(sql.includes("'800x600'"));
-  assert.ok(sql.includes("pv >= 2 or late_events > 0"));
-  assert.ok(sql.includes("interval '1 second'"));
+test("the report renders overview, events and business from Waymark", () => {
+  const lines = analyticsLines({
+    overview: {
+      days: 30,
+      totals: { people: 12, visits: 20, pageviews: 44, events: 9, bounceRate: 35 },
+      series: [],
+      topPages: [{ path: "/", views: 30, people: 12 }],
+      topSources: [{ source: "Direct", visits: 10 }],
+    },
+    events: { summary: [{ name: "subscribe", count: 2, people: 2 }] },
+    business: {
+      products: [{ name: "Postbox", steps: [{ label: "Visited page", people: 4 }] }],
+      newsletter: [{ label: "Clicked subscribe", people: 2 }],
+      leads: [],
+      totals: { identified: 3, confirmed: 2, priceAnswers: 1 },
+    },
+  });
+  const text = lines.join("\n");
+  assert.match(text, /\| 12 \| 20 \| 44 \| 9 \| 35% \|/);
+  assert.match(text, /- \/ — 30 views, 12 people/);
+  assert.match(text, /- subscribe — 2 \(2 people\)/);
+  assert.match(text, /Postbox: Visited page 4/);
+  assert.match(text, /Identified leads: 3, confirmed: 2, price answers: 1/);
 });

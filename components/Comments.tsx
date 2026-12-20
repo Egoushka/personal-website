@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * Every drop-in option for this — Giscus, utterances, Disqus — is blocked by
  * this site's own CSP, and not awkwardly: `script-src 'self'` stops the
  * widget loading and `connect-src 'self'` stops it talking home. That is the
- * policy working, so the answer is the same one Umami already uses: run the
+ * policy working, so the answer is the same one the tracker uses: run the
  * thing yourself and serve it first-party through the edge, at a path on this
  * domain. Third-party origins stay at zero and the CSP does not move.
  *

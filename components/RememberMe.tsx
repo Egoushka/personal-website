@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { readVisitorId, visitorCookie } from "@/lib/umami";
+import { readVisitorId, visitorCookie } from "@/lib/waymark";
 
 /**
  * The only way a cookie is set for a visitor: an explicit click. Until then the site's analytics set none.
@@ -16,7 +16,7 @@ export default function RememberMe() {
   const remember = () => {
     const next = crypto.randomUUID();
     document.cookie = visitorCookie(next);
-    (window as unknown as { umami?: { identify?: (id: string) => void } }).umami?.identify?.(next);
+    (window as unknown as { waymark?: { identify?: (id: string) => void } }).waymark?.identify?.(next);
     setId(next);
   };
   const forget = () => {

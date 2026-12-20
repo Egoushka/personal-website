@@ -98,7 +98,7 @@ Once verified, `kb-index-rate` takes the batch's sitemap URLs and the URL Inspec
 - the batch's indexed fraction, and the baseline: the indexed fraction of the site's non-KB sitemap URLs, read in the same run;
 - extend if and only if the batch fraction is not below the baseline by more than the batch's own sampling error (the binomial standard error from its size and fraction); otherwise print the lowest-fraction fingerprint groups, which are the candidates to move into the thin-page rule.
 
-`KB-09` (below) refuses a rollout of more than one batch without a matching `kb-index-rate` record committed in `content/kb/rollout.log`, with its verdict. Every batch is also watched in Umami (human visitors by `/kb/` prefix, per `docs/explanation/human-visitor.md`) and by Googlebot and bingbot hits per prefix in the Caddy log; pages earning nothing against the site's other pages in the window the first batch reveals are merged or removed through the same rollout file.
+`KB-09` (below) refuses a rollout of more than one batch without a matching `kb-index-rate` record committed in `content/kb/rollout.log`, with its verdict. Every batch is also watched in Waymark (people and events by `/kb/` prefix) and by Googlebot and bingbot hits per prefix in the Caddy log; pages earning nothing against the site's other pages in the window the first batch reveals are merged or removed through the same rollout file.
 
 ## Build time and output size
 

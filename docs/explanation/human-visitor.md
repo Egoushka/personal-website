@@ -1,8 +1,8 @@
 # What counts as a human visitor
 
-Umami counts every session. Raw counts on this site are mostly bots, so
-[scripts/weekly-report.mjs](../../scripts/weekly-report.mjs) reports a "human" count next to the raw one.
-This page is the definition and the data it rests on (Umami 3.4.0, queried 2026-11-15, whole weeks Mon 2026-09-14 to Sun 2026-11-08, UTC).
+Waymark drops known bots and the owner's browsers at ingest, so its dashboard counts are the numbers to read.
+This page keeps the definition and evidence from the earlier Umami period (Umami 3.4.0, queried 2026-11-15, whole
+weeks Mon 2026-09-14 to Sun 2026-11-08, UTC); `scripts/weekly-report.mjs` now reports Waymark's overview totals.
 
 ## Definition
 
@@ -49,4 +49,4 @@ Weekly split (humans / raw):
 - The owner's own visits are in the human count. They come from Ukraine, and the report shows "outside UA" separately.
 - A one-page reader who scrolls at once is not counted: the definition is a lower bound. The single-hit column is the upper edge.
 - Screen size and browser are sent by the client, so a bot that fakes them passes. Nothing here stops that; revisit the rule if the weekly split shifts without a new source.
-- Umami already drops requests whose user agent `isbot` recognises (`DISABLE_BOT_CHECK` is not set). The rest use ordinary Chrome user agents, so a user-agent filter at ingest would not catch them.
+- Waymark drops requests whose user agent its bot filter recognises; the rest use ordinary Chrome user agents, so a user-agent filter at ingest would not catch them.

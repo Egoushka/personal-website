@@ -39,8 +39,9 @@ checks that keep it honest run before every merge.
 - **Gates before every deploy**: content validation, type check, unit tests, assertions over the built files,
   HTTP header and redirect tests against the real web server config, browser and accessibility tests, a link check.
 
-Not here: a CMS, a Node server in production. The analytics are self-hosted Umami; its only cookie is a visitor id
-that a click on "Remember me" sets ([ADR 0013](docs/adr/0013-visitor-cookie-is-opt-in.md)). Drafts are kept out of
+Not here: a CMS, a Node server in production. The analytics are self-hosted [Waymark](https://github.com/Egoushka/waymark),
+proxied first-party from `/track.js` and `/api/track`; its only cookie is a visitor id that a click on "Remember me"
+sets ([ADR 0013](docs/adr/0013-visitor-cookie-is-opt-in.md)). Drafts are kept out of
 the repository because it is public.
 
 ## Quick start

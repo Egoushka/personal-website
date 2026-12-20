@@ -14,7 +14,7 @@ connect-src 'self'   → and could not call home if they did
 ```
 
 That is the policy working. So the comment service runs on the box and is
-served **first-party** at `/c/` on hrabovskyi.online — the same trick Umami
+served **first-party** at `/c/` on hrabovskyi.online — the same trick Waymark
 already uses at `/s/script.js`, for the same reason. Third-party origins stay
 at zero.
 

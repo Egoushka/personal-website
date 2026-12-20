@@ -14,7 +14,7 @@ export type WaitlistProduct = {
   /** listmonk list name; `lists.name` in listmonk-db */
   list: string;
   uuid: string;
-  /** the `product` field of the Umami events */
+  /** the `product` field of the Waymark events */
   event: string;
   lede: string;
 };
@@ -52,7 +52,7 @@ export function waitlistProduct(slug: WaitlistProduct["slug"]): WaitlistProduct 
   return p;
 }
 
-/** The optional "what would you pay" answer: control characters and anything shaped like an email out, trimmed and capped before it is sent to Umami. */
+/** The optional "what would you pay" answer: control characters and anything shaped like an email out, trimmed and capped before it is sent to Waymark. */
 export const PAY_MAX = 200;
 export function cleanPay(raw: string): string {
   return raw.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\S+@\S+/g, "[email removed]").trim().slice(0, PAY_MAX);

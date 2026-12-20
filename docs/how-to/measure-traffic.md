@@ -1,30 +1,31 @@
-# Measure traffic: Umami human segment and Search Console
+# Measure traffic: Waymark and Search Console
 
-Read [human-visitor.md](../explanation/human-visitor.md) first: it defines a human visitor and why raw counts mislead.
-The source of truth is `node scripts/weekly-report.mjs` (needs `lab`, so run it on the devbox). This page puts the same
-rule where the Umami dashboard can use it, and finishes Search Console. Status 2026-11-29: Umami has 5 goals and 3
-funnels and no segment; Search Console is not verified (the signed-in browser landed on the sign-in page).
+Analytics live in self-hosted [Waymark](https://github.com/Egoushka/waymark), served first-party on this origin at
+`/track.js` and `/api/track` and proxied to the tailnet-only dashboard `https://waymark.lab.hrabovskyi.online`. Read
+[human-visitor.md](../explanation/human-visitor.md) for why raw counts mislead; Waymark drops bots and the owner's
+browsers at ingest, so the dashboard counts are the numbers to read.
 
-## Umami: a "Human visitors" segment (3 minutes, in the Umami UI)
+The source of truth for a periodic summary is `node scripts/weekly-report.mjs` (needs `WAYMARK_MCP_URL` and
+`WAYMARK_MCP_TOKEN`, so run it on the devbox with a Waymark read token). Go to the dashboard for the live view:
+Overview for people, visits, pageviews and sources; Events for actions such as `subscribe`, `waitlist-signup` and
+`outbound`; People for identified emails and notes; Business for waitlist funnels, price answers and the newsletter;
+Content for posts and drafts; Site for live checks. The owner's visits are already out through `/waymark-off/` (and
+the legacy `/umami-off/` name is gone; Waymark's ingest still ignores an old `umami-off=1` cookie).
 
-Umami cannot count pageviews per session in a filter, so the segment is the headless-and-wave half of the rule. It is a
-wider net than the report's "human" count (it keeps one-page readers), and it is the number to read on the dashboard.
+## Waymark: reading the numbers
 
-1. Open Umami, then the site `hrabovskyi.online`, then **Segments**, then **Create segment**.
-2. Name: `Human visitors (no headless, no CN/SG/HK)`.
-3. Add filters, all must match:
+- **Overview** gives a 7, 30 or 90 day window: totals, daily series, top pages and top sources.
+- **People** lists each visitor and person, with email, stage, devices, visits and last seen; open one for notes and
+  timeline. A person is identified only when they submit a tracked form (the site calls `window.waymark.identify`);
+  otherwise visitors are a monthly rotating HMAC of network address and browser, with no raw address stored.
+- **Events** sums tracked actions and shows recent hits. Scroll depth, visible time, outbound/download/copy clicks,
+  searches and form actions arrive automatically from `/track.js`; `data-umami-event` attributes authored before the
+  swap are still read.
+- **Business** builds the waitlist, newsletter and lead funnels from those events.
+- **Content** and **Site** read the mounted site repo and the live public site.
 
-| Field | Operator | Value |
-|---|---|---|
-| Screen | is not | `800x600` |
-| Browser | is not | (empty) |
-| Country | is not | `CN`, `SG`, `HK` |
-
-4. Save, and apply it from the filter bar when reading Overview, Realtime and Sessions.
-
-Why these three: 52 of 56 sessions at `800x600` in 60 days were crawlers, and 0 of 103 sessions from CN, SG and HK in 28
-days were human (human-visitor.md, Evidence). The owner's visits are already out through the `/umami-off/` cookie.
-Revisit if the weekly split shifts without a new source.
+GTM/MCP: read tools are available at `https://waymark.lab.hrabovskyi.online/api/mcp` with `MCP_TOKEN`; write tools
+need `MCP_WRITE_TOKEN` and `confirm: true`.
 
 ## Google Search Console (one click after the sign-in)
 

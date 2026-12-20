@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { checkManifest, type RadarHit } from "@/lib/radar-check";
 import type { RadarEntry } from "@/lib/radar";
 
@@ -21,6 +21,17 @@ export default function RadarChecker({ entries }: { entries: Entry[] }) {
   const [text, setText] = useState("");
   const [filename, setFilename] = useState("");
   const result = useMemo(() => (text.trim() ? checkManifest(text, filename, entries) : null), [text, filename, entries]);
+  // One count per page view, once a manifest is recognised. The file text
+  // never leaves the tab; only its kind and how many packages and hits it had.
+  const reported = useRef(false);
+  useEffect(() => {
+    if (!result || result.kind === "unknown" || reported.current) return;
+    reported.current = true;
+    (window as unknown as { waymark?: { track: (n: string, d?: Record<string, string | number>) => void } }).waymark?.track(
+      "radar-check",
+      { kind: result.kind, packages: result.packages.length, hits: result.hits.length },
+    );
+  }, [result]);
 
   const onFile = async (file: File | undefined) => {
     if (!file) return;

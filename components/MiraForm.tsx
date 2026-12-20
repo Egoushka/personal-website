@@ -5,22 +5,39 @@ import { MIRA_DOWNLOADS, MIRA_FORM_ACTION, MIRA_LIST_UUID } from "@/lib/mira";
 
 type State = "idle" | "sending" | "done" | "error";
 
+function track(name: string) {
+  (window as unknown as { waymark?: { track: (n: string) => void } }).waymark?.track(name);
+}
+
+function identify(email: string) {
+  (window as unknown as { waymark?: { identify: (email: string) => void } }).waymark?.identify(email);
+}
+
 const field =
   "h-10 w-full rounded-md border border-input bg-background px-3 text-base text-foreground placeholder:text-muted-foreground";
 
 /**
  * Posts to listmonk's public form with fetch so the download links can replace
  * the form. Without JS the form posts natively and listmonk shows its own
- * confirmation page; the links are on the success state only.
+ * confirmation page; the links are on the success state only. `mira-submit` is
+ * a valid submit; `mira-sent` is listmonk accepting it for the download, and
+ * success identifies the address in Waymark so the visit joins the person.
  */
 export default function MiraForm() {
   const [state, setState] = useState<State>("idle");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const email = String(fd.get("email") ?? "");
     setState("sending");
+    track("mira-submit");
     try {
-      const res = await fetch(MIRA_FORM_ACTION, { method: "POST", body: new FormData(e.currentTarget) });
+      const res = await fetch(MIRA_FORM_ACTION, { method: "POST", body: fd });
+      if (res.ok) {
+        track("mira-sent");
+        identify(email);
+      }
       setState(res.ok ? "done" : "error");
     } catch {
       setState("error");
@@ -63,7 +80,6 @@ export default function MiraForm() {
       </div>
       <button
         type="submit"
-        data-umami-event="mira-submit"
         disabled={state === "sending"}
         className="inline-flex h-10 cursor-pointer items-center justify-center rounded-md bg-brand px-6 text-sm font-medium text-brand-foreground shadow-xs hover:bg-brand/90 disabled:opacity-50"
       >
@@ -75,8 +91,9 @@ export default function MiraForm() {
         </p>
       )}
       <p className="text-sm text-muted-foreground">
-        Privacy: I use your email only to send the download and Mira's emails. It is stored on my own
-        server, not sold or shared, and deleted when you unsubscribe or ask me to.
+        Privacy: I use your email to send the download and Mira's emails, and my analytics links it to this visit so I
+        can see how readers found it. It is stored on my own server, not sold or shared, and deleted when you
+        unsubscribe or ask me to. <a className="link" href="/privacy/">How it is handled</a>
       </p>
     </form>
   );

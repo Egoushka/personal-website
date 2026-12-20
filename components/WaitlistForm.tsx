@@ -9,15 +9,20 @@ const field =
   "h-10 w-full rounded-md border border-input bg-background px-3 text-base text-foreground placeholder:text-muted-foreground";
 
 function track(name: string, data: Record<string, string>) {
-  (window as unknown as { umami?: { track: (n: string, d?: Record<string, string>) => void } }).umami?.track(name, data);
+  (window as unknown as { waymark?: { track: (n: string, d?: Record<string, string>) => void } }).waymark?.track(name, data);
+}
+
+function identify(email: string) {
+  (window as unknown as { waymark?: { identify: (email: string) => void } }).waymark?.identify(email);
 }
 
 /**
  * Posts to listmonk's public form on this origin with fetch. Without JS the
  * form posts natively (listmonk then also receives the optional `pay` field,
  * which it ignores) and shows its own confirmation page. The price answer
- * never goes to listmonk from the script: it is an Umami event with the
- * product and the text only, so it is stored apart from the email address.
+ * never goes to listmonk from the script: it is an analytics event with the
+ * product and the text only, and success identifies the address, so it is
+ * linked to the email in analytics (stated on /privacy/ and under the form).
  */
 export default function WaitlistForm({ product }: { product: Pick<WaitlistProduct, "name" | "uuid" | "event"> }) {
   const [state, setState] = useState<State>("idle");
@@ -30,6 +35,7 @@ export default function WaitlistForm({ product }: { product: Pick<WaitlistProduc
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
+    const email = String(fd.get("email") ?? "");
     const pay = cleanPay(String(fd.get("pay") ?? ""));
     fd.delete("pay");
     setState("sending");
@@ -38,6 +44,7 @@ export default function WaitlistForm({ product }: { product: Pick<WaitlistProduc
       if (res.ok) {
         track("waitlist-signup", { product: product.event });
         if (pay) track("waitlist-pay", { product: product.event, answer: pay });
+        identify(email);
       }
       setState(res.ok ? "done" : "error");
     } catch {
@@ -71,7 +78,9 @@ export default function WaitlistForm({ product }: { product: Pick<WaitlistProduc
         </label>
         <input id={`${id}-pay`} className={field} type="text" name="pay" maxLength={PAY_MAX} autoComplete="off" placeholder="A number, a range, or why not" />
         <p className="mt-1.5 text-sm text-muted-foreground">
-          Only a guess to help me decide, not a price and not a promise. It is kept in my analytics, separate from your email. Please put no personal details in it.
+          Only a guess to help me decide, not a price and not a promise. It is kept in my analytics with your visit
+          and, once you submit, linked to your email there. Please put no personal details in it.{" "}
+          <a className="link" href="/privacy/">Details</a>
         </p>
       </div>
       <div className="flex items-start gap-3">

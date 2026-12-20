@@ -5,20 +5,36 @@ import { NEWSLETTER_FORM_ACTION, NEWSLETTER_LIST_UUID } from "@/lib/newsletter";
 
 type State = "idle" | "sending" | "done" | "error";
 
+function track(name: string, data: Record<string, string>) {
+  (window as unknown as { waymark?: { track: (n: string, d?: Record<string, string>) => void } }).waymark?.track(name, data);
+}
+
+function identify(email: string) {
+  (window as unknown as { waymark?: { identify: (email: string) => void } }).waymark?.identify(email);
+}
+
 /**
  * One field, double opt-in. Posts to listmonk's public form with fetch so the
  * confirmation shows in place. Without JS the form posts natively and listmonk
- * shows its own page. `from` is the page that showed it, sent with the Umami
- * `subscribe` event (an attempt: the address is only on the list once confirmed).
+ * shows its own page. The submit button carries the `subscribe` attempt (with
+ * `from`, the page that showed the form); `subscribe-sent` is listmonk
+ * accepting it to send the confirmation. A successful submit also identifies
+ * the visitor's email in Waymark, linking the visit and its actions.
  */
 export default function SubscribeForm({ from }: { from: string }) {
   const [state, setState] = useState<State>("idle");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const email = String(fd.get("email") ?? "");
     setState("sending");
     try {
-      const res = await fetch(NEWSLETTER_FORM_ACTION, { method: "POST", body: new FormData(e.currentTarget) });
+      const res = await fetch(NEWSLETTER_FORM_ACTION, { method: "POST", body: fd });
+      if (res.ok) {
+        track("subscribe-sent", { from });
+        identify(email);
+      }
       setState(res.ok ? "done" : "error");
     } catch {
       setState("error");

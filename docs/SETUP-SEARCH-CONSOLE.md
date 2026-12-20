@@ -2,7 +2,7 @@
 
 ~15 minutes. Do Google first; Bing can import it and skip most of the work.
 
-Why bother: Umami tells you **who visited**. Search Console tells you **what you rank
+Why bother: Waymark tells you **who visited**. Search Console tells you **what you rank
 for, what people searched to find you, and which pages Google refuses to index**.
 For an audience-first site that second number is the one that matters, and nothing
 else reports it.

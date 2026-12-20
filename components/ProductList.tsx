@@ -38,7 +38,14 @@ export default function ProductList({ full = false, live = null }: { full?: bool
               ["coming", `coming ${STATE_COUNTS.coming}`],
             ] as [Filter, string][]
           ).map(([id, label]) => (
-            <button key={id} type="button" aria-pressed={f === id} onClick={() => setF(id)}>
+            <button
+              key={id}
+              type="button"
+              aria-pressed={f === id}
+              data-umami-event="filter-products"
+              data-umami-event-to={id}
+              onClick={() => setF(id)}
+            >
               {label}
             </button>
           ))}

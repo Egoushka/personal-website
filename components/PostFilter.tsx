@@ -117,6 +117,9 @@ export default function PostFilter({
                 type="button"
                 className={chip}
                 aria-pressed={active.includes(topicKey(t.slug))}
+                data-umami-event="filter-posts"
+                data-umami-event-topic={t.slug}
+                data-umami-event-on={active.includes(topicKey(t.slug)) ? "off" : "on"}
                 onClick={() => toggle(topicKey(t.slug))}
               >
                 {t.name} <span className={chipCount}>{t.count}<span className="visually-hidden"> posts</span></span>
@@ -135,6 +138,9 @@ export default function PostFilter({
                     type="button"
                     className={chip}
                     aria-pressed={active.includes(projectKey(p.slug))}
+                    data-umami-event="filter-posts"
+                    data-umami-event-project={p.slug}
+                    data-umami-event-on={active.includes(projectKey(p.slug)) ? "off" : "on"}
                     onClick={() => toggle(projectKey(p.slug))}
                   >
                     {p.name} <span className={chipCount}>{p.count}<span className="visually-hidden"> posts</span></span>
@@ -154,6 +160,8 @@ export default function PostFilter({
                 type="button"
                 className={segmentButton}
                 aria-pressed={sort === s.key}
+                data-umami-event="sort-posts"
+                data-umami-event-to={s.key}
                 onClick={() => setSort(s.key)}
               >
                 {s.label}

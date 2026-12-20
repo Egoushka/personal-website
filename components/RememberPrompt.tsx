@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CHOICE_KEY, UMAMI_OFF_COOKIE, readVisitorId, visitorCookie } from "@/lib/umami";
+import { CHOICE_KEY, WAYMARK_OFF_COOKIE, readVisitorId, visitorCookie } from "@/lib/waymark";
 
 /**
  * A small first-visit card, bottom corner, never modal: "Remember you when you come back?" Shown once, after a few
- * seconds of reading, and not at all to someone who already chose, to the owner (umami-off) or on a phone-sized
+ * seconds of reading, and not at all to someone who already chose, to the owner (waymark-off) or on a phone-sized
  * print view. "No thanks" is remembered in localStorage so the card does not return; "Remember me" sets the cookie.
  * The footer button stays as the way to change the choice later.
  */
@@ -15,7 +15,7 @@ export default function RememberPrompt() {
   useEffect(() => {
     try {
       if (readVisitorId(document.cookie) || localStorage.getItem(CHOICE_KEY)) return;
-      if (new RegExp(`(^|; )${UMAMI_OFF_COOKIE}=1`).test(document.cookie)) return;
+      if (new RegExp(`(^|; )(${WAYMARK_OFF_COOKIE}|umami-off)=1`).test(document.cookie)) return;
     } catch {
       return; // storage blocked: do not nag
     }
@@ -28,7 +28,7 @@ export default function RememberPrompt() {
   const remember = () => {
     const id = crypto.randomUUID();
     document.cookie = visitorCookie(id);
-    (window as unknown as { umami?: { identify?: (id: string) => void } }).umami?.identify?.(id);
+    (window as unknown as { waymark?: { identify?: (id: string) => void } }).waymark?.identify?.(id);
     setShow(false);
   };
   const decline = () => {

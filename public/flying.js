@@ -2,7 +2,7 @@
 // (lib/flying.ts) only after five quick theme-toggle clicks, so a normal page view
 // never fetches it. It lifts the page's blocks off the page: drag them, or focus a
 // block's grip and use the arrow keys. Escape or "Land the site" puts everything
-// back and removes what this file added. Nothing is stored or sent but one Umami event.
+// back and removes what this file added. Nothing is stored or sent but one Waymark event.
 
 const CSS = `
 .fly-on{overflow-x:clip}
@@ -262,5 +262,5 @@ export function fly() {
   );
 
   session = { land };
-  if (window.umami) window.umami.track("flying-website", { page: location.pathname });
+  if (window.waymark) window.waymark.track("flying-website", { page: location.pathname });
 }

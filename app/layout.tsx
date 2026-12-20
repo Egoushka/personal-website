@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Bricolage_Grotesque } from "next/font/google";
 import { site, feedTypes, isPrelive } from "@/lib/site";
-import { UMAMI_BEFORE_SEND, UMAMI_EVENTS, UMAMI_REMEMBER, UMAMI_TRAITS, UMAMI_ERRORS } from "@/lib/umami";
+import { WAYMARK_REMEMBER } from "@/lib/waymark";
 import { FLYING_LOADER } from "@/lib/flying";
 import "./globals.css";
 
@@ -114,48 +114,20 @@ export default function RootLayout({
         */}
         <script dangerouslySetInnerHTML={{ __html: FLYING_LOADER }} />
         {/*
-          Umami, self-hosted. Served first-party via the edge Traefik router, NOT from
-          umami.lab.hrabovskyi.online — that name resolves to 100.64.0.2 and is reachable
-          only on the tailnet, so visitors would get nothing. Going through /s/script.js
-          also keeps third-party origins at zero, leaves ad-blocker domain lists nothing
-          to match, and lets the CSP stay at script-src 'self'.
-          The website ID is a public identifier, not a secret — it ships in every page.
+          Waymark, self-hosted and served first-party on this origin: /track.js and
+          /api/track are routed to the Waymark stack by the edge. Keeping the
+          tracker first-party leaves ad-blocker domain lists nothing to match and
+          lets the CSP stay at script-src 'self'. The script tracks pageviews
+          and delegated events, drops frames and /waymark-off/ browsers, and
+          sends nothing from either.
         */}
-        <script
-          defer
-          src="/s/script.js"
-          data-website-id="fd5da82a-ef38-46c5-8c7e-46ad293df97f"
-          data-performance="true"
-          data-before-send="umamiBeforeSend"
-        />
+        <script defer src="/track.js" />
         {/*
-          Session replay and heatmaps. A second script, same first-party prefix: it
-          posts to /s/api/record and reads its settings from /s/api/websites/<id>/recorder
-          (edge routes in homelab-gitops). It records only once both are switched on
-          for the website in the Umami dashboard, and masks form input by default.
+          Introduces a remembered visitor (the opt-in visitor-id cookie) to
+          Waymark on every page so their visits join across days and networks.
+          Nothing runs without the cookie.
         */}
-        <script
-          defer
-          src="/s/recorder.js"
-          data-website-id="fd5da82a-ef38-46c5-8c7e-46ad293df97f"
-        />
-        {/*
-          What the tracker cannot see on its own: leaving the site, feed and PDF
-          clicks, and how far down a page people read. Delegated, so it covers
-          every link without a client component. umami is undefined when the
-          tracker is blocked or still loading, and then nothing is sent.
-          umamiBeforeSend drops everything sent from inside a frame: the Umami
-          heatmap view loads each page in an iframe, and those loads are not
-          visits, and neither are the visits of a browser that opened /umami-off/
-          (the site owner's). With no tracker response there is no session, so the
-          recorder sends nothing either.
-        */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              UMAMI_BEFORE_SEND + UMAMI_EVENTS + UMAMI_REMEMBER + UMAMI_TRAITS + UMAMI_ERRORS,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: WAYMARK_REMEMBER }} />
       </body>
     </html>
   );

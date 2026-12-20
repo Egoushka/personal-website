@@ -15,17 +15,37 @@ export function DocActions({ source, href, title, product }: { source: DocSource
   const u = docActionUrls(source, href, title, product);
   return (
     <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Use this page with an AI assistant" data-pagefind-ignore>
-      <button type="button" data-copy-md={u.md} className={`${control} copy-md`}>
+      <button
+        type="button"
+        data-copy-md={u.md}
+        className={`${control} copy-md`}
+        data-umami-event="doc-copy-md"
+        data-umami-event-from={href}
+      >
         <Copy />
         <span className="copy-md-label">Copy as Markdown</span>
       </button>
-      <a href={u.md} className={control}>
+      <a href={u.md} className={control} data-umami-event="doc-view-md" data-umami-event-from={href}>
         <FileText /> View as Markdown
       </a>
-      <a href={u.chatgpt} rel="noopener" className={control}>
+      <a
+        href={u.chatgpt}
+        rel="noopener"
+        className={control}
+        data-umami-event="doc-ask-ai"
+        data-umami-event-with="chatgpt"
+        data-umami-event-from={href}
+      >
         Ask ChatGPT <ArrowUpRight className="size-3.5" />
       </a>
-      <a href={u.claude} rel="noopener" className={control}>
+      <a
+        href={u.claude}
+        rel="noopener"
+        className={control}
+        data-umami-event="doc-ask-ai"
+        data-umami-event-with="claude"
+        data-umami-event-from={href}
+      >
         Ask Claude <ArrowUpRight className="size-3.5" />
       </a>
       <span className="copy-md-status sr-only" role="status" aria-live="polite" />
@@ -37,7 +57,13 @@ export function DocActions({ source, href, title, product }: { source: DocSource
 export function DocReport({ source, href, title, product }: { source: DocSource; href: string; title: string; product: string }) {
   const u = docActionUrls(source, href, title, product);
   return (
-    <a href={u.issue} rel="noopener" className="inline-flex min-h-6 items-center gap-1.5 transition-colors hover:text-foreground">
+    <a
+      href={u.issue}
+      rel="noopener"
+      className="inline-flex min-h-6 items-center gap-1.5 transition-colors hover:text-foreground"
+      data-umami-event="doc-report"
+      data-umami-event-from={href}
+    >
       <MessageSquareWarning className="size-3.5" /> Report a problem with this page
     </a>
   );

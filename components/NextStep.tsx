@@ -10,7 +10,7 @@ const STRETCH = "after:absolute after:inset-0 after:rounded-xl";
 
 /**
  * The end of a post: one post to read and one thing to try. Each link carries a
- * `data-umami-event`, so a click is counted without script (the tracker reads
+ * `data-umami-event`, so a click is counted without script (the Waymark tracker reads
  * the attribute). `from` is the page that showed it; `event` is `next` at the
  * end of a post and `home` on the home page, giving next-read, next-try,
  * home-read and home-try.

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { VISITOR_COOKIE, visitorCookie } from "../lib/umami";
+import { VISITOR_COOKIE, visitorCookie } from "../lib/waymark";
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const ID = "0f8fad5b-d9cb-469f-a165-70867728950e";
@@ -22,7 +22,7 @@ test("only the two consent components write document.cookie, and only in click h
   for (const f of ["components/RememberMe.tsx", "components/RememberPrompt.tsx"]) {
     const src = read(f);
     assert.match(src, /const remember = \(\) => \{[^}]*document\.cookie = visitorCookie\(/s, f);
-    assert.match(src, /umami\??\.identify\??\.\(/, f);
+    assert.match(src, /waymark\??\.identify\??\.\(/, f);
     const useEffectBody = src.match(/useEffect\(([\s\S]*?)\n  \}, \[\]\)|useEffect\(\(\) => [^\n]*/)?.[0] ?? "";
     assert.doesNotMatch(useEffectBody, /document\.cookie\s*=/, f);
   }
@@ -36,10 +36,12 @@ test("the card is never modal and declining writes no cookie", () => {
   assert.doesNotMatch(decline, /document\.cookie/);
 });
 
-test("the privacy page names the cookie and its life", () => {
+test("the privacy page names the cookie, its life and the email link", () => {
   const src = read("app/privacy/page.tsx");
   assert.match(src, /visitor-id/);
   assert.match(src, /13 months/);
+  assert.match(src, /links your\s+email address to this browser’s visit/);
+  assert.match(src, /no session\s+recordings and no heatmaps/);
 });
 
 test("no other source file sets a cookie from the page", () => {

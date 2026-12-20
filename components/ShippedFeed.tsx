@@ -21,7 +21,8 @@ function byDay(items: ShippedItem[]): { date: string; items: ShippedItem[] }[] {
 
 /**
  * The one shipped feed: commits, releases and posts, grouped under their date.
- * Each title is the only link in its row and carries a `data-umami-event`.
+ * Each title is the only link in its row and carries a `data-umami-event`
+ * (the Waymark tracker reads it).
  */
 export default function ShippedFeed({ items }: { items: ShippedItem[] }) {
   return (
@@ -33,7 +34,7 @@ export default function ShippedFeed({ items }: { items: ShippedItem[] }) {
           </h2>
           <ul className="min-w-0 flex-1 space-y-3">
             {d.items.map((i) => {
-              const umami = {
+              const linkEvent = {
                 "data-umami-event": "shipped-click",
                 "data-umami-event-kind": i.kind,
                 "data-umami-event-target": i.href,
@@ -44,11 +45,11 @@ export default function ShippedFeed({ items }: { items: ShippedItem[] }) {
                 <li className="group relative" key={`${i.kind}:${i.href}`}>
                   <p className="text-base font-semibold tracking-tight text-balance">
                     {i.kind === "post" ? (
-                      <Link prefetch={false} href={i.href} className={cls} {...umami}>
+                      <Link prefetch={false} href={i.href} className={cls} {...linkEvent}>
                         {i.title}
                       </Link>
                     ) : (
-                      <a href={i.href} rel="noopener" className={cls} {...umami}>
+                      <a href={i.href} rel="noopener" className={cls} {...linkEvent}>
                         {i.title}
                       </a>
                     )}

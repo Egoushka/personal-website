@@ -23,7 +23,7 @@ function byDay(items: NowItem[]): { date: string; items: NowItem[] }[] {
 /**
  * Rows grouped under their date. Each title is the only link in its row and
  * carries a `data-umami-event`, so a click through to a post or a repo is
- * counted without script (the tracker reads the attribute).
+ * counted without script (the Waymark tracker reads the attribute).
  */
 export default function NowFeed({ items }: { items: NowItem[] }) {
   return (
@@ -35,15 +35,15 @@ export default function NowFeed({ items }: { items: NowItem[] }) {
           </h2>
           <ul className="min-w-0 flex-1 space-y-3">
             {d.items.map((i) => {
-              const umami = { "data-umami-event": "now-click", "data-umami-event-kind": i.kind, "data-umami-event-target": i.href };
+              const linkEvent = { "data-umami-event": "now-click", "data-umami-event-kind": i.kind, "data-umami-event-target": i.href };
               const cls = "after:absolute after:inset-0 group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4";
               return (
                 <li className="group relative" key={`${i.kind}:${i.href}`}>
                   <p className="text-base font-semibold tracking-tight text-balance">
                     {i.kind === "post" ? (
-                      <Link prefetch={false} href={i.href} className={cls} {...umami}>{i.title}</Link>
+                      <Link prefetch={false} href={i.href} className={cls} {...linkEvent}>{i.title}</Link>
                     ) : (
-                      <a href={i.href} rel="noopener" className={cls} {...umami}>{i.title}</a>
+                      <a href={i.href} rel="noopener" className={cls} {...linkEvent}>{i.title}</a>
                     )}
                   </p>
                   <p className="mt-0.5 text-xs text-muted-foreground">

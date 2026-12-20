@@ -45,7 +45,7 @@ type Found = { query: string; hits: Hit[] };
 
 declare global {
   interface Window {
-    umami?: { track: (name: string, data?: Record<string, string | number>) => void };
+    waymark?: { track: (name: string, data?: Record<string, string | number>) => void };
   }
 }
 
@@ -76,7 +76,7 @@ export default function Search() {
     const s = lastSearch.current;
     lastSearch.current = null;
     if (!s) return;
-    window.umami?.track("search", { q: s.q, results: s.results, ...(picked ? { picked } : {}) });
+    window.waymark?.track("search", { q: s.q, results: s.results, ...(picked ? { picked } : {}) });
   }, []);
 
   const close = useCallback(() => {

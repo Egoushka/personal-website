@@ -69,6 +69,7 @@ export default function ProjectFilter({
               type="button"
               className={chip}
               aria-pressed={!filtered}
+              data-umami-event="filter-projects-clear"
               onClick={() => { setTopic(null); setPublicOnly(false); }}
             >
               All <span className={chipCount}>{projects.length}</span>
@@ -80,6 +81,9 @@ export default function ProjectFilter({
                 type="button"
                 className={chip}
                 aria-pressed={topic === t.slug}
+                data-umami-event="filter-projects"
+                data-umami-event-topic={t.slug}
+                data-umami-event-on={topic === t.slug ? "off" : "on"}
                 onClick={() => setTopic((a) => (a === t.slug ? null : t.slug))}
               >
                 {t.name}
@@ -96,6 +100,8 @@ export default function ProjectFilter({
                 type="button"
                 className={chip}
                 aria-pressed={publicOnly}
+                data-umami-event="filter-projects-public"
+                data-umami-event-to={publicOnly ? "all" : "public"}
                 onClick={() => setPublicOnly((v) => !v)}
               >
                 Public repository <span className={chipCount}>{publicTotal}<span className="visually-hidden"> projects</span></span>
