@@ -25,6 +25,7 @@ import { site, projects } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { getProjectPosts } from "@/lib/posts";
 import { getProjectMethods } from "@/lib/methods";
+import { projectsInThread, siblingsOf, threadHref, threadOf } from "@/lib/project-threads";
 import { docSections, docVersion, getDocPages, getDocSource } from "@/lib/docs";
 import { topicName } from "@/lib/topics";
 import { cn } from "@/lib/utils";
@@ -89,6 +90,8 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const writeup = project.writeup && posts.some((p) => p.slug === project.writeup) ? project.writeup : undefined;
   const repoLabel = project.href.replace(/^https:\/\/(www\.)?/, "");
   const latest = latestRelease(getChangelog(), project.slug);
+  const thread = threadOf(project.slug);
+  const siblings = siblingsOf(project, 4);
 
   return (
     <Shell current="projects">
@@ -149,6 +152,11 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                 className={buttonVariants({ variant: docs.length || project.href ? "ghost" : "default", size: "lg" })}
               >
                 <FileText /> Read the write-up
+              </Link>
+            )}
+            {project.slug === "attest" && (
+              <Link prefetch={false} href="/kb/attest/" className={buttonVariants({ variant: "ghost", size: "lg" })}>
+                Identifier reference
               </Link>
             )}
           </div>
@@ -336,6 +344,43 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                         {m.title}
                       </Link>
                       <p className="mt-1 text-sm text-muted-foreground">{m.description}</p>
+                    </div>
+                    <ArrowRight className="mt-1 ml-auto shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {thread && siblings.length > 0 && (
+            <section aria-labelledby="thread" data-pagefind-ignore>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 id="thread" className="text-2xl font-semibold tracking-tight">
+                  More in {thread.name}
+                </h2>
+                <Link prefetch={false} href={threadHref(thread.slug)} className="text-sm font-medium hover:text-foreground/80">
+                  All {projectsInThread(thread.slug).length} projects in this thread
+                </Link>
+              </div>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{thread.blurb}</p>
+              <ul className="mt-6 grid gap-3">
+                {siblings.map((s) => (
+                  <li
+                    key={s.slug}
+                    className="group relative flex gap-3 rounded-xl border bg-card p-4 transition-colors hover:border-input hover:bg-accent/50"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          prefetch={false}
+                          href={`/projects/${s.slug}/`}
+                          className="font-medium after:absolute after:inset-0 after:rounded-xl"
+                        >
+                          {s.name}
+                        </Link>
+                        <StatusBadge status={s.status} />
+                      </div>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.summary}</p>
                     </div>
                     <ArrowRight className="mt-1 ml-auto shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
                   </li>

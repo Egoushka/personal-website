@@ -18,6 +18,8 @@ export type ProjectRow = {
   posts: number;
   /** The first page of its docs, when it has docs (ADR 0006). */
   docs?: string;
+  /** Which editorial thread of the work it belongs to (lib/project-threads.ts). */
+  thread?: string;
   /** Built for other people to run, as opposed to for me. */
   featured: boolean;
   /** A featured project's measured figures, each read from its readings. */
@@ -55,12 +57,13 @@ export function figuresOf(
  */
 export function groupProjects(
   rows: ProjectRow[],
-  filter: { topic: string | null; publicOnly: boolean },
+  filter: { topic: string | null; publicOnly: boolean; thread?: string | null },
 ) {
   const shown = rows.filter(
     (p) =>
       (!filter.topic || p.topics.some((t) => t.slug === filter.topic)) &&
-      (!filter.publicOnly || p.visibility === "public"),
+      (!filter.publicOnly || p.visibility === "public") &&
+      (!filter.thread || p.thread === filter.thread),
   );
   const publicFirst = (list: ProjectRow[]) =>
     [...list].sort((a, b) => Number(b.visibility === "public") - Number(a.visibility === "public"));

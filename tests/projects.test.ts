@@ -28,11 +28,11 @@ test("projects: what other people can run comes first; the rest group by state, 
   assert.equal(g.shown.length, rows.length);
 });
 
-test("projects: topic and public filters both have to hold, and the featured section obeys them too", () => {
+test("projects: topic, thread and public filters all have to hold", () => {
   const rows = [
-    row("a", { topics: [{ slug: "mcp", name: "MCP" }], featured: true }),
-    row("b", { topics: [{ slug: "mcp", name: "MCP" }], visibility: "private" }),
-    row("c", { topics: [{ slug: "python", name: "Python" }] }),
+    row("a", { topics: [{ slug: "mcp", name: "MCP" }], thread: "agents", featured: true }),
+    row("b", { topics: [{ slug: "mcp", name: "MCP" }], thread: "agents", visibility: "private" }),
+    row("c", { topics: [{ slug: "python", name: "Python" }], thread: "personal" }),
   ];
   assert.deepEqual(slugs(groupProjects(rows, { topic: "mcp", publicOnly: false }).shown), ["a", "b"]);
   const both = groupProjects(rows, { topic: "mcp", publicOnly: true });
@@ -40,6 +40,8 @@ test("projects: topic and public filters both have to hold, and the featured sec
   assert.deepEqual(both.states.map((s) => s.rows.length), [0, 0, 0]);
   assert.deepEqual(slugs(groupProjects(rows, { topic: "python", publicOnly: true }).featured), []);
   assert.equal(groupProjects(rows, { topic: "nope", publicOnly: false }).shown.length, 0);
+  assert.deepEqual(slugs(groupProjects(rows, { topic: null, publicOnly: false, thread: "agents" }).shown), ["a", "b"]);
+  assert.deepEqual(slugs(groupProjects(rows, { topic: "mcp", publicOnly: false, thread: "personal" }).shown), []);
 });
 
 test("projects: a card shows at most three short figures, never the user count", () => {
