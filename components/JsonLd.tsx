@@ -195,6 +195,76 @@ export function DocArticleLd({ project, page, source }: { project: Project; page
   );
 }
 
+/** One KB page: a CollectionPage for hubs and a TechArticle for leaves, with the shared breadcrumb and Person. */
+export function KbPageLd({
+  kind,
+  path,
+  name,
+  description,
+  crumbs,
+  lastmod,
+  repo,
+  commit,
+}: {
+  kind: "root" | "set" | "country" | "leaf";
+  path: string;
+  name: string;
+  description: string;
+  crumbs: { name: string; href: string }[];
+  lastmod: string;
+  repo: string;
+  commit: string;
+}) {
+  const url = `${site.url}${path}`;
+  const page =
+    kind === "leaf"
+      ? {
+          "@type": "TechArticle",
+          "@id": url,
+          headline: name,
+          description,
+          url,
+          dateModified: lastmod,
+          isBasedOn: `https://github.com/${repo}/tree/${commit}`,
+          author: { "@id": personId },
+          publisher: { "@id": personId },
+          isPartOf: { "@id": siteId },
+          mainEntityOfPage: url,
+          inLanguage: "en",
+        }
+      : {
+          "@type": "CollectionPage",
+          "@id": url,
+          name,
+          description,
+          url,
+          dateModified: lastmod,
+          isPartOf: { "@id": siteId },
+          mainEntityOfPage: url,
+          inLanguage: "en",
+        };
+  return (
+    <Ld
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          page,
+          personNode(),
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: crumbs.map((crumb, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: crumb.name,
+              item: `${site.url}${crumb.href}`,
+            })),
+          },
+        ],
+      }}
+    />
+  );
+}
+
 export function ProfilePageLd() {
   return (
     <Ld

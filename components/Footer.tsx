@@ -16,6 +16,7 @@ import RememberMe from "@/components/RememberMe";
  */
 const LINKS = [
   { href: "/journey/", label: "Journey", internal: true },
+  { href: "/kb/", label: "Knowledge base", internal: true },
   { href: "/shipped/", label: "Shipped", internal: true },
   { href: "/radar/", label: "Radar", internal: true },
   { href: "/writing/", label: "Writing", internal: true },

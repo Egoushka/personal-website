@@ -189,6 +189,14 @@ export default async function PostPage(
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
               </div>
+              {project.slug === "attest" && (
+                <p className="mt-3 text-sm text-muted-foreground">
+                  Per-identifier coverage, cited sources and known gaps:{" "}
+                  <Link prefetch={false} href="/kb/attest/" className="link">
+                    Attest identifier reference
+                  </Link>
+                </p>
+              )}
             </section>
           )}
 
