@@ -6,6 +6,8 @@ import { getDocPages, getDocSources } from "@/lib/docs";
 import { getAllMethods } from "@/lib/methods";
 import { getChangelog, entries } from "@/lib/changelog";
 import { getShipped } from "@/lib/live";
+import { THREADS, threadHref } from "@/lib/project-threads";
+import { kbSitemapEntries } from "@/lib/kb/pages.mjs";
 
 export const dynamic = "force-static";
 
@@ -77,6 +79,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
+    ...THREADS.map((t) => ({
+      url: `${base}${threadHref(t.slug)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
     // Every page of every project's docs, the same list the docs routes render.
     ...Object.keys(getDocSources()).flatMap((project) =>
       getDocPages(project).map((d) => ({
@@ -92,6 +99,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
+    { url: `${base}/topics/`, changeFrequency: "weekly", priority: 0.5 },
     ...topics.map((t) => ({
       url: `${base}/topics/${t}/`,
       changeFrequency: "weekly" as const,
@@ -102,6 +110,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: p.updated ?? p.date,
       changeFrequency: "yearly" as const,
       priority: 0.7,
+    })),
+    // Generated reference pages; only indexable ones, dated by their source commit.
+    ...kbSitemapEntries().map((entry: { url: string; lastModified: string }) => ({
+      url: `${base}${entry.url}`,
+      lastModified: entry.lastModified,
     })),
   ];
 }

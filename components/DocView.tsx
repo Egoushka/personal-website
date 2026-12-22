@@ -137,6 +137,14 @@ export default function DocView({
                 </a>
               </div>
               <DocActions source={source} href={page.href} title={page.title} product={project.name} />
+              {project.slug === "attest" && (
+                <p className="mt-4 text-sm text-muted-foreground">
+                  Per-identifier coverage, cited sources and known gaps:{" "}
+                  <Link prefetch={false} href="/kb/attest/" className="link">
+                    Attest identifier reference
+                  </Link>
+                </p>
+              )}
             </header>
 
             <article className="prose markdown mt-10">

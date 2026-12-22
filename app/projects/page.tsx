@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Shell from "@/components/Shell";
 import PageHead from "@/components/PageHead";
 import ProjectFilter from "@/components/ProjectFilter";
 import { figuresOf, type ProjectRow } from "@/lib/project-rows";
+import { THREADS, PROJECT_THREAD, projectsInThread } from "@/lib/project-threads";
 import { site, projects } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { topicName } from "@/lib/topics";
@@ -10,7 +12,7 @@ import { getAllPosts } from "@/lib/posts";
 import { getDocPages } from "@/lib/docs";
 
 const description =
-  "A .NET validation library other people install, an orchestrator that checks every citation a coding agent returns, a homelab defined entirely in git, and an event store over seven years of chat history.";
+  "Projects in three threads: agent tools with a boundary, personal data on a box I run, and small pieces with one job. Each page says what it does, where it stands, and what has not been built.";
 
 export const metadata: Metadata = pageMetadata({ title: "Projects", description, path: "/projects/" });
 
@@ -35,6 +37,7 @@ export default function Projects() {
     repo: p.visibility === "public" && p.href ? p.href : undefined,
     posts: posts.filter((post) => post.project === p.slug).length,
     docs: getDocPages(p.slug)[0]?.href,
+    thread: PROJECT_THREAD[p.slug],
     featured: !p.side,
     figures: p.side ? undefined : figuresOf(p.readings),
     topics: p.topics.map((t) => ({ slug: t, name: topicName(t) })),
@@ -43,6 +46,7 @@ export default function Projects() {
   // Counted rather than written out, so the figure cannot outlive the fact.
   const running = projects.filter((p) => p.status === "running").length;
   const open = projects.filter((p) => p.visibility === "public").length;
+  const threads = THREADS.map((t) => ({ slug: t.slug, name: t.name, count: projectsInThread(t.slug).length }));
 
   return (
     <Shell current="projects">
@@ -55,12 +59,20 @@ export default function Projects() {
             <span>{projects.length} projects</span>{" "}
             <span>{running} still running</span>{" "}
             <span>{open} with public code</span>{" "}
+            <span>{THREADS.length} threads</span>{" "}
             <span><a className="link" href={site.github} rel="noopener">GitHub</a></span>
           </>
         }
       />
 
-      <ProjectFilter projects={rows} topics={topics} />
+      <ProjectFilter projects={rows} topics={topics} threads={threads} />
+
+      <p className="mt-12 border-t pt-6 text-sm text-muted-foreground">
+        <Link prefetch={false} href="/kb/" className="link font-medium text-foreground">
+          Knowledge base
+        </Link>{" "}
+        — reference pages generated from public data, with sources, verdicts and known gaps.
+      </p>
 
     </Shell>
   );

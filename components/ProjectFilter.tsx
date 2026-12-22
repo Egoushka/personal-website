@@ -6,7 +6,7 @@ import { chip, chipCount } from "@/components/ui/toggle";
 import { groupProjects, type ProjectRow } from "@/lib/project-rows";
 
 /**
- * The project index, with a topic filter and a "public code" filter over it.
+ * The project index, with thread, topic and "public code" filters over it.
  *
  * Renders every project on the server, so the static HTML is a complete list and
  * the page is whole before any JavaScript runs. The filters only ever *remove*
@@ -49,20 +49,44 @@ function Section({ id, label, note, rows, wide }: { id: string; label: string; n
 export default function ProjectFilter({
   projects,
   topics,
+  threads,
 }: {
   projects: ProjectRow[];
   topics: { slug: string; name: string }[];
+  threads: { slug: string; name: string; count: number }[];
 }) {
   const [topic, setTopic] = useState<string | null>(null);
   const [publicOnly, setPublicOnly] = useState(false);
+  const [thread, setThread] = useState<string | null>(null);
 
-  const { shown, featured, states } = groupProjects(projects, { topic, publicOnly });
+  const { shown, featured, states } = groupProjects(projects, { topic, publicOnly, thread });
   const publicTotal = projects.filter((p) => p.visibility === "public").length;
-  const filtered = topic !== null || publicOnly;
+  const filtered = topic !== null || publicOnly || thread !== null;
 
   return (
     <>
       <div className="flex flex-col gap-3 border-b pb-6">
+        <div className="filter-row flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-sm text-muted-foreground" id="filter-thread">Thread</span>
+          <ul className="filter-bar flex flex-wrap gap-2" aria-labelledby="filter-thread">
+            {threads.map((t) => (
+              <li key={t.slug}>
+                <button
+                  type="button"
+                  className={chip}
+                  aria-pressed={thread === t.slug}
+                  data-umami-event="filter-projects-thread"
+                  data-umami-event-thread={t.slug}
+                  data-umami-event-on={thread === t.slug ? "off" : "on"}
+                  onClick={() => setThread((a) => (a === t.slug ? null : t.slug))}
+                >
+                  {t.name} <span className={chipCount}>{t.count}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <ul className="filter-bar flex flex-wrap gap-2" aria-label="Filter by topic">
           <li>
             <button
@@ -70,7 +94,7 @@ export default function ProjectFilter({
               className={chip}
               aria-pressed={!filtered}
               data-umami-event="filter-projects-clear"
-              onClick={() => { setTopic(null); setPublicOnly(false); }}
+              onClick={() => { setTopic(null); setPublicOnly(false); setThread(null); }}
             >
               All <span className={chipCount}>{projects.length}</span>
             </button>
@@ -123,7 +147,7 @@ export default function ProjectFilter({
         <Section key={status} id={`pj-${status}`} label={label} rows={rows} />
       ))}
 
-      {shown.length === 0 && <p className="py-10 text-muted-foreground">Nothing matches both filters.</p>}
+      {shown.length === 0 && <p className="py-10 text-muted-foreground">Nothing matches all of the filters.</p>}
     </>
   );
 }

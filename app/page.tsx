@@ -5,6 +5,8 @@ import { PersonAndSiteLd } from "@/components/JsonLd";
 import NextStep from "@/components/NextStep";
 import ShippedFeed from "@/components/ShippedFeed";
 import ProductList from "@/components/ProductList";
+import SelectedWork from "@/components/SelectedWork";
+import ProjectThreads from "@/components/ProjectThreads";
 import { ArrowRight, Users, Plug, Megaphone, MessageSquare } from "@/components/ui/icons";
 import { site } from "@/lib/site";
 import { pickNext } from "@/lib/next-step";
@@ -20,7 +22,7 @@ const ICON = { users: Users, plug: Plug, megaphone: Megaphone, message: MessageS
 
 /* Where a visitor goes next, by what they came for. Each one is a page that exists. */
 const START = [
-  { href: "/projects/", label: "What I build", text: "Every project, what it does and where it stands" },
+  { href: "/projects/", label: "What I build", text: "Every project in three threads, what it does and where it stands" },
   { href: "/shop/", label: "Free to use", text: "The tools, free part listed before the paid part" },
   { href: "/writing/", label: "Read", text: "Posts on .NET, agents and what broke while building" },
   { href: "/about/#contact", label: "Reach me", text: "Work with me, partner, or ask a question" },
@@ -61,9 +63,9 @@ export default function Home() {
         <div>
           <h1>{site.intro}</h1>
           <p className="lede">
-            Small tools for .NET backends and for the AI agents that call them, and notes on what broke while
-            building them. The essentials of every tool are free; where a paid part exists, it is listed, and none has
-            a price yet.
+            Small tools for .NET backends and for the AI agents that call them, personal data kept on a box I run, and
+            notes on what broke while building them. The essentials of every tool are free; where a paid part exists,
+            it is listed, and none has a price yet.
           </p>
           <div className="acts">
             <Link className="key key-primary key-lg" href="/shop/">
@@ -98,6 +100,42 @@ export default function Home() {
       <div className="-mt-4 mb-10">
         <NextStep step={start} from="home" event="home" heading="Start here" />
       </div>
+
+      <section className="mb-16" aria-labelledby="selected-h">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="selected-h" className="font-display text-3xl font-semibold tracking-tight">
+              Worth opening first
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              Six projects from the three threads below, each with the interesting part stated plainly. Every project
+              has its own page with what it does, what has been measured, and what has not been built yet.
+            </p>
+          </div>
+          <Link className="key key-ghost key-sm" href="/projects/">
+            All {r.projects} projects
+          </Link>
+        </div>
+        <SelectedWork className="mt-6" />
+      </section>
+
+      <section className="mb-16" aria-labelledby="threads-h">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="threads-h" className="font-display text-3xl font-semibold tracking-tight">
+              Three threads through the work
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              The projects are not one list of unrelated things. Each one sits in a thread; open a thread in the
+              project index to narrow the list to it.
+            </p>
+          </div>
+          <Link className="key key-ghost key-sm" href="/projects/">
+            Filter the index
+          </Link>
+        </div>
+        <ProjectThreads className="mt-6" />
+      </section>
 
       <section className="pn mb-4" style={{ "--c": 12 } as React.CSSProperties} aria-labelledby="shipped-h">
         <div className="pn-head">
