@@ -1,0 +1,20 @@
+/* The look of site B. Each thing owns one colour pair; everything else follows from it. */
+:root { --l: .8; --c: .13; --l-obj: .33; --c-obj: .1; --h: 60; }
+:root, body, .tray a, .shelf a {
+  --face: Site, system-ui, sans-serif;
+  --t-small: .9375rem; --t-body: clamp(1.0625rem, 1rem + .2vw, 1.1875rem); --t-lead: clamp(1.1875rem, 1.05rem + .6vw, 1.5rem); --t-h3: clamp(1.3125rem, 1.2rem + .5vw, 1.625rem); --t-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem); --t-h1: clamp(2.5rem, 1.5rem + 4.2vw, 5.25rem); --t-read: clamp(2.5rem, 5vw, 4rem); --t-read-s: 1.5rem;
+  --s-1: .25rem; --s-2: .5rem; --s-3: 1rem; --s-4: 1.5rem; --s-5: 2.5rem; --s-6: 4rem; --gutter: clamp(1.25rem, 4vw, 4rem); --tray: 5.5rem; --read: 40rem; --r-btn: .9rem; --r-pic: 1.5rem;
+  --ground: oklch(var(--l) var(--c) var(--h)); --obj: oklch(var(--l-obj) var(--c-obj) var(--h)); --glyph-2: oklch(.93 .09 calc(var(--h) + 30));
+  --ink: oklch(.2 .05 var(--h)); --ink-2: oklch(.28 .06 var(--h)); --edge: var(--ink); --paper: oklch(.975 .015 var(--h)); --on-paper: oklch(.22 .04 var(--h));
+  --btn: var(--ink); --on-btn: oklch(.97 .02 var(--h)); --btn-hover: oklch(.32 .08 var(--h)); --focus: var(--ink); --mark: var(--ink); --on-mark: var(--ground);
+  --field: var(--paper); --on-field: var(--on-paper); --sheet: var(--paper); --on-sheet: var(--on-paper); --bubble: var(--paper); --on-bubble: var(--on-paper); --bubble-2: var(--obj); --on-bubble-2: oklch(.97 .02 var(--h));
+  --yes: oklch(.55 .15 150); --no: oklch(.52 .2 28); --wait: oklch(.5 .03 var(--h)); --knob-face: var(--obj); --knob-line: var(--glyph-2); --room: var(--obj); --pane: var(--paper); --on-pane: var(--on-paper); --pane-2: oklch(.83 .14 calc(var(--h) + 120)); --on-pane-2: oklch(.22 .05 var(--h));
+}
+.k-recipes { --h: 62; } .k-tin { --h: 300; --l: .8; --c: .1; } .k-oura-platform { --h: 205; --c: .1; } .k-attest { --h: 150; } .k-chargehand { --h: 100; --l: .87; } .k-gifbox { --h: 30; --l: .76; } .k-chronicle { --h: 230; --l: .8; --c: .1; } .k-nytka { --h: 345; --l: .8; --c: .11; } .k-handdesk { --h: 275; --l: .77; --c: .11; } .k-trader { --h: 15; --l: .8; --c: .1; } .k-homelab-gitops { --h: 178; --c: .1; } .k-none { --h: 90; --l: .95; --c: .03; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body, :root:not([data-theme="light"]) :is(.tray a, .shelf a) { --l: .27; --c: .07; --l-obj: .8; --c-obj: .13; --glyph-2: oklch(.27 .07 var(--h)); --ink: oklch(.95 .025 var(--h)); --ink-2: oklch(.86 .045 var(--h)); --paper: oklch(.19 .04 var(--h)); --on-paper: oklch(.95 .02 var(--h)); --on-btn: oklch(.2 .05 var(--h)); --btn-hover: white; --on-bubble-2: oklch(.2 .05 var(--h)); --room: oklch(.17 .04 var(--h)); --pane: oklch(.93 .03 var(--h)); --on-pane: oklch(.22 .04 var(--h)); --yes: oklch(.75 .16 150); --no: oklch(.7 .18 28); --focus: var(--ink); } }
+:root[data-theme="dark"] :is(body, .tray a, .shelf a) { --l: .27; --c: .07; --l-obj: .8; --c-obj: .13; --glyph-2: oklch(.27 .07 var(--h)); --ink: oklch(.95 .025 var(--h)); --ink-2: oklch(.86 .045 var(--h)); --paper: oklch(.19 .04 var(--h)); --on-paper: oklch(.95 .02 var(--h)); --on-btn: oklch(.2 .05 var(--h)); --btn-hover: white; --on-bubble-2: oklch(.2 .05 var(--h)); --room: oklch(.17 .04 var(--h)); --pane: oklch(.93 .03 var(--h)); --on-pane: oklch(.22 .04 var(--h)); --yes: oklch(.75 .16 150); --no: oklch(.7 .18 28); --focus: var(--ink); }
+:root[data-theme="dark"] body.k-none { --c: .025; --l: .21; }
+/* on the tray and the shelf the objects show their own colour */
+.tray a.tray-i, .shelf a.shelf-i { --l-obj: .58; --c-obj: .17; --glyph-2: oklch(.96 .05 var(--h)); }
+:root[data-theme="dark"] .tray a.tray-i, :root[data-theme="dark"] .shelf a.shelf-i { --l-obj: .74; --c-obj: .15; --glyph-2: oklch(.24 .06 var(--h)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.tray a.tray-i, .shelf a.shelf-i) { --l-obj: .74; --c-obj: .15; --glyph-2: oklch(.24 .06 var(--h)); } :root:not([data-theme="light"]) body.k-none { --c: .025; --l: .21; } }

@@ -1,0 +1,21 @@
+{
+ "hello": "I’m Yehor.",
+ "lab": "My own days are my lab.",
+ "do": "When something bothers me, I build a fix and try it on myself. What works becomes a tool you can use too.",
+ "about": [
+  "I live in Ukraine. By trade I’m a backend developer, C# and .NET, and I have been writing code since 2021. My job is the part nobody sees in a demo: what happens when things go wrong, and what happens when everyone shows up at once.",
+  "The rest of the time I build for my own life. It usually starts small. The oven has no degrees on it. My ring knows how I slept and not why. I get curious, I collect some real data, and I make something.",
+  "I would rather know than guess, so I write down what I expect before I test it. Quite often I’m wrong. Those results are on this site too.",
+  "Fun is a good enough reason to make a thing."
+ ],
+ "now": [
+  ["Building", "chargehand, so that an assistant has to show where it read each answer."],
+  ["Running", "One machine in Warsaw, set up so I can rebuild it from nothing."],
+  ["Writing", "More of it. This site has been easier to build than to fill."]
+ ],
+ "wrong": [
+  ["trader", "Eight trading ideas. None survived."],
+  ["chargehand", "My own tool lost its first blind test to a plain assistant."],
+  ["chronicle", "I stored every message. Two thirds of them said “ok”."]
+ ]
+}

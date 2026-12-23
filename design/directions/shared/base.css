@@ -1,0 +1,55 @@
+/* Reset, access and the bare mechanics of the working pieces. No looks: every size and colour is a token of the site. */
+*, ::before, ::after { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { font: 400 var(--t-body)/1.55 var(--face); color: var(--ink); background: var(--ground); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; font-size: inherit; font-weight: inherit; }
+p { text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .08em; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--mark); color: var(--on-mark); }
+.skip { position: absolute; left: -999px; } .skip:focus { left: var(--s-3); top: var(--s-3); z-index: 9; background: var(--ink); color: var(--ground); padding: var(--s-2) var(--s-3); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.g2 { fill: var(--glyph-2); } .g2s { stroke: var(--glyph-2); }
+.btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5em 1.15em; border: 0; border-radius: var(--r-btn); background: var(--btn); color: var(--on-btn); font-weight: 600; text-decoration: none; }
+.btn:hover { background: var(--btn-hover); } .btn:active { translate: 0 1px; }
+.btn.quiet { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.txt { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; }
+.gets { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
+.hint, figcaption { font-size: var(--t-small); color: var(--ink-2); }
+.pic img { border-radius: var(--r-pic); } .pic figcaption { margin-top: var(--s-2); }
+/* oven */
+.play-oven { display: grid; justify-items: center; gap: var(--s-3); }
+.knob { position: relative; width: var(--knob, 15rem); aspect-ratio: 1; touch-action: none; cursor: grab; }
+.knob:active { cursor: grabbing; }
+.knob-face { position: absolute; inset: 15%; border-radius: 50%; background: var(--knob-face); rotate: calc(-135deg + (var(--mark) - 1) * 33.75deg); transition: rotate .18s ease-out; box-shadow: var(--knob-shadow, none); }
+.knob-face i { position: absolute; left: 50%; top: 5%; width: 7%; height: 34%; border-radius: 99px; background: var(--knob-line); translate: -50% 0; }
+.knob-marks span { position: absolute; inset: 0; text-align: center; font-weight: 600; rotate: calc(-135deg + var(--i) * 33.75deg); } .knob-marks b { display: inline-block; rotate: calc(135deg - var(--i) * 33.75deg); }
+.knob input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: inherit; pointer-events: none; }
+.knob:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 50%; }
+.play-oven .read { display: flex; align-items: baseline; gap: var(--s-3); font-variant-numeric: tabular-nums; } .play-oven output { font-size: var(--t-read); font-weight: 700; line-height: 1; min-width: 4.2em; }
+/* number */
+.play-vat { display: grid; gap: var(--s-2); max-width: 28rem; width: 100%; } .play-vat label { font-weight: 600; }
+.play-vat input { width: 100%; min-height: 3.5rem; padding: 0 var(--s-3); font-size: var(--t-read-s); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .02em; border: 2px solid var(--edge); border-radius: var(--r-btn); background: var(--field); color: var(--on-field); }
+.verdict { font-weight: 600; min-height: 1.6em; } .verdict::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .5em; border-radius: 50%; background: var(--wait); }
+.verdict[data-ok="yes"]::before { background: var(--yes); } .verdict[data-ok="no"]::before { background: var(--no); border-radius: 0; rotate: 45deg; }
+/* chat */
+.play-ok { display: grid; gap: var(--s-3); justify-items: start; } .chat { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); max-width: 32rem; min-height: 13rem; align-content: flex-start; }
+.chat li { padding: .35em .85em; border-radius: 1.2em 1.2em 1.2em .3em; background: var(--bubble); color: var(--on-bubble); } .chat .mine { border-radius: 1.2em 1.2em .3em 1.2em; background: var(--bubble-2); color: var(--on-bubble-2); }
+.clean .is-ok { display: none; }
+/* approve */
+.play-approve { display: grid; gap: var(--s-2); padding: var(--s-4); border-radius: var(--r-pic); background: var(--sheet); color: var(--on-sheet); max-width: 24rem; width: 100%; } .play-approve .act { font-size: var(--t-read-s); font-weight: 700; line-height: 1.2; } .play-approve .btns { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: var(--s-2); } .play-approve .after, .play-approve .ask { font-size: var(--t-small); }
+/* windows */
+.play-panels { width: 100%; } .room { position: relative; aspect-ratio: 16/9; border-radius: var(--r-pic); background: var(--room); overflow: hidden; perspective: 60rem; }
+.pane { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: 44%; height: 48%; padding: 4%; display: grid; gap: 8%; align-content: start; text-align: left; border: 0; border-radius: .6rem; touch-action: none; cursor: grab; background: var(--pane); color: var(--on-pane); transform: rotateY(calc((28 - var(--x)) * .55deg)); } .pane.p2 { background: var(--pane-2); color: var(--on-pane-2); } .pane span { font-weight: 700; } .pane i { height: .4rem; border-radius: 9px; background: currentColor; opacity: .5; } .pane i:last-child { width: 60%; }
+.play-panels .hint { margin-top: var(--s-2); }
+/* server */
+.play-live { display: grid; gap: var(--s-2); } .lamp { display: flex; align-items: center; gap: .5em; font-weight: 700; font-size: var(--t-read-s); } .lamp i { width: .7em; height: .7em; border-radius: 50%; background: var(--no); } .lamp[data-ok="true"] i { background: var(--yes); }
+/* long text; min-width lets a wide code block scroll inside instead of widening the page */
+.note { grid-template-columns: minmax(0, 1fr); } .note > *, .prose { min-width: 0; }
+.prose > * + * { margin-top: 1em; } .prose h2 { font-size: var(--t-h3); font-weight: 700; line-height: 1.25; margin-top: 2em; } .prose h3 { font-weight: 700; margin-top: 1.6em; } .prose ul, .prose ol { padding-left: 1.3em; list-style: revert; } .prose li + li { margin-top: .4em; }
+.prose pre { overflow-x: auto; padding: var(--s-3); border-radius: var(--r-btn); background: var(--sheet); color: var(--on-sheet); font-size: var(--t-small); } .prose code { font-family: ui-monospace, monospace; font-size: .92em; overflow-wrap: anywhere; } .prose pre code { overflow-wrap: normal; } .prose table { display: block; overflow-x: auto; border-collapse: collapse; } .prose th, .prose td { text-align: left; padding: .4em 1em .4em 0; vertical-align: top; } .prose blockquote { padding-left: 1em; border-left: 3px solid var(--edge); }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
