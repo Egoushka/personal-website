@@ -56,6 +56,7 @@ async function waymark(days) {
 }
 
 function run(cmd, args) {
+  // derive: a ceiling well above any `gh api` reply; past maxBuffer spawnSync kills the child
   const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   if (r.status !== 0) throw new Error(`${cmd} ${args.slice(0, 3).join(" ")} failed: ${(r.stderr || r.stdout).slice(0, 300)}`);
   return r.stdout;

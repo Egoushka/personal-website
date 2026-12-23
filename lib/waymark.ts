@@ -4,7 +4,7 @@ export const WAYMARK_OFF_COOKIE = "waymark-off";
 /** The opt-in cookie: a random id, set only when a visitor clicks "Remember me" in the footer. */
 export const VISITOR_COOKIE = "visitor-id";
 /** 13 months, in seconds. */
-export const VISITOR_MAX_AGE = 60 * 60 * 24 * 395;
+export const VISITOR_MAX_AGE = 60 * 60 * 24 * 395; // derive: ADR 0013's 13 months, as 395 days
 const ID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 
 /** The id in a `document.cookie` string, or null when the visitor has not opted in. */
