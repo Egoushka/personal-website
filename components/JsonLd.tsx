@@ -106,7 +106,7 @@ export function BlogPostingLd({ post }: { post: PostMeta }) {
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-              { "@type": "ListItem", position: 2, name: "Writing", item: `${site.url}/writing/` },
+              { "@type": "ListItem", position: 2, name: "Stories", item: `${site.url}/writing/` },
               { "@type": "ListItem", position: 3, name: post.title, item: url },
             ],
           },
@@ -145,7 +145,7 @@ export function SoftwareLd({ project }: { project: Project }) {
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-              { "@type": "ListItem", position: 2, name: "Projects", item: `${site.url}/projects/` },
+              { "@type": "ListItem", position: 2, name: "Things", item: `${site.url}/projects/` },
               { "@type": "ListItem", position: 3, name: project.name, item: url },
             ],
           },

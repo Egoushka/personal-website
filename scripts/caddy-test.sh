@@ -90,7 +90,7 @@ if [ -f .next/BUILD_ID ]; then
   fi
 fi
 
-for path in / /writing/ /projects/ /about/ /journey/ /shipped/ /radar/ /writing/silent-deploys/ /feed.xml; do
+for path in / /writing/ /notes/ /projects/ /about/ /journey/ /shipped/ /radar/ /writing/silent-deploys/ /feed.xml; do
   get "$path"
   same "$path answers" 200 "$code"
 done
@@ -109,6 +109,14 @@ moved /resume/ /journey/
 moved /cv/ /journey/
 moved /cv /journey/
 moved /uses/ /about/
+moved /things /projects/
+moved /things/ /projects/
+moved /things/chronicle/ /projects/chronicle/
+moved /field-notes /notes/
+moved /field-notes/ /notes/
+moved /stories /writing/
+moved /stories/ /writing/
+moved /stories/silent-deploys/ /writing/silent-deploys/
 moved /links/ /about/
 moved /now/ /shipped/
 moved /changelog/ /shipped/
@@ -238,7 +246,7 @@ else
 fi
 
 # ── Markdown for agents (scripts/agent-files.mjs, the `Markdown for agents` block) ──
-for path in /llms.txt /llms-full.txt /projects/chargehand/docs/quickstart.md /projects/chargehand/docs/index.md /projects/chargehand/docs/llms-full.txt; do
+for path in /llms.txt /llms-full.txt /projects/chargehand/docs/quickstart.md /projects/chargehand/docs/index.md /projects/chargehand/docs/llms-full.txt /projects/chargehand.md; do
   get "$path"
   same "$path answers" 200 "$code"
 done
@@ -252,6 +260,12 @@ if hdr link | grep -q 'rel="canonical"'; then
 else
   fail "a .md file names its HTML page as canonical" "Link: <...>; rel=\"canonical\"" "$(hdr link)"
 fi
+get /projects/chargehand.md
+if hdr link | grep -q '/projects/chargehand/>; rel="canonical"'; then
+  ok "a dossier's .md file names the dossier as canonical"
+else
+  fail "a dossier's .md file names the dossier as canonical" "Link: <.../projects/chargehand/>; rel=\"canonical\"" "$(hdr link)"
+fi
 get /llms.txt
 if grep -q '^# ' "$tmp/b" && grep -q 'docs/quickstart.md' "$tmp/b"; then
   ok "/llms.txt is an index that lists docs pages as Markdown"
@@ -264,7 +278,7 @@ negotiate() {
   curl -sS --max-time 30 -o "$tmp/b" -D "$tmp/h" -H 'Accept: text/markdown' "$base$1?cb=$run-$n" >/dev/null 2>&1
   code=$(head -1 "$tmp/h" | cut -d' ' -f2)
 }
-for path in /projects/chargehand/docs/quickstart/ /projects/chargehand/docs/ /writing/silent-deploys/; do
+for path in /projects/chargehand/docs/quickstart/ /projects/chargehand/docs/ /projects/chargehand/ /writing/silent-deploys/; do
   negotiate "$path"
   case "$(hdr content-type)" in
     text/markdown*) ok "$path with Accept: text/markdown answers Markdown" ;;
@@ -275,6 +289,14 @@ for path in /projects/chargehand/docs/quickstart/ /projects/chargehand/docs/ /wr
     *) fail "$path as Markdown is not cacheable" "no-store" "$(hdr cache-control)" ;;
   esac
 done
+# A private project has a page and no Markdown: no file, and the page itself when Markdown is asked for.
+get /projects/synapse.md
+if [ "$code" = 404 ]; then ok "a private dossier has no .md file"; else fail "a private dossier has no .md file" 404 "$code"; fi
+negotiate /projects/synapse/
+case "$code $(hdr content-type)" in
+  "200 text/html"*) ok "a private dossier asked for Markdown answers its page" ;;
+  *) fail "a private dossier asked for Markdown answers its page" "200 text/html" "$code $(hdr content-type)" ;;
+esac
 get /projects/chargehand/docs/quickstart/
 case "$(hdr content-type)" in
   text/html*) ok "the same URL without the header is still HTML" ;;

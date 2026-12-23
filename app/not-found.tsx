@@ -19,10 +19,10 @@ export default function NotFound() {
             Home
           </Link>
           <Link prefetch={false} href="/writing/" className={buttonVariants({ variant: "outline" })}>
-            Writing
+            Stories
           </Link>
           <Link prefetch={false} href="/projects/" className={buttonVariants({ variant: "outline" })}>
-            Projects
+            Things
           </Link>
         </div>
       </div>

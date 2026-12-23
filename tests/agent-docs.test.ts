@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { absoluteLinks, docMarkdown, fullPath, llmsFullTxt, llmsTxt, mdPath } from "../lib/agent-docs.mjs";
+import fs from "node:fs";
+import { absoluteLinks, docMarkdown, dossierProjects, fullPath, llmsFullTxt, llmsTxt, mdPath, thingMarkdown } from "../lib/agent-docs.mjs";
 import { applyWaivers, docSetGaps } from "../lib/doc-set.mjs";
 
 const origin = "https://example.test";
@@ -84,4 +85,45 @@ test("doc set: a waiver covers a real gap with a reason and an issue, and a clos
   assert.deepEqual(applyWaivers(gaps, { troubleshooting: w }), { open: [], stale: [], bad: [] });
   assert.deepEqual(applyWaivers(gaps, { quickstart: w }).stale, ["quickstart"]);
   assert.deepEqual(applyWaivers(gaps, { troubleshooting: { why: "", issue: "" } as never }).bad, ["troubleshooting"]);
+});
+
+test("agent docs: a dossier's Markdown has the question, the answer, every atom with its evidence, and the stories", () => {
+  const sha = "abc1234def";
+  const proof = { slug: "p", thing: "tool", type: "proof", date: "2026-12-01", label: "Score", value: "9 of 10", source: `o/tool@${sha}:EVAL.md#L3-5`, body: "" };
+  const md = thingMarkdown({
+    origin,
+    project: { slug: "tool", name: "Tool", status: "running", summary: "Sums.", description: "Long." },
+    thing: { question: "Does it work?", body: "It runs." },
+    headline: { figure: "9", unit: "of 10", from: { kind: "proof", label: "Score", value: "9 of 10", atom: proof } },
+    atoms: [
+      { slug: "q", thing: "tool", type: "question", date: "2026-12-02", question: "On Windows?", settles: "A run there", state: "open", body: "" },
+      { slug: "d", thing: "tool", type: "decision", date: "2026-12-03", choice: "One file", over: "Two", cost: "Size", status: "reversed", story: "s", body: "See [it](/about/)." },
+      proof,
+    ],
+    proofs: [
+      { kind: "proof", label: "Score", value: "9 of 10", atom: proof },
+      { kind: "reading", label: "Size", value: "2 MB", source: "the release", ref: `o/hidden@${sha}:SIZE.md` },
+    ],
+    stories: [{ slug: "s", title: "The story", date: "2026-12-03" }],
+    isPublic: (repo: string) => repo === "o/tool",
+  });
+  assert.match(md, /^# Tool\n\n> Does it work\?\n/);
+  assert.ok(md.includes(`- Page: ${origin}/projects/tool/`));
+  assert.ok(md.includes("9 of 10\n\nSource: [EVAL.md at abc1234](https://github.com/o/tool/blob/abc1234def/EVAL.md#L3-L5)"));
+  assert.match(md, /## Open questions\n\n- \*\*2026-12-02\*\* On Windows\?\n  - Settled by: A run there/);
+  assert.match(md, /\*\*2026-12-03\*\* \(reversed\) One file\n  - Over: Two\n  - Cost: Size\n  - See \[it\]\(https:\/\/example\.test\/about\/\)\./);
+  assert.ok(md.includes(`- [The story](${origin}/writing/s.md), 2026-12-03`));
+  assert.ok(md.includes("the release, SIZE.md at abc1234") && !md.includes("o/hidden"), "a repository that is not public is not linked");
+});
+
+test("agent docs: llms.txt lists each dossier as Markdown, beside the product's page", () => {
+  const out = llmsTxt({ ...model, dossiers: [{ slug: "tool", name: "Tool", line: "Does it work?" }] });
+  assert.match(out, /## Dossiers\n\n- \[Tool\]\(https:\/\/example\.test\/projects\/tool\.md\): Does it work\?/);
+  assert.match(out, /- \[Tool\]\(https:\/\/example\.test\/projects\/tool\/\)/);
+});
+
+test("agent docs: only a public project's dossier gets a Markdown file", () => {
+  const all = [{ slug: "a", visibility: "public" }, { slug: "b", visibility: "private" }, { slug: "c" }];
+  assert.deepEqual(dossierProjects(all).map((p: { slug: string }) => p.slug), ["a"]);
+  assert.match(fs.readFileSync("scripts/agent-files.mjs", "utf8"), /dossierProjects\(projects\)/);
 });

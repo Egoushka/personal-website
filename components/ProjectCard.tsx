@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import StatusBadge from "@/components/StatusBadge";
 
@@ -8,12 +9,14 @@ export type ProjectCardData = {
   lang: string;
   shape: string;
   status: "running" | "building" | "paused";
+  question: string;
+  /** What it does, in one line. */
   summary: string;
   /** The public repository, when there is one. */
   repo?: string;
   /** The first page of its docs, when it has docs (ADR 0006). */
   docs?: string;
-  /** How many posts name this project. */
+  /** How many stories name this project. */
   posts?: number;
   /** A few short measured figures, each read from the project's readings. */
   figures?: { label: string; value: string }[];
@@ -40,14 +43,23 @@ export default function ProjectCard({ p, className }: { p: ProjectCardData; clas
       <p className="mt-0.5 text-sm text-muted-foreground">
         {p.lang} · {p.shape}
       </p>
-      <p className="mt-3 text-sm leading-relaxed text-foreground/85">{p.summary}</p>
+      <p className="mt-3 text-base leading-6 font-semibold text-pretty">{p.question}</p>
+      {p.summary !== p.question && <p className="mt-1 text-sm leading-5 text-pretty text-muted-foreground">{p.summary}</p>}
 
       {p.figures && p.figures.length > 0 && (
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t pt-4 sm:grid-cols-3">
           {p.figures.map((f) => (
             <div key={f.label} className="min-w-0">
               <dt className="text-xs text-muted-foreground">{f.label}</dt>
-              <dd className="mt-0.5 text-sm font-semibold tabular-nums wrap-anywhere">{f.value}</dd>
+              <dd className="mt-0.5 text-sm font-semibold tabular-nums wrap-anywhere">
+                {/* An address breaks after a slash, not inside a word. */}
+                {f.value.split(/(?<=\/)/).map((part, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && <wbr />}
+                    {part}
+                  </Fragment>
+                ))}
+              </dd>
             </div>
           ))}
         </dl>
@@ -69,7 +81,7 @@ export default function ProjectCard({ p, className }: { p: ProjectCardData; clas
           )}
           {(p.posts ?? 0) > 0 && (
             <span>
-              {p.posts} {p.posts === 1 ? "post" : "posts"}
+              {p.posts} {p.posts === 1 ? "story" : "stories"}
             </span>
           )}
         </p>

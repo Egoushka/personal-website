@@ -48,7 +48,7 @@ export default function MethodsIndex() {
                 {m.title}
               </Link>
             </h2>
-            <p className="mt-1.5 max-w-3xl text-[0.9375rem] leading-relaxed text-muted-foreground">{m.description}</p>
+            <p className="mt-1.5 max-w-3xl text-note leading-relaxed text-muted-foreground">{m.description}</p>
             <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <span>Followed in</span>
               {m.projects.flatMap((slug) => projects.filter((p) => p.slug === slug)).map((p) => (

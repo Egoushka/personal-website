@@ -14,12 +14,13 @@ import RememberMe from "@/components/RememberMe";
  * arrives. A wrapping flex row re-wraps when Inter replaces a fallback whose metrics differ
  * (any system without Arial), which moved everything below the content by a row or two.
  */
-const LINKS = [
+export const LINKS = [
   { href: "/journey/", label: "Journey", internal: true },
   { href: "/kb/", label: "Knowledge base", internal: true },
   { href: "/shipped/", label: "Shipped", internal: true },
   { href: "/radar/", label: "Radar", internal: true },
-  { href: "/writing/", label: "Writing", internal: true },
+  { href: "/notes/", label: "Field notes", internal: true },
+  { href: "/writing/", label: "Stories", internal: true },
   { href: "/stats/", label: "Statistics", internal: true },
   { href: "/about/#contact", label: "Contact", internal: true },
   { href: `mailto:${site.email}`, label: "Email" },

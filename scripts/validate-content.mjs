@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// Frontmatter and link gate for content/posts/*.md and content/methods/*.md (ADR 0008).
+// Frontmatter and link gate for content/posts/*.md, content/methods/*.md (ADR 0008)
+// and content/things/<thing>/*.md (ADR 0015).
 // Runs locally (`npm run validate`) and in CI before the site is built, so a bad
 // post fails fast with a readable message instead of a stack trace from the renderer.
-// `--drafts` also checks content/drafts/*.md by the same rules, and `--draft <slug>`
-// only that one: from a worktree the drafts are the main checkout's (lib/drafts.mjs),
+// `--drafts` also checks content/drafts/*.md and content/drafts/things/ by the same
+// rules, and `--draft <slug>` (or `--draft <thing>/<atom>`) only that one: from a worktree the drafts are the main checkout's (lib/drafts.mjs),
 // so every draft in flight is in the one folder. That is local only: drafts are
 // gitignored, so CI never has any.
 // Reads everything relative to the working directory, which is what lets the tests
@@ -16,7 +17,9 @@ import { POST_KINDS } from "../lib/post-kinds.mjs";
 import { applyWaivers, docSetGaps } from "../lib/doc-set.mjs";
 import { checkDocPages, highlightLangs, readDocDir } from "../lib/doc-check.mjs";
 import { draftsDir } from "../lib/drafts.mjs";
-import { readingRefs, refProblem } from "../lib/evidence.mjs";
+import { readingRefs, readingsIn, refProblem } from "../lib/evidence.mjs";
+import { ATOM_TYPES, atomAnchor, atomProblems, belongsTo, parseAtom, parseThing, thingProblems } from "../lib/atoms.mjs";
+import { dateProblem as isoDateProblem } from "../lib/iso-date.mjs";
 import { figureBlocks, images, parseFigure, pictureName } from "../lib/figures.mjs";
 
 const ROOT = process.cwd();
@@ -70,24 +73,7 @@ const PROJECTS =
 // it is dated in the future everywhere.
 const LATEST_TODAY = new Date(Date.now() + 14 * 3_600_000).toISOString().slice(0, 10);
 
-/**
- * A frontmatter date: a quoted "YYYY-MM-DD" that names a real day, not in the
- * future. Returns the problem, or null.
- */
-function dateProblem(value) {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    // gray-matter parses unquoted YAML dates into Date objects, which then
-    // stringify differently than the string the rest of the app expects.
-    return `must be a quoted "YYYY-MM-DD" string, got ${JSON.stringify(value)}`;
-  }
-  // Round-trip: Date.parse accepts 2026-02-31 and rolls it into March.
-  const d = new Date(`${value}T00:00:00Z`);
-  if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== value) {
-    return `"${value}" is not a real date`;
-  }
-  if (value > LATEST_TODAY) return `"${value}" is in the future`;
-  return null;
-}
+const dateProblem = (value) => isoDateProblem(value, LATEST_TODAY);
 
 const errors = [];
 const warnings = [];
@@ -116,8 +102,47 @@ const drafts = (WITH_DRAFTS ? readPosts(DRAFTS_DIR, "content/drafts") : []).filt
   (d) => ONE_DRAFT === null || d.slug === ONE_DRAFT,
 );
 if (posts.length === 0) errors.push("content/posts/ contains no .md files");
-if (ONE_DRAFT !== null && drafts.length === 0) errors.push(`--draft: no content/drafts/${ONE_DRAFT}.md`);
 const ids = new Map(posts.map((p) => [p.slug, new Set(headings(p.tree).map((h) => h.id))]));
+
+/**
+ * Every file under <dir>/<thing>/: a thing's index.md and its atoms (lib/atoms.mjs).
+ * A file outside a thing's folder belongs to nothing, so it is an error.
+ */
+function readThings(dir, label) {
+  if (!fs.existsSync(dir)) return { indexes: [], atoms: [] };
+  const indexes = [];
+  const atoms = [];
+  for (const d of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (!d.isDirectory()) {
+      if (d.name.endsWith(".md")) errors.push(`${label}/${d.name}: an atom goes in its thing's folder, ${label}/<thing>/`);
+      continue;
+    }
+    for (const file of fs.readdirSync(path.join(dir, d.name)).filter((f) => f.endsWith(".md")).sort()) {
+      const raw = fs.readFileSync(path.join(dir, d.name, file), "utf8");
+      const where = `${label}/${d.name}/${file}`;
+      if (file === "index.md") indexes.push({ where, raw, index: parseThing(d.name, raw) });
+      else atoms.push({ where, raw, atom: parseAtom(`${d.name}/${file.replace(/\.md$/, "")}`, raw) });
+    }
+  }
+  return { indexes, atoms };
+}
+
+const THINGS_DIR = path.join(ROOT, "content", "things");
+const things = readThings(THINGS_DIR, "content/things");
+const draftThings = WITH_DRAFTS
+  ? readThings(path.join(DRAFTS_DIR, "things"), "content/drafts/things")
+  : { indexes: [], atoms: [] };
+if (ONE_DRAFT !== null) {
+  draftThings.indexes = draftThings.indexes.filter((t) => ONE_DRAFT === `${t.index.slug}/index`);
+  draftThings.atoms = draftThings.atoms.filter((a) => ONE_DRAFT === `${a.atom.thing}/${a.atom.slug}`);
+  if (drafts.length + draftThings.indexes.length + draftThings.atoms.length === 0) {
+    errors.push(`--draft: no content/drafts/${ONE_DRAFT.includes("/") ? "things/" : ""}${ONE_DRAFT}.md`);
+  }
+}
+const ATOM_ANCHOR = new RegExp(`^(${ATOM_TYPES.join("|")})-`);
+/** Whether a thing's page has this atom's id: its own atoms and those that name it in `also`. */
+const hasAtom = (thing, anchor) =>
+  things.atoms.some(({ atom }) => belongsTo(atom, thing) && atomAnchor(atom) === anchor);
 
 /**
  * One internal href, wherever it was written. `selfIds` are the heading ids of
@@ -150,9 +175,15 @@ function hrefProblems(href, selfIds) {
   const method = route.match(/^\/methods\/([^/]+)\/?$/)?.[1];
   if (method) {
     if (!methodIds.has(method)) problems.push(`links to /methods/${method}/ which does not exist`);
-    else if (fragment && !methodIds.get(method).has(fragment)) {
-      problems.push(`links to /methods/${method}/#${fragment} but that method has no heading with that id`);
+    else if (fragment && !methodIds.get(method).has(fragment) && !hasAtom(method, fragment)) {
+      problems.push(`links to /methods/${method}/#${fragment} but that method has no heading or atom with that id`);
     }
+  }
+  // Only an atom's id is checked here: a project page has sections of its own, and
+  // `npm run check` resolves every fragment against the built page.
+  const project = route.match(/^\/projects\/([^/]+)\/?$/)?.[1];
+  if (project && fragment && ATOM_ANCHOR.test(fragment) && !hasAtom(project, fragment)) {
+    problems.push(`links to /projects/${project}/#${fragment} but that project has no such atom`);
   }
   return problems;
 }
@@ -490,6 +521,44 @@ for (const { where, slug, data, content, tree } of methods) {
   for (const href of internal) for (const p of hrefProblems(href, selfIds)) fail(p);
 }
 
+// ── Things and atoms (ADR 0015) ──────────────────────────────────────────────
+// The rules are lib/atoms.mjs. A tree with no content/things at all (the tests'
+// fixtures) has none to check; once there is one, every project needs its index.md.
+const thingKinds = new Map(methods.map((m) => [m.slug, { kind: "method", private: false }]));
+for (const p of PROJECTS) {
+  if (thingKinds.has(p.slug)) errors.push(`content/methods/${p.slug}.md: "${p.slug}" is also a project: things share one slug namespace`);
+  thingKinds.set(p.slug, { kind: "project", private: p.visibility === "private" });
+}
+if (fs.existsSync(THINGS_DIR)) {
+  for (const { slug } of PROJECTS) {
+    if (!things.indexes.some((t) => t.index.slug === slug)) errors.push(`content/things/${slug}/index.md: missing: every project says what it asks and where it stands`);
+  }
+}
+const published = {
+  latest: LATEST_TODAY,
+  things: thingKinds,
+  atoms: things.atoms.map((a) => a.atom),
+  readings: readingsIn(siteTs),
+  stories: new Map(posts.map((p) => [p.slug, `${p.data.title ?? ""}\n${p.data.description ?? ""}\n${p.content}`])),
+};
+// A draft may point at a published atom or at another draft; a published one only at what is published.
+const drafting = { ...published, atoms: [...published.atoms, ...draftThings.atoms.map((a) => a.atom)] };
+for (const [set, ctx] of [[things, published], [draftThings, drafting]]) {
+  for (const { where, raw, index, atom } of [...set.indexes, ...set.atoms]) {
+    const fail = (msg) => errors.push(`${where}: ${msg}`);
+    for (const p of index ? thingProblems(index, ctx) : atomProblems(atom, ctx)) fail(p);
+    if (/\bTODO\b/.test(raw)) (set === draftThings ? (msg) => warnings.push(`${where}: ${msg}`) : fail)("still has a TODO from its skeleton");
+    if (atom && set === draftThings && things.atoms.some((a) => a.atom.thing === atom.thing && a.atom.slug === atom.slug)) {
+      fail(`content/things/${atom.thing}/${atom.slug}.md is already published`);
+    }
+    const internal = urls(parseMarkdown((index ?? atom).body)).filter((u) => u.startsWith("/") || u.startsWith("#"));
+    for (const href of internal) {
+      if (href.startsWith("#")) fail(`links to "${href}": the text shows on more than one page, so write the whole path`);
+      for (const p of hrefProblems(href, null)) fail(p);
+    }
+  }
+}
+
 // A project's write-up is about that project and must say so: `project` is the one
 // field that ties a post to a project, and `writeup` only picks which post leads.
 for (const { slug, writeup } of PROJECTS) {
@@ -504,7 +573,9 @@ for (const e of errors) console.error(`ERROR ${e}`);
 
 console.log(
   `\n${posts.length} post(s)${WITH_DRAFTS ? ` + ${drafts.length} draft(s)` : ""} + lib/site.ts ` +
-    `${docPages ? `+ ${docPages} docs page(s) ` : ""}${methods.length ? `+ ${methods.length} method(s) ` : ""}checked against ${VOCAB.length} topics and ${PROJECTS.length} projects — ` +
+    `${docPages ? `+ ${docPages} docs page(s) ` : ""}${methods.length ? `+ ${methods.length} method(s) ` : ""}` +
+    `${things.indexes.length ? `+ ${things.indexes.length} thing(s) with ${things.atoms.length} atom(s) ` : ""}` +
+    `${draftThings.atoms.length ? `+ ${draftThings.atoms.length} draft atom(s) ` : ""}checked against ${VOCAB.length} topics and ${PROJECTS.length} projects — ` +
     `${errors.length} error(s), ${warnings.length} warning(s)`,
 );
 process.exit(errors.length > 0 ? 1 : 0);

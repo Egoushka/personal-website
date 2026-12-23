@@ -28,8 +28,8 @@ export default function Measured({ lang }: { lang: string }) {
 }
 
 /**
- * Downloads of the published package. Counted by NuGet, which is the point:
- * it is the only figure on this site that someone else keeps.
+ * Downloads of the published package, as a row under Proofs. Counted by NuGet:
+ * the only figure on this site that someone else keeps.
  */
 export function Downloads() {
   const status = useStatus();
@@ -37,10 +37,10 @@ export function Downloads() {
   if (!pkg?.downloads) return null;
 
   return (
-    <li className="rounded-xl border bg-card p-5">
-      <p className="text-sm text-muted-foreground">Downloads</p>
-      <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums">{pkg.downloads.toLocaleString("en-US")}</p>
-      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">nuget.org, read tonight — version {pkg.version}</p>
+    <li className="py-5 first:pt-0 last:pb-0">
+      <p className="font-mono text-2xl leading-8 font-[650] tracking-tight tabular-nums">{pkg.downloads.toLocaleString("en-US")}</p>
+      <p className="text-[0.9375rem] leading-6 text-muted-foreground">Downloads</p>
+      <p className="mt-2 text-sm leading-5 text-muted-foreground">nuget.org, read tonight, version {pkg.version}</p>
     </li>
   );
 }

@@ -168,16 +168,18 @@ scale; pages run to 80rem (docs 90rem), and running prose stops around 46rem.
 
 ## Pages
 
-`/` · `/writing/` · `/writing/[slug]/` · `/topics/[topic]/` · `/projects/` ·
+`/` · `/notes/` · `/writing/` · `/writing/[slug]/` · `/topics/[topic]/` · `/projects/` ·
 `/projects/[slug]/` · `/docs/` · `/projects/[slug]/docs/…` · `/about/` · `/cv/` ·
 `/skills/` · `/journey/` · feeds · the 404
 
-- **`/` (home)** — greeting and email, a proof row of things a stranger can check, the live instrument panel, then latest writing, running projects and topics.
+- **`/` (home)** — what I do in one line, then the bench: every thing in three lanes, one of them in hand with its question, its figure, what is still open and the way to its dossier. Then products, partner channels and topics. A figure here belongs to a thing or a product.
+- **`/projects/` ("Things")** — the same things as a filtered list, each led by the question it asks.
+- **`/notes/` (Field notes)** — every dated update, proof, decision and open question of every thing.
 - **`/writing/[slug]/`** — the page that matters most and has the most machinery: a contents list with the reader's position, numbered section permalinks, Copy on each code block, Shiki with separate light and dark themes, the project it is about, related post, lazy-loaded comments. Long-form reading is the primary job.
 - **`/topics/[topic]/`** — gathers posts, projects **and jobs** for one topic. `Job.topics[]` is what makes this more than a tag page: it can show that a technology was used in paid work, not just in a side project. Generated only for topics something actually references; below two items it is `noindex`.
 - **`/cv/`** — must print to exactly **one A4 page**. Verified by rendering, not by eye; see below.
 - **`/about/`** — absorbed `/now/`, `/uses/` and `/links/`; ends in "Working with me" (`#contact`).
-- **`/skills/`** is reached from About and the CV; **`/journey/`** from the footer. Neither is in the nav.
+- **`/skills/`** is reached from About and the CV, not from the nav.
 
 - **`/projects/[slug]/`** — what the project is and where to go first (docs, source,
   write-up), its readings as cards each naming a source, the full account, its docs
@@ -185,8 +187,9 @@ scale; pages run to 80rem (docs 90rem), and running prose stops around 46rem.
 - **`/docs/` and a project's docs** — a docs site: sections in a sidebar, the page, its
   contents beside it, and a badge saying which commit the copy is of (ADR 0006).
 
-The primary nav is **Writing · Projects · Docs · About · CV**, with search (⌘K / Ctrl+K)
-and the theme toggle beside it. The CV is in the nav because it is what a reader forwards.
+The primary nav is **Things · Field notes · Shop · Partner · Docs · About · Journey**, with
+search (⌘K / Ctrl+K) and the theme toggle beside it. Stories (`/writing/`) are in the footer
+and under Field notes.
 
 ---
 

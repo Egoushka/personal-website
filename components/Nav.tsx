@@ -9,15 +9,17 @@ import { cn } from "@/lib/utils";
  * a tablet up; on a phone it scrolls away, and the sections take a row of their
  * own under the wordmark rather than hiding behind a menu button.
  *
- * Writing, Projects, Shop, Partner, Docs, About, CV. The CV is here because it is what a
- * reader forwards. Skills is not: About and the CV both link to it.
+ * Things, Field notes, Shop, Partner, Docs, About, Journey. Stories (/writing/)
+ * are reached from Field notes and the footer, and no section is current on them:
+ * a page titled Stories under a lit "Field notes" named two places. Skills is
+ * not here: About and Journey both link to it.
  *
  * Search stays outside `<nav>`, so its result links never land inside the
  * navigation landmark.
  */
-const SECTIONS = [
-  { key: "writing", href: "/writing/", label: "Writing" },
-  { key: "projects", href: "/projects/", label: "Projects" },
+export const SECTIONS = [
+  { key: "projects", href: "/projects/", label: "Things" },
+  { key: "notes", href: "/notes/", label: "Field notes" },
   { key: "shop", href: "/shop/", label: "Shop" },
   { key: "partner", href: "/partner/", label: "Partner" },
   { key: "docs", href: "/docs/", label: "Docs" },
@@ -47,7 +49,7 @@ export default function Nav({ current, width = "default" }: { current?: Section;
 
         <nav
           aria-label="Primary"
-          className="order-3 -mx-2 flex w-[calc(100%+1rem)] items-center gap-0.5 overflow-x-auto pb-2 [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] md:order-2 md:mx-0 md:ml-4 md:w-auto md:overflow-visible md:pb-0 md:[mask-image:none]"
+          className="order-3 -mx-2 flex w-[calc(100%+1rem)] items-center gap-0.5 overflow-x-auto pb-2 [mask-image:linear-gradient(to_right,currentColor_calc(100%-2.5rem),transparent)] md:order-2 md:mx-0 md:ml-4 md:w-auto md:overflow-visible md:pb-0 md:[mask-image:none]"
         >
           {SECTIONS.map((s) => (
             <Link

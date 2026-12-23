@@ -212,12 +212,6 @@ export type Project = {
    * project and will never be a hub page.
    */
   tech: string[];
-  /**
-   * Where it has got to, when the project has declared stages. One line, and
-   * it must name what does NOT exist yet — that is the half a reader cannot
-   * check and the half that makes the rest believable.
-   */
-  phase?: string;
   /** One line. This is what the homepage and the index show. */
   summary: string;
   /**
@@ -310,7 +304,6 @@ export const projects: Project[] = [
     topics: ["dotnet"],
     readings: [
       { label: "Countries", value: "87", source: "one validator per country in the repo, each with its own test file", ref: "Egoushka/attest@ff0e530:Attest/Attest.csproj#L5" },
-      { label: "Defects fixed", value: "197", source: "counted against the upstream project; stated on the NuGet package page", ref: "Egoushka/attest@ff0e530:Attest/Attest.csproj#L5" },
       { label: "Published", value: "nuget.org/packages/Attest", source: "public package, Apache-2.0" },
     ],
   },
@@ -319,8 +312,6 @@ export const projects: Project[] = [
     writeup: "chargehand-blind-test",
     visibility: "public",
     tech: ["C#", ".NET 10", "ASP.NET Core", "MCP", "Claude Code", "OpenCode", "OpenTelemetry", "Langfuse", "xUnit", "Docker"],
-    phase:
-      "0.19.38, before 1.0. It runs from the CLI, over HTTP and over MCP, and the code preset edits a clone, runs the repository's tests in a sandbox and returns a branch. Driven sessions, one draft pull request each, run on my box; a shared profile keeps them off.",
     status: "running",
     name: "chargehand",
     lang: "C#", shape: "orchestrator",
@@ -359,7 +350,7 @@ export const projects: Project[] = [
     summary:
       "Makes seven and a half years of chat history searchable by an assistant, by refusing to index the 65% of it that says “ok”.",
     description:
-      "A personal event store that makes seven and a half years of chat history searchable by an assistant. I measured the archive first: 681,331 messages across 487 chats, of which 65% are under twenty characters. My previous setup embedded every one of them, so roughly 442,000 vectors stood for “ок”, “+1” and “да” — crowding out the 1.5% that carry an actual proposition. Chronicle groups events into segments using a time gap fitted per conversation, which turns 685,401 events into 51,044 segments and improves retrieval at the same time. It serves the result over MCP, so the assistant queries it directly — and the first version of that query path was 45× slower than it had to be, because a CTE hid the full-text index from the planner. It is scored against the obvious alternative, grep, on questions written from memory: the first run lost, 48.2% to 62.8%; the recall fixes brought it level at 63.5%; on 71 questions, with grep’s keywords held to the question’s own words, it found 71.1% against grep’s 54.2%, or 68.4% if grep may use the answer’s words; and once the segment size was measured instead of assumed, and the archive rebuilt at 15 events a segment rather than 30, it finds 75.4%.",
+      "A personal event store that makes seven and a half years of chat history searchable by an assistant. I measured the archive first: 681,331 messages across 487 chats, of which 65% are under twenty characters. My previous setup embedded every one of them, so roughly 442,000 vectors stood for “ок”, “+1” and “да” — crowding out the 1.5% that carry an actual proposition. Chronicle groups events into segments using a time gap fitted per conversation, which turns 685,401 events into 51,044 segments and improves retrieval at the same time. It serves the result over MCP, so the assistant queries it directly — and the first version of that query path was 45× slower than it had to be, because a CTE hid the full-text index from the planner. It is scored against the obvious alternative, grep, on questions written from memory: the first run lost, 48.2% to 62.8%; the recall fixes brought it level at 63.5%; on 71 questions, with grep’s keywords held to the question’s own words, it found 71.1% against grep’s 54.2%, or 68.4% if grep may use the answer’s words; and once the segment size was measured instead of assumed, and the archive rebuilt at 15 events a segment rather than 30, recall rose again.",
     cyrillic: { "ок": "ru", "да": "ru" },
     resumeLine:
       "Event store over a 681k-message archive. Aggregates events into segments before indexing — 13.4× fewer units, 75.4% against grep’s 54.2% on 71 of its owner’s questions — served over MCP.",
@@ -380,8 +371,6 @@ export const projects: Project[] = [
     side: true,
     visibility: "private",
     tech: ["Python", "FastAPI", "Postgres", "Hindsight", "LiteLLM", "Docker"],
-    phase:
-      "Parked on 2026-11-25. Hindsight now keeps only what I said, so there is no stale-claim queue to review. The containers are gone and the database is kept. Until then, apply was deliberately not scheduled and every scope shipped closed.",
     status: "paused",
     name: "Synapse",
     lang: "Python", shape: "control plane",
@@ -394,7 +383,6 @@ export const projects: Project[] = [
       "Memory control plane in Python over 5.4k agent-memory claims: nightly classification and grounding while it ran, five invariants enforced as database constraints, every model-judged change human-gated.",
     topics: ["python", "architecture", "retrieval", "postgres"],
     readings: [
-      { label: "Claims governed", value: "5,357", source: "first census of the live backend, 2026-09-22" },
       { label: "Ever marked wrong", value: "0, before this", source: "the backend’s own state column: valid=5,357" },
       { label: "Nightly model bill", value: "$0.237 → $0.092, projected, while it ran", source: "the whole nightly bill at its limits, not a measured night: a cheap classifier with a Claude Haiku second opinion; ADR 0004" },
       { label: "Applied automatically", value: "0", source: "every scope ships closed; findings wait as proposals" },
@@ -405,8 +393,6 @@ export const projects: Project[] = [
     side: true,
     visibility: "private",
     tech: ["Flutter", "Dart", "Drift", "SQLite"],
-    phase:
-      "The Android home-screen widget ships. Encrypted storage and multi-device sync are written on a branch and not merged. No product change since July 2026; I use it as a notebook.",
     name: "Baseline",
     status: "paused",
     lang: "Flutter", shape: "instrument",
@@ -431,8 +417,6 @@ export const projects: Project[] = [
     side: true,
     visibility: "public",
     tech: ["C#", ".NET", "Postgres", "TimescaleDB", "Dapper", "DbUp", "Serilog", "Grafana", "OAuth", "xUnit", "Testcontainers"],
-    phase:
-      "Stages 1, 2 and 4 of 8. Ingestion, three Grafana dashboards, the calendar and tag importers and an MCP server over the warehouse all run. Stage 3’s webhooks are skipped deliberately; the bedroom sensors, the chest strap and the glucose curve (5–8) do not exist.",
     status: "building",
     name: "Oura Platform",
     lang: "C#", shape: "health warehouse",
@@ -456,8 +440,6 @@ export const projects: Project[] = [
     side: true,
     visibility: "public",
     tech: ["TypeScript", "MCP Apps", "Express", "Vite", "Postgres"],
-    phase:
-      "One tool and one chart. It runs on the box beside the warehouse, reachable only over the tailnet, with no login of its own.",
     status: "running",
     name: "Oura MCP App",
     lang: "TypeScript", shape: "MCP app",
@@ -493,7 +475,7 @@ export const projects: Project[] = [
       "Single-box homelab defined entirely in git: Compose stacks per service, SOPS+age encrypted secrets, Traefik edge, rebuildable from the repository.",
     topics: ["self-hosting", "infrastructure", "docker", "sops"],
     readings: [
-      { label: "Host", value: "one OVH RISE-3 in Warsaw, 24 cores, 64 GB", source: "homelab bootstrap/hosts/nickel.vars and the node exporter; it replaced a Hetzner VPS" },
+      { label: "Host", value: "one OVH RISE-3, 24 cores, 64 GB", source: "homelab bootstrap/hosts/nickel.vars and the node exporter; it replaced a Hetzner VPS" },
       { label: "Secrets", value: "encrypted in git", source: "*.enc committed, plaintext gitignored — checkable in the tree" },
       { label: "Stacks", value: "91, one directory each", source: "the README count, generated from the stacks/ tree so it cannot drift" },
     ],
@@ -503,8 +485,6 @@ export const projects: Project[] = [
     side: true,
     visibility: "private",
     tech: ["Python", "nautilus_trader", "ccxt", "polars", "DuckDB", "Parquet"],
-    phase:
-      "Archived on 2026-09-23. Eight hypotheses registered and none survived: the cross-asset book passed its in-sample gate, failed its pre-registered criterion, and added −0.021 Sharpe over holding its components. Forward paper trading ran one session before it was stopped; no live order was ever sent. The hourly collector still runs.",
     status: "paused",
     name: "Trader",
     lang: "Python", shape: "backtesting",
@@ -592,8 +572,6 @@ export const projects: Project[] = [
     side: true,
     visibility: "public",
     tech: ["C#", ".NET 10", "ASP.NET Core", "MCP", "x402", "USDC", "xUnit"],
-    phase:
-      "Runs end to end against a mock facilitator. No real payment has settled and there has been no mainnet run; only a fixed price per call exists. Not on NuGet yet; the package id is Egoushka.X402.Mcp.",
     status: "building",
     name: "x402-mcp-dotnet",
     lang: "C#", shape: "MCP library",
@@ -614,8 +592,6 @@ export const projects: Project[] = [
     slug: "implock",
     visibility: "public",
     tech: ["C#", ".NET 10", "Roslyn source generator", "xUnit"],
-    phase:
-      "Works from a clean clone. Not on NuGet yet, and the sample lock came from a scripted stand-in, not a real model, so how often a real model's body differs from a hand-written one is not measured.",
     status: "running",
     name: "implock",
     lang: "C#", shape: "source generator",
@@ -636,8 +612,6 @@ export const projects: Project[] = [
     side: true,
     visibility: "public",
     tech: ["C#", ".NET 10", "ASP.NET Core", "MCP", "SQLite", "xUnit"],
-    phase:
-      "Archived on 2026-11-01 and folded into chargehand. Created 2026-10-02 and archived 2026-11-01, it never showed that a learned prompt beat a fixed one; the labels needed to promote a winner never arrived. The two fixed briefs live on as static text.",
     status: "paused",
     name: "whetstone",
     lang: "C#", shape: "prompt enhancer",
@@ -658,8 +632,6 @@ export const projects: Project[] = [
     side: true,
     visibility: "private",
     tech: ["C#", ".NET 10", "ASP.NET Core", "MCP", "PostgreSQL", "Dapper", "Loki", "ntfy", "Testcontainers", "xUnit", "Docker", "GitHub Actions"],
-    phase:
-      "v0.1.5, running on my homelab since 2026-11-01. It has run against the real router, NetFlow and Wakapi output, and early checks found and fixed misses; the week of spot checks is not signed off. Away-from-home context does not exist, so leaving the house at night with the phone reads as dozing off.",
     status: "building",
     name: "senses",
     lang: "C#", shape: "perception layer",
@@ -685,8 +657,6 @@ export const projects: Project[] = [
     side: true,
     visibility: "private",
     tech: ["TypeScript", "Node.js 26", "AG-UI", "MCP", "Biome", "node:test", "Docker", "GitHub Actions"],
-    phase:
-      "0.8.0-rc.11, last release 2026-11-01. I stopped using it on 2026-11-25 and retired its stacks the next day; kiwi took its place and is porting the audit log and rules. Corrections became rules and a request could become a brief for a draft pull request, but no real dev run happened and the month-6 blind test will not run here. Exporting rules to my other agents, Telegram and anything proactive do not exist; approvals exist only as a tap in the web app.",
     status: "paused",
     name: "JARVIS",
     lang: "TypeScript", shape: "assistant",
@@ -713,8 +683,6 @@ export const projects: Project[] = [
     side: true,
     visibility: "private",
     tech: ["C#", ".NET 10", "ASP.NET Core", "Razor Pages", "htmx", "SQLite", "JSON Schema", "chargehand", "GitHub API", "Docker", "xUnit"],
-    phase:
-      "Phase 5 of 5, channels, in progress; the phase 3 and 4 exits are recorded as met. It has drafted and published my GitHub README and website posts through the review queue, and runs on my homelab, tailnet only. Website posts and signal collectors are built, LinkedIn is assisted only, and no channel post has gone out yet.",
     status: "building",
     name: "Plainsight",
     lang: "C#", shape: "content engine",
@@ -740,8 +708,6 @@ export const projects: Project[] = [
     writeup: "nytka-what-it-is",
     visibility: "public",
     tech: ["C#", ".NET 10", "ASP.NET Core", "Postgres", "Dapper", "DbUp", "ONNX Runtime", "Silero VAD", "MCP", "Docker", "Kotlin", "xUnit", "Testcontainers"],
-    phase:
-      "Server 0.36 and app 0.26, before 1.0. Capture, transcription, summaries, search, webhooks and MCP run. The week of wear with the Omi app uninstalled has not been verified, there are no live transcripts, and the app installs from a GitHub APK or Obtainium, not from F-Droid.",
     status: "building",
     name: "Nytka",
     lang: "C#", shape: "audio warehouse",
@@ -765,8 +731,6 @@ export const projects: Project[] = [
     slug: "periscope",
     visibility: "public",
     tech: ["Rust", "Axum", "MCP", "Angular", "TypeScript", "Docker", "CDP", "WebDriver BiDi"],
-    phase:
-      "Version 0.1.0. Some behaviour is covered only by tests against fake endpoints, and the guide marks those places as not verified. It publishes no port, has no hosted service, and cannot filter private networks for UDP without host firewall rules.",
     status: "building",
     name: "periscope",
     lang: "Rust", shape: "shared browser",
@@ -786,8 +750,6 @@ export const projects: Project[] = [
     slug: "handdesk",
     visibility: "public",
     tech: ["Swift", "ScreenCaptureKit", "H.264", "TypeScript", "WebXR", "Vite", "WebSocket"],
-    phase:
-      "Version 0.4.0. macOS 14 or newer only. Mac audio, clipboard sync, Mac notifications in space and dictation are not built, the build is not signed or notarized by Apple, and the gesture thresholds are starting values that have not been tuned on a headset.",
     status: "running",
     name: "handdesk",
     lang: "Swift", shape: "Mac desktop in a headset",
@@ -807,8 +769,6 @@ export const projects: Project[] = [
     slug: "tin",
     visibility: "public",
     tech: ["Rust", "Kotlin", "MCP", "Android AppFunctions", "macOS App Intents", "Shizuku", "TOML"],
-    phase:
-      "Active. It has no TLS (the approvals server URL is http, meant for a private network), does not serve other users or work profiles, does not run on iOS, and does not pass App Intent parameters on the Mac yet.",
     status: "running",
     name: "tin",
     lang: "Rust", shape: "MCP server",
@@ -829,8 +789,6 @@ export const projects: Project[] = [
     slug: "agent-checks",
     visibility: "public",
     tech: ["Python", "ast-grep", "ruff", "typos", "shellcheck", "lefthook", "GitHub Actions", "Claude Code hooks"],
-    phase:
-      "Version 0.1.6. It is not on PyPI or the GitHub Marketplace yet and installs from a git tag. The change-record format is a draft (v0.1).",
     status: "running",
     name: "agent-checks",
     lang: "Python", shape: "diff checker",
@@ -850,8 +808,6 @@ export const projects: Project[] = [
     slug: "warp-swiftbar",
     visibility: "public",
     tech: ["Bash", "SwiftBar", "warp-cli", "jq", "launchctl"],
-    phase:
-      "Version 0.1.0, one script with no release artifacts. I could not run it against a live WARP client while its docs were written, so menu behaviour comes from reading the script and from two offline test scripts. macOS only.",
     status: "running",
     name: "warp-swiftbar",
     lang: "Bash", shape: "menu-bar plugin",
@@ -872,8 +828,6 @@ export const projects: Project[] = [
     slug: "brickyard",
     visibility: "public",
     tech: ["Rust", "tree-sitter", "SQLite", "BLAKE3", "MCP", "clap", "rayon"],
-    phase:
-      "Version 0.1.0, built from source; there is no binary release. It knows definitions, not types or references, and it matches by words, not embeddings.",
     status: "building",
     name: "brickyard",
     lang: "Rust", shape: "code index",
@@ -904,8 +858,6 @@ export const projects: Project[] = [
       { name: "Switchknife.Testing.Postgres", href: "https://www.nuget.org/packages/Switchknife.Testing.Postgres" },
     ],
     tech: ["C#", ".NET 10", "Native AOT", "PostgreSQL", "SQLite", "Testcontainers", "NuGet"],
-    phase:
-      "Versions are 0.x, so an API may change between minor versions. 8 of the 12 packages are on nuget.org; Journal.Postgres, Knowledge, Pace and SafeFetch are built from a clone.",
     status: "building",
     name: "Switchknife",
     lang: "C#", shape: "library family",
@@ -925,8 +877,6 @@ export const projects: Project[] = [
     slug: "claude-mods",
     visibility: "public",
     tech: ["TypeScript", "Claude Code plugins", "Claude Code hooks", "MCP"],
-    phase:
-      "Mod versions run from 0.1.0 to 0.1.4. Not every mod has been looked at on screen in every surface: the redline, runstrip and switchboard READMEs say the Desktop app has not been checked. guardrails is a seatbelt against mistakes, not a security boundary.",
     status: "running",
     name: "claude-mods",
     lang: "TypeScript", shape: "plugin marketplace",
@@ -946,8 +896,6 @@ export const projects: Project[] = [
     slug: "levelset",
     visibility: "public",
     tech: [".NET 10", "ASP.NET Core", "Headless Chrome", "GitHub Action"],
-    phase:
-      "No release is tagged in the repository yet. The WebMCP checks are all marked draft in the score because WebMCP itself is a draft. Only hosted scanning of private sites is paid; the web check, every catalog check and the GitHub Action are free.",
     status: "building",
     name: "Levelset",
     lang: "C#", shape: "web service, CLI and GitHub Action",
@@ -966,8 +914,6 @@ export const projects: Project[] = [
     slug: "ghgate",
     visibility: "public",
     tech: ["Go", "Docker"],
-    phase:
-      "The README calls this version v0 and tags v0.1.0 and v0.1.1. The Go tests run against a fake upstream; the live check, scripts/e2e.sh, needs a real token. The admin listener has no authentication, so it belongs on a private network. There is no disk cache, no per-client budget, no webhook-fed state and no dashboard.",
     status: "running",
     name: "ghgate",
     lang: "Go", shape: "forward proxy",
@@ -986,8 +932,6 @@ export const projects: Project[] = [
     slug: "recipes",
     visibility: "public",
     tech: [".NET 10", "ASP.NET Core", "SQLite", "MCP", "Docker"],
-    phase:
-      "The README marks it Active and the repository has the tag v0.1.0. It serves one owner behind one bearer token. There is no recipe import from a link, no photos or voice, and no cook log with ratings; meaning search needs an embedding endpoint you provide, and without one it answers by text and says so.",
     status: "running",
     name: "recipes",
     lang: "C#", shape: "service with an MCP endpoint",
@@ -1005,8 +949,6 @@ export const projects: Project[] = [
     slug: "handrail",
     visibility: "public",
     tech: ["C#", "ASP.NET Core", "Roslyn source generator", "WebMCP"],
-    phase:
-      "The README marks it Parked: it works, and it is not under active change. The current version is 0.1.0-preview.1 and the packages are not published to nuget.org. WebMCP is a draft web standard with early browser support, so expect changes. Not built yet: Blazor components, minimal-API registration, an MCP bridge, a testing package and a paid-tool attribute.",
     status: "paused",
     name: "Handrail",
     lang: "C#", shape: "library",
@@ -1025,8 +967,6 @@ export const projects: Project[] = [
     slug: "subgate",
     visibility: "public",
     tech: [".NET 10", "ASP.NET Core", "SQLite", "Docker"],
-    phase:
-      "The README still says design, code starting, and that nothing is released; the guide says release 0.1.0 is published as a container image and runs in observe mode, where it always answers allow and a would field shows what enforce mode would have said. Enforce mode is planned for v0.2. It is independent software, not affiliated with or endorsed by Anthropic, and it serves one owner.",
     status: "building",
     name: "subgate",
     lang: "C#", shape: "self-hosted server",
@@ -1045,8 +985,6 @@ export const projects: Project[] = [
     side: true,
     visibility: "private",
     tech: ["Python", "FastAPI", "python-stdnum", "Docker"],
-    phase:
-      "v0, parked since 2026-09. The address joining works, and the code recognises 15 identifier types for the Slavic-language states; names are untouched, and the better model measured for them will not load in the upstream image. The upstream, PasteGuard, is being replaced by my own guard in the gateway.",
     status: "paused",
     name: "Oberih",
     lang: "Python", shape: "detector",

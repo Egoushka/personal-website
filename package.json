@@ -11,6 +11,7 @@
     "evidence": "node scripts/evidence.mjs",
     "readings": "node scripts/readings.mjs",
     "new": "node scripts/new-post.mjs",
+    "atom": "node scripts/new-atom.mjs",
     "newsletter": "node scripts/newsletter.mjs",
     "changelog": "node --import tsx scripts/changelog.mjs",
     "docs:pull": "node scripts/docs.mjs pull",

@@ -11,6 +11,7 @@ import { formatSpan } from "@/lib/dates";
 import { getPostsByTopic } from "@/lib/posts";
 import { TOPICS, isTopic, topicName } from "@/lib/topics";
 import { getTopicUsage } from "@/lib/readings";
+import { getThing } from "@/lib/things";
 
 type Params = { topic: string };
 
@@ -92,7 +93,7 @@ export default async function TopicPage({ params }: { params: Promise<Params> })
 
       {posts.length > 0 && (
         <section className="border-t py-10" aria-labelledby="topic-writing">
-          <h2 id="topic-writing" className="text-2xl font-semibold tracking-tight">Writing</h2>
+          <h2 id="topic-writing" className="text-2xl font-semibold tracking-tight">Stories</h2>
           <PostList posts={posts} className="mt-6" />
         </section>
       )}
@@ -110,6 +111,7 @@ export default async function TopicPage({ params }: { params: Promise<Params> })
                   lang: p.lang,
                   shape: p.shape,
                   status: p.status,
+                  question: getThing(p.slug)?.question ?? p.summary,
                   summary: p.summary,
                   repo: p.visibility === "public" && p.href ? p.href : undefined,
                 }}

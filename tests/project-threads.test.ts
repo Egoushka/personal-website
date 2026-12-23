@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { THREADS, PROJECT_THREAD, threadOf, threadBySlug, threadHref, projectsInThread, siblingsOf } from "../lib/project-threads";
-import { SELECTED_WORK } from "../lib/editorial";
 import { projects } from "../lib/site";
+import { getBench } from "../lib/things";
 
 test("threads: every project belongs to exactly one known thread", () => {
   const known = new Set(THREADS.map((t) => t.slug));
@@ -37,16 +37,18 @@ test("threads: each thread has a static page path and slug lookup", () => {
   assert.equal(threadBySlug("not-a-thread"), undefined);
 });
 
-test("editorial: selected work names real projects, two from each thread, with a note on each", () => {
-  const slugs = new Set(projects.map((p) => p.slug));
-  const picked = SELECTED_WORK.map((x) => x.slug);
-  assert.equal(new Set(picked).size, picked.length, "no duplicate picks");
-  for (const { slug, note } of SELECTED_WORK) {
-    assert.ok(slugs.has(slug), `${slug} is not a project`);
-    assert.ok(note.trim().length > 30, `${slug} needs a real note`);
+test("bench: a lane per thread, in the threads' order, with every project once and three in front", () => {
+  const bench = getBench();
+  assert.deepEqual(bench.map((l) => l.thread.slug), THREADS.map((t) => t.slug));
+  for (const { thread, front, shelf } of bench) {
+    assert.equal(front.length, 3, thread.name);
+    for (const t of [...front, ...shelf]) {
+      assert.equal(t.kind, "project", "a method is not on the bench");
+      assert.equal(PROJECT_THREAD[t.slug], thread.slug);
+    }
   }
-  for (const thread of THREADS) {
-    const count = SELECTED_WORK.filter((x) => PROJECT_THREAD[x.slug] === thread.slug).length;
-    assert.equal(count, 2, `${thread.name} should have two selected projects`);
-  }
+  assert.deepEqual(
+    bench.flatMap((l) => [...l.front, ...l.shelf].map((t) => t.slug)).sort(),
+    projects.map((p) => p.slug).sort(),
+  );
 });

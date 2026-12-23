@@ -50,11 +50,17 @@ paths:
   and `/methods/<slug>/`. `projects` (two or more) is what a project page's "Methods it
   follows" reads, and `posts` what a post's line under it reads: never copy either into
   `lib/site.ts`. Not in the feeds; in the sitemap and search. The rules are in the validator.
+- **Atoms**: `content/things/<thing>/<slug>.md`, an update, proof, decision or question on
+  a project or a method ([ADR 0015](docs/adr/0015-things-and-atoms.md)). The rules are
+  [lib/atoms.mjs](lib/atoms.mjs), read by the validator and `lib/things.ts`; the contract
+  is in docs/writing/README.md. `npm run atom` writes a draft. They render on the
+  thing's dossier and on `/notes/`; an atom's anchor is `#<type>-<slug>`, and `npm run check`
+  (`scripts/thing-checks.mjs`) fails when one is missing, repeated or a proof has no source.
 - **Topics**: [lib/topics.ts](lib/topics.ts) is the one closed vocabulary for posts,
   projects and jobs; keep its `export const TOPICS = {` / `} as const satisfies` markers
   (the validator slices between them). A hub with < 2 items is `noindex` and out of the
   sitemap (`app/sitemap.ts` and `app/topics/[topic]/page.tsx` both hold the threshold);
-  `/notes/` follows the same rule (`app/notes/page.tsx`).
+  `/notes/` (Field notes) lists every atom and is always indexed.
 ## Publishing
 
 Posts follow [docs/writing/README.md](docs/writing/README.md): a `kind` (finding,

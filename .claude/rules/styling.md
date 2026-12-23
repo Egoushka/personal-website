@@ -20,6 +20,9 @@ paths:
   CSS. `cn()` (lib/utils.ts) merges classes in server components only: **no `cn()`,
   `cva` or `*Variants` in a client component**, or tailwind-merge ships to every page
   (`components/ui/toggle.ts` and `StatusBadge` are plain strings for that reason).
+- **A state is `StatusBadge`** (shape and word in a 26 px chip) everywhere but the bench,
+  which prints the bare `Glyph` and word. A figure in a proof goes through `figureParts()`
+  ([Readouts.tsx](components/bench/Readouts.tsx)), never a rule on the value's length.
 - **Tokens** are CSS variables in `app/globals.css`, mapped by `@theme inline`:
   `background`, `foreground`, `card`, `muted`/`muted-foreground`, `accent` (a hover
   surface, not a colour), `border` (decorative), `input` (every control edge, ≥ 3:1),
@@ -30,6 +33,7 @@ paths:
 - **Component CSS** stays in globals.css only for what utilities would do worse:
   `.markdown` (posts and docs, over `@tailwindcss/typography`), code blocks and Shiki,
   tables, `.toc`, the docs and post grids, search results, the mission-control panels (`.pn`, `.kpi`, `.key`, `.chip`, `.prow`), the
+  bench on home (`.bench`, `.lane`, `.lane-front`, `.lane-shelf`, `.thing`, `.pick`, `.piece`, `.piece-front`, `.piece-shelf`, `.hand`, `.hand-plate`, `.hand-rack`, `.hand-reads`, `.read-fig`, `.hand-log`, `.figure-marks`, `.fm-*`), the
   skills board, the journey chart, the figures in a post (`.fig`, series colours are the
   status tokens in order, plus a marker shape per series), and the CV print sheet. The typography plugin's rules
   land in a later cascade layer than `components`, so the markdown, code and table
@@ -40,8 +44,9 @@ paths:
 - **A `{" "}` between the items of a flex line of facts**: flex ignores it, but search
   excerpts and screen readers otherwise read "28 July 2026838 words".
 - **Faces** via `next/font/google` ([layout.tsx](app/layout.tsx)): Inter (`font-sans`,
-  `--font-inter`) and Bricolage Grotesque (`font-display`, page titles only, never
-  below ~26px); `font-mono` is the system monospace. Never `<link>` fonts.googleapis.com.
+  `--font-inter`), Bricolage Grotesque (`font-display`, page titles only, never
+  below ~26px) and JetBrains Mono (`font-mono`, figures, paths, hashes and code).
+  Never `<link>` fonts.googleapis.com.
 - **Icons**: interface icons are `components/ui/icons.tsx` (Lucide paths, server-rendered;
   lucide-react would make each one a client component), brand marks are `lib/icons.ts`.
 - **Accessibility**: visible `:focus-visible` (2px `ring`); one `<main id="main">`, no
@@ -49,7 +54,9 @@ paths:
   `prefers-reduced-motion` escapes; animate SVG `<g>` with `translate`, never `transform`.
 - **Hooks the gates read**: `site-header`, `toc`, `figure.code`, `copy-btn`,
   `search-trigger`, `theme-toggle`, `filter-chip`, `sort-btn`, `jr-bar`, and for figures
-  `figure[data-fig]`, `fig-plot`, `fig-mark`, `fig-key`, `fig-tip`. Keep them.
+  `figure[data-fig]`, `fig-plot`, `fig-mark`, `fig-key`, `fig-tip`, and for the bench `pick`
+  with `id="pick-<slug>"`, `piece`, `hand` with `aria-labelledby="hand-<slug>"` and
+  `data-live`. Keep them. `.pick` is clipped, never `display: none`: it is the control.
 - **Rendered twice**: the docs sidebar and every "On this page" list exist as a rail for
   wide screens and a `<details>` for narrow ones, one displayed at a time — forcing a
   closed `<details>` open works in one engine and not the next.

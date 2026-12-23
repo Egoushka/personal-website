@@ -9,12 +9,12 @@ import type { CyrillicLang } from "@/lib/lang";
 import type { PostKind } from "@/lib/posts";
 
 /**
- * The writing index, with the vocabulary and the projects as a filter over it.
+ * The index of stories, with the vocabulary and the projects as a filter over it.
  *
  * Every post is server-rendered into the static HTML, so the page is a complete
  * list before any JavaScript runs — the filter only ever *removes* rows, and the
  * sort only ever reorders ones already present. With JS off the controls are
- * hidden by CSS and you get every post, newest first, grouped by month.
+ * hidden by CSS and you get every post, newest first.
  *
  * Topics and projects are multi-select and union, not intersection: picking
  * Python and Chronicle shows everything about either. Intersection reads like a
@@ -42,16 +42,19 @@ export type PostRow = {
   topics: string[];
   /** The project the post is about, when it is about one: its page lists the post too. */
   project?: { slug: string; name: string };
+  /** Where the project stands in the order of the lanes; a post about none comes last. */
+  place: number;
 };
 
 /** A chip's key. Topic and project slugs are separate vocabularies and may one day meet. */
 const topicKey = (slug: string) => `topic:${slug}`;
 const projectKey = (slug: string) => `project:${slug}`;
 
-type Sort = "newest" | "oldest" | "longest";
+type Sort = "thing" | "newest" | "oldest" | "longest";
 
 const SORTS: { key: Sort; label: string }[] = [
   { key: "newest", label: "Newest" },
+  { key: "thing", label: "By thing" },
   { key: "oldest", label: "Oldest" },
   { key: "longest", label: "Longest" },
 ];
@@ -83,19 +86,22 @@ export default function PostFilter({
       ? (a, b) => b.wordCount - a.wordCount || bySlug(a, b)
       : sort === "oldest"
         ? (a, b) => a.date.localeCompare(b.date) || bySlug(a, b)
-        : (a, b) => b.date.localeCompare(a.date) || bySlug(a, b),
+        : sort === "newest"
+          ? (a, b) => b.date.localeCompare(a.date) || bySlug(a, b)
+          : (a, b) => a.place - b.place || b.date.localeCompare(a.date) || bySlug(a, b),
   );
 
   // A running head only where it means something. Sorted by length, a month is
   // not a fact about the group — it is noise beside a list that is no longer in
   // date order at all.
+  const headOf = (p: PostRow) => (sort === "thing" ? (p.project?.name ?? "Other stories") : p.month);
   const groups =
     sort === "longest"
       ? [{ head: "Longest first", rows: ordered }]
       : ordered.reduce<{ head: string; rows: PostRow[] }[]>((acc, p) => {
           const last = acc[acc.length - 1];
-          if (last && last.head === p.month) last.rows.push(p);
-          else acc.push({ head: p.month, rows: [p] });
+          if (last && last.head === headOf(p)) last.rows.push(p);
+          else acc.push({ head: headOf(p), rows: [p] });
           return acc;
         }, []);
 
@@ -122,7 +128,7 @@ export default function PostFilter({
                 data-umami-event-on={active.includes(topicKey(t.slug)) ? "off" : "on"}
                 onClick={() => toggle(topicKey(t.slug))}
               >
-                {t.name} <span className={chipCount}>{t.count}<span className="visually-hidden"> posts</span></span>
+                {t.name} <span className={chipCount}>{t.count}<span className="visually-hidden"> stories</span></span>
               </button>
             </li>
           ))}
@@ -130,7 +136,7 @@ export default function PostFilter({
 
         {projects.length > 0 && (
           <div className="filter-row flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-sm text-muted-foreground" id="filter-projects">Project</span>
+            <span className="mr-1 text-sm text-muted-foreground" id="filter-projects">Thing</span>
             <ul className="filter-bar flex flex-wrap gap-2" aria-labelledby="filter-projects">
               {projects.map((p) => (
                 <li key={p.slug}>
@@ -143,7 +149,7 @@ export default function PostFilter({
                     data-umami-event-on={active.includes(projectKey(p.slug)) ? "off" : "on"}
                     onClick={() => toggle(projectKey(p.slug))}
                   >
-                    {p.name} <span className={chipCount}>{p.count}<span className="visually-hidden"> posts</span></span>
+                    {p.name} <span className={chipCount}>{p.count}<span className="visually-hidden"> stories</span></span>
                   </button>
                 </li>
               ))}
@@ -153,7 +159,7 @@ export default function PostFilter({
 
         <div className="sort-bar flex flex-wrap items-center gap-2">
           <span className="mr-1 text-sm text-muted-foreground">Order</span>
-          <div role="group" aria-label="Sort posts" className={segment}>
+          <div role="group" aria-label="Sort stories" className={segment}>
             {SORTS.map((s) => (
               <button
                 key={s.key}
@@ -171,7 +177,7 @@ export default function PostFilter({
           {/* Announces the count after a change; the page figures already show it. */}
           <span className="sort-count visually-hidden" aria-live="polite">
             {ordered.length === posts.length
-              ? `${posts.length} ${posts.length === 1 ? "post" : "posts"}`
+              ? `${posts.length} ${posts.length === 1 ? "story" : "stories"}`
               : `${ordered.length} of ${posts.length}`}
           </span>
         </div>
@@ -196,13 +202,14 @@ export default function PostFilter({
                     <Lang text={p.title} lang={p.cyrillic} />
                   </Link>
                 </h3>
-                <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted-foreground">{p.description}</p>
+                <p className="mt-1 text-note text-muted-foreground">{p.description}</p>
                 <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                   <KindLabel kind={p.kind} />{" "}
                   <span>{p.dateLabel}</span>{" "}
                   <span>{p.readingTime} min read</span>{" "}
                   <span>{p.wordCount.toLocaleString("en-GB")} words</span>
-                  {p.project && (
+                  {/* Under the thing's own heading the chip would repeat it. */}
+                  {p.project && sort !== "thing" && (
                     <>
                       {" "}
                       <Link

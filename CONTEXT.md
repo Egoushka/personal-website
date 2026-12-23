@@ -23,8 +23,50 @@ The Site and the Products around it, taken together. Lifted by ADR 0011: it is a
 ### Content
 
 **Post**:
-A piece of published writing with a date. The unit the Site is judged by.
+A piece of published writing with a date, in `content/posts/`. Beside a Thing it is
+that Thing's Story: the same file under the name a reader sees.
 _Avoid_: article, blog entry, entry
+
+**Story**:
+A Post seen from the Thing it is about. It has a thesis an Atom cannot hold.
+_Avoid_: write-up (that is the one Story that leads a Project), case study
+
+**Thing**:
+A Project or a Method: what Atoms and Stories attach to. The two share one slug
+namespace.
+_Avoid_: item, entity
+
+**Atom**:
+One small dated piece attached to a Thing: an Update, a Proof, a Decision or an Open
+question. It has an anchor on its Thing's page and no title or page of its own.
+_Avoid_: note, card, snippet
+
+**Update**:
+An Atom that says something happened, in a few lines.
+_Avoid_: status, changelog entry
+
+**Proof**:
+One figure, where it came from, what it means and where it stops. A Reading shows
+beside the dated Proofs, with its source and no date.
+_Avoid_: metric, stat
+
+**Decision**:
+A choice, what lost to it, and what it costs. Standing until another Decision
+reverses it.
+_Avoid_: ADR (that is the record in a repository)
+
+**Open question**:
+Something unknown, with what would settle it. An answered one stays, linked to the
+Proof or Decision that answered it.
+_Avoid_: TODO, roadmap item
+
+**Field notes**:
+Every Atom of every Thing, listed in one place: `/notes/`.
+_Avoid_: feed, stream
+
+**Bench**:
+Every Project on the home page, in one lane per Thread, with one in hand. Three per lane are in front, picked with `bench: true`.
+_Avoid_: featured, selected work
 
 **Draft**:
 Writing that is not a Post. It is in the repository and it is not on the Site.
@@ -32,12 +74,12 @@ Promoting a Draft to a Post is a deliberate, reviewed act, never an automatic on
 _Avoid_: unpublished post, WIP
 
 **Project**:
-The Site's description of something built — a Product, or a piece of work with no
+A Thing. The Site's description of something built — a Product, or a piece of work with no
 users. A Project is a page about a thing; the thing itself is elsewhere.
 _Avoid_: work, portfolio item
 
 **Method**:
-A rule for how the owner works that two or more Projects follow the same way, with
+A Thing. A rule for how the owner works that two or more Projects follow the same way, with
 where it came from, what it costs and when he breaks it. Reviewed, never dated.
 _Avoid_: principle, value, best practice, manifesto
 

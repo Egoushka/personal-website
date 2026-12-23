@@ -8,6 +8,7 @@ import PostList from "@/components/PostList";
 import { THREADS, projectsInThread, threadBySlug, threadHref } from "@/lib/project-threads";
 import { getAllPosts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/metadata";
+import { getThing } from "@/lib/things";
 
 type Params = { slug: string };
 
@@ -52,7 +53,7 @@ export default async function ThreadPage({ params }: { params: Promise<Params> }
             {posts.length > 0 && (
               <span>{posts.length} {posts.length === 1 ? "post" : "posts"}</span>
             )}
-            <span><Link className="link" href="/projects/">All projects</Link></span>
+            <span><Link className="link" href="/projects/">All things</Link></span>
           </>
         }
         lede={thread.blurb}
@@ -70,6 +71,7 @@ export default async function ThreadPage({ params }: { params: Promise<Params> }
                 lang: p.lang,
                 shape: p.shape,
                 status: p.status,
+                question: getThing(p.slug)?.question ?? p.summary,
                 summary: p.summary,
                 repo: p.visibility === "public" && p.href ? p.href : undefined,
               }}

@@ -89,3 +89,14 @@ test("copy: no banned phrase appears in site copy", () => {
   }
   assert.deepEqual(failures, [], `banned phrases in site copy:\n${failures.join("\n")}`);
 });
+
+test("copy: no banned phrase appears in a thing or an atom", () => {
+  const phrases = bannedPhrases();
+  const root = path.join(process.cwd(), "content", "things");
+  const failures = fs
+    .readdirSync(root, { recursive: true, encoding: "utf8" })
+    .filter((f) => f.endsWith(".md"))
+    .sort()
+    .flatMap((f) => findBanned(fs.readFileSync(path.join(root, f), "utf8"), phrases).map((hit) => `${f}: "${hit.phrase}" — ${hit.context}`));
+  assert.deepEqual(failures, [], `banned phrases in things:\n${failures.join("\n")}`);
+});

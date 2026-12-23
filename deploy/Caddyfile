@@ -165,7 +165,7 @@
 
 	# ── Markdown for agents ───────────────────────────────────────────────────
 	# Every docs page and post has a Markdown file beside it (scripts/agent-files.mjs):
-	# /projects/x/docs/quickstart.md, /writing/foo.md. A request for the HTML URL
+	# /projects/x/docs/quickstart.md, /projects/x.md, /writing/foo.md. A request for the HTML URL
 	# that asks for `Accept: text/markdown` gets the same file, without a redirect.
 	# Such a response is never cached: a cache keyed on the URL would otherwise hand
 	# Markdown to the next browser that asks for the page.
@@ -177,7 +177,7 @@
 	header @mdfile Cache-Control "public, max-age=0, s-maxage=600, stale-while-revalidate=86400"
 	@mdcanonical path_regexp mdcanonical ^/(projects/[^/]+/docs)/index\.md$
 	header @mdcanonical Link `<{scheme}://{host}/{re.mdcanonical.1}/>; rel="canonical"`
-	@mdcanonical2 path_regexp mdcanonical2 ^/((?:projects/[^/]+/docs|writing)/[^/]+)\.md$
+	@mdcanonical2 path_regexp mdcanonical2 ^/((?:projects/[^/]+/docs|projects|writing)/[^/]+)\.md$
 	header @mdcanonical2 Link `<{scheme}://{host}/{re.mdcanonical2.1}/>; rel="canonical"`
 
 	@mddocsroot {
@@ -193,10 +193,25 @@
 	}
 	@mdpage {
 		header Accept *text/markdown*
-		path_regexp mdpage ^/((?:projects/[^/]+/docs|writing)/[^/]+)/?$
+		path_regexp mdpage ^/(projects/[^/]+/docs/[^/]+)/?$
 	}
 	handle @mdpage {
 		rewrite * /{re.mdpage.1}.md
+		header Content-Type "text/markdown; charset=utf-8"
+		header Cache-Control "private, no-store"
+		header Vary Accept
+		file_server
+	}
+	# A private project has a dossier and no Markdown file, so this one asks for the
+	# file first and leaves the page to answer when there is none. The file is named
+	# by path segment: a regexp capture may not be set yet when `file` runs.
+	@mdentry {
+		header Accept *text/markdown*
+		path_regexp ^/(?:projects|writing)/[^/]+/?$
+		file /{http.request.uri.path.0}/{http.request.uri.path.1}.md
+	}
+	handle @mdentry {
+		rewrite * /{http.request.uri.path.0}/{http.request.uri.path.1}.md
 		header Content-Type "text/markdown; charset=utf-8"
 		header Cache-Control "private, no-store"
 		header Vary Accept
@@ -247,6 +262,27 @@
 	# One shipped feed replaced /now/, the changelog index and /lab/.
 	handle /now* {
 		redir * /shipped/ permanent
+	}
+	# The names on the page, typed as addresses: Things, Field notes, Stories.
+	@things path /things /things/
+	handle @things {
+		redir * /projects/ permanent
+	}
+	@thing path_regexp thing ^/things/(.+)$
+	handle @thing {
+		redir * /projects/{re.thing.1} permanent
+	}
+	@fieldnotes path /field-notes /field-notes/
+	handle @fieldnotes {
+		redir * /notes/ permanent
+	}
+	@stories path /stories /stories/
+	handle @stories {
+		redir * /writing/ permanent
+	}
+	@story path_regexp story ^/stories/(.+)$
+	handle @story {
+		redir * /writing/{re.story.1} permanent
 	}
 	@oldchangelog path /changelog /changelog/
 	handle @oldchangelog {

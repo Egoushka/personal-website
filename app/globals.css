@@ -1,3 +1,4 @@
+/* Hallmark · shape: site screen (bench, dossier, field notes) · posture: restrained · nav: header wordmark + section links · footer: four link columns · theme: custom (mission control OKLCH tokens, DESIGN.md) · hero: settled */
 /* hrabovskyi.online
    ---------------------------------------------------------------------------
    shadcn/ui on Tailwind CSS v4 (ADR 0007). Colour, radius and type are the
@@ -77,6 +78,8 @@
   --edge-hi: oklch(1 0 0 / 0.07);
   --edge-lo: oklch(0 0 0 / 0.5);
   --shadow: 0 1px 0 var(--edge-lo), 0 8px 24px -12px oklch(0 0 0 / 0.6);
+  --scrim: oklch(0.165 0.008 255 / 0.55);
+  --dialog-shadow: 0 24px 64px -16px oklch(0.165 0.008 255 / 0.5);
   --ctl-bg: var(--n2);
   --ctl-bg-hover: var(--n3);
   --ctl-bg-press: var(--n4);
@@ -252,7 +255,14 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Slightly smaller than body text: atom context and short labels. */
+  --text-note: 0.9375rem;
+  --text-note--line-height: 1.5rem;
+  --text-subtitle: 1.0625rem;
+  --text-subtitle--line-height: 1.5rem;
+  --font-weight-figure: 650;
 }
 
 /* A link inside running text: ink, with the brand colour as its underline.
@@ -287,9 +297,12 @@
     /* Reserve the scrollbar on every page, scrolling or not, so a short page
        does not centre its content a few pixels right of a long one. */
     scrollbar-gutter: stable;
+    /* Clip, never hidden: a sticky header and hand keep working. */
+    overflow-x: clip;
   }
 
   body {
+    overflow-x: clip;
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
@@ -705,9 +718,7 @@ figure.code {
 .code-lang {
   margin-inline-end: auto;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
 }
 .code-title + .code-lang {
   margin-inline-end: 0;
@@ -931,12 +942,13 @@ pre code {
     content: "";
     position: absolute;
     left: -1px;
-    top: var(--toc-y, 0);
+    top: 0;
     width: 2px;
     height: var(--toc-h, 0);
     border-radius: 2px;
     background: var(--brand);
-    transition: top 180ms ease, height 180ms ease;
+    transform: translateY(var(--toc-y, 0));
+    transition: transform 180ms ease;
   }
   @media (forced-colors: active) {
     .toc::before {
@@ -1075,16 +1087,16 @@ pre code {
   .search-dialog {
     margin: 12vh auto 0;
     padding: 0;
-    width: min(40rem, calc(100vw - 2rem));
+    width: min(40rem, calc(100% - 2rem));
     max-height: 70vh;
     border: 1px solid var(--border);
     border-radius: var(--radius-xl);
     background: var(--popover);
     color: var(--popover-foreground);
-    box-shadow: 0 24px 64px -16px rgb(0 0 0 / 0.5);
+    box-shadow: var(--dialog-shadow);
   }
   .search-dialog::backdrop {
-    background: rgb(0 0 0 / 0.55);
+    background: var(--scrim);
     backdrop-filter: blur(2px);
   }
   .search-panel {
@@ -1179,8 +1191,7 @@ pre code {
 /* ============================================================================
    MISSION CONTROL — the panels, key-caps and chips of the home, Shop and
    Partner pages (components/Keys, app/page.tsx, app/shop, app/partner).
-   Controls are 44px targets on a 4px grid; figures are bold mono; a pulse is
-   the only motion and it stops under prefers-reduced-motion.
+   Controls are 44px targets on a 4px grid; figures are bold mono.
    ========================================================================= */
 
 @layer components {
@@ -1188,11 +1199,6 @@ pre code {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
-  }
-  .mc-dots {
-    background-image: radial-gradient(color-mix(in oklab, var(--n7) 45%, transparent) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-attachment: fixed;
   }
 
   /* A key-cap: a lit top edge, a drop below, a 1px press. */
@@ -1250,23 +1256,6 @@ pre code {
   .chip-plan { border-style: dashed; }
   .chip-plan::before { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
 
-  .pulse {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0 0.5rem;
-    color: var(--n11);
-    font: 500 0.75rem/1rem var(--font-sans);
-    text-decoration: none;
-  }
-  .pulse:hover { color: var(--foreground); }
-  .pulse i { width: 7px; height: 7px; border-radius: 50%; background: var(--good); animation: beat 3.2s ease-out infinite; }
-  @keyframes beat {
-    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--good) 55%, transparent); }
-    60%, 100% { box-shadow: 0 0 0 7px transparent; }
-  }
-
   .seg {
     display: inline-flex;
     flex-wrap: wrap;
@@ -1310,21 +1299,18 @@ pre code {
 
   .mc-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; align-items: start; }
   .mc-grid > * { grid-column: span var(--c, 4); }
-  .mc-col { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
   @media (max-width: 1099px) {
-    .mc-col { display: contents; }
-    .mc-grid > *, .mc-col > * { grid-column: span 6; }
+    .mc-grid > * { grid-column: span 6; }
     .mc-grid > .wide { grid-column: span 12; }
   }
   @media (max-width: 759px) {
-    .mc-grid > *, .mc-grid > .wide, .mc-col > * { grid-column: span 12; }
+    .mc-grid > *, .mc-grid > .wide { grid-column: span 12; }
     .pn { padding: 1rem; }
   }
 
   /* Figures: bold mono; the receipt underline shows on hover and focus only. */
   .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--n5); border-radius: 0.625rem; background: var(--n5); overflow: hidden; }
   .kpis-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .kpis-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .kpis > .kpi:last-child:nth-child(odd) { grid-column: span 2; }
   .kpis-3 > .kpi:last-child:nth-child(odd) { grid-column: auto; }
   .kpi { display: grid; align-content: start; gap: 0.25rem; padding: 0.75rem 1rem 1rem; background: var(--n2); min-width: 0; }
@@ -1333,7 +1319,7 @@ pre code {
   a.figv:hover, a.figv:focus-visible { text-decoration: underline solid var(--a9); text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .kpi em { font-style: normal; font-size: 0.75rem; line-height: 1rem; color: var(--n11); }
   @media (max-width: 759px) {
-    .kpis-3, .kpis-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpis-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .kpis-3 > .kpi:last-child:nth-child(odd) { grid-column: span 2; }
   }
 
@@ -1345,13 +1331,6 @@ pre code {
   @media (max-width: 1099px) { .hero { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 759px) { .hero { padding: 2rem 0 1.5rem; gap: 1.5rem; } .hero h1 { font-size: 2.125rem; } }
 
-  .boxfigs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
-  .boxfigs .figv { display: block; font: 650 2rem/2rem var(--font-mono); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .boxfigs .ok .figv { color: var(--good); }
-  .boxfigs span:not(.figv) { display: block; font-size: 0.75rem; line-height: 1rem; color: var(--n11); }
-  .matrix { display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); gap: 4px; margin-top: 1rem; }
-  .matrix i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in oklab, var(--good) 62%, var(--n2)); }
-  .matrix i.bad { background: var(--bad); }
   .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.75rem; font-size: 0.75rem; line-height: 1rem; color: var(--n11); }
   .raw { margin-top: 1rem; padding: 0.75rem; border: 1px solid var(--n5); border-radius: 0.625rem; background: var(--n1); font: 0.75rem/1.5 var(--font-mono); color: var(--n11); white-space: pre; overflow-x: auto; }
 
@@ -1426,15 +1405,7 @@ pre code {
 
   .score { display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem; align-items: center; margin-bottom: 1rem; }
   .score b { font: 650 2.5rem/2.5rem var(--font-mono); letter-spacing: -0.02em; }
-  .sc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--n5); border-radius: 0.625rem; background: var(--n5); overflow: hidden; }
-  .sc li { display: grid; grid-template-columns: 1.25rem auto minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; padding: 0.75rem; background: var(--n2); font-size: 0.8125rem; }
-  .sci { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; }
-  .sci svg { width: 0.75rem; height: 0.75rem; }
-  .sci-ok { background: var(--good-bg); color: var(--good); }
-  .sci-no { background: var(--bad-bg); color: var(--bad); }
-  .sci-na { background: var(--n4); color: var(--n11); font-size: 0.75rem; line-height: 1; }
-  .sc li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  @media (max-width: 759px) { .sc { grid-template-columns: minmax(0, 1fr); } .score { grid-template-columns: auto 1fr; } }
+  @media (max-width: 759px) { .score { grid-template-columns: auto 1fr; } }
 
   .bars { display: grid; gap: 0.5rem; }
   .bar-r { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 2.5rem; gap: 0.75rem; align-items: center; font-size: 0.8125rem; line-height: 1.25rem; }
@@ -1447,12 +1418,6 @@ pre code {
   .tbl summary { display: flex; align-items: center; min-height: 2.75rem; cursor: pointer; font-size: 0.8125rem; color: var(--n11); }
   .tbl table { width: 100%; font-size: 0.8125rem; border-collapse: collapse; }
   .tbl th, .tbl td { padding: 0.25rem; border-bottom: 1px solid var(--n5); text-align: left; }
-
-  .posts { display: grid; gap: 0.25rem; }
-  .posts a { display: grid; gap: 0.125rem; min-height: 2.75rem; padding: 0.5rem; margin: 0 -0.5rem; border-radius: 0.5rem; text-decoration: none; }
-  .posts a:hover { background: var(--n3); }
-  .posts .meta { font-size: 0.75rem; line-height: 1rem; color: var(--n11); font-variant-numeric: tabular-nums; }
-  .posts b { font: 600 0.9375rem/1.5rem var(--font-sans); }
 
   .chan { display: grid; gap: 1rem; margin-bottom: 1rem; }
   .chan li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: 0.75rem; }
@@ -1489,8 +1454,277 @@ pre code {
     .bring li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .pulse i { animation: none; }
+}
+
+/* ============================================================================
+   DOSSIER — a thing's page (app/projects/[slug]/page.tsx, components/thing/).
+   The summary is a balanced two-column flow on wide screens: standard CSS
+   columns keep each section whole and balance them without measuring text.
+   The log below uses grid; proofs take a rail while notes stack beside them.
+   ========================================================================= */
+
+@layer components {
+  .dossier-summary { display: flow-root; }
+  .dossier-summary > * { min-width: 0; margin-bottom: 2.5rem; break-inside: avoid; }
+  .dossier-summary > :last-child { margin-bottom: 0; }
+  .answer-figure { display: block; font: 650 2.5rem/2.75rem var(--font-mono); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .dossier-facts { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.5rem; }
+  .dossier-facts > div + div { border-top: 1px solid var(--border); }
+  .dossier-fact { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding-block: 0.5rem; }
+
+  .dossier-log,
+  .dossier-further {
+    display: grid;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+  .dossier-stories,
+  .dossier-docs { display: grid; gap: 0.75rem 3rem; margin-top: 1rem; }
+
+  @media (min-width: 40rem) {
+    .dossier-further > :only-child .dossier-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {
+    .dossier-summary { columns: 2; column-gap: 3rem; }
+    .dossier-log,
+    .dossier-further { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); column-gap: 3rem; }
+    .dossier-log:has(> [data-type="proof"]:not(:only-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dossier-log:has(> [data-type="proof"]:not(:only-child)) > [data-type="proof"] {
+      grid-column: 2;
+      grid-row: 1 / span 4;
+    }
+    .dossier-further > :only-child .dossier-stories,
+    .dossier-further > :only-child .dossier-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dossier-further > :only-child .dossier-docs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+}
+
+/* ============================================================================
+   BENCH — the home page's things (components/bench/). A native radio group:
+   each .thing wraps its .pick, .piece and .hand, so :has(.pick:checked) shows
+   that thing's hand with no script and no rule per thing.
+
+   A lane is a band on the page: a heading strip, a rail of three front pieces
+   and a row for each of the rest, name then question, with hairlines and no
+   cards. .thing is display: contents, so pieces and hands are items of those
+   grids. Below 1100px the hand takes a full row under the row that was picked;
+   from 1100px it is a sticky column that follows the reader down the bench,
+   placed against .bench, so nothing between the two may be positioned. The input
+   lives inside its piece, clipped to a pixel, so focusing it scrolls to the piece.
+   ========================================================================= */
+
+@layer components {
+  .hero-bench { padding: 2.5rem 0 3rem; }
+  .hero-bench h1 { max-width: 30ch; font-size: clamp(2.125rem, 4vw, 3rem); font-weight: 600; line-height: 1.0833; text-wrap: balance; }
+  .hero-bench .lede { max-width: 54ch; margin-top: 0; font-size: 1rem; line-height: 1.5rem; }
+  .hero-bench .acts { margin-top: 1rem; }
+
+  .bench-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; margin-bottom: 0.75rem; }
+  .bench-head h2 { font: 600 1.25rem/1.75rem var(--font-sans); }
+  .bench-head ul { display: flex; gap: 1rem; font: 500 0.75rem/1rem var(--font-sans); color: var(--muted-foreground); }
+  .bench-head li { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .bench-foot { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1rem; font-size: 0.875rem; line-height: 1.5rem; }
+
+  /* The lanes are one table: every rule, band and tint starts on the page's own edge,
+     the headline's, and all text inside stands one padding in. A lane's heading band
+     closes the lane above it, so no gap is left between them. */
+  .bench { display: grid; min-width: 0; }
+  .lane { display: grid; border-top: 1px solid var(--border); }
+  .lane:last-child { border-bottom: 1px solid var(--border); }
+  .lane-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.75rem 1rem; background: var(--card); }
+  .lane-head h3 { font: 600 0.9375rem/1.5rem var(--font-sans); }
+  .lane-count { font: 500 0.75rem/1rem var(--font-sans); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .lane-front, .lane-shelf { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .lane-front { grid-auto-flow: row dense; }
+  .thing { display: contents; }
+
+  .pick {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    appearance: none;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    clip-path: inset(50%);
+    scroll-margin: 8rem 0;
+  }
+  .piece {
+    position: relative;
+    min-width: 0;
+    border-top: 1px solid var(--border);
+    cursor: pointer;
+    transition: background-color 0.14s;
+  }
+  .piece:hover { background: var(--accent); }
+  .piece:has(.pick:checked) {
+    background: color-mix(in oklab, var(--brand) 12%, var(--background));
+    box-shadow: inset 0 2px 0 var(--brand);
+  }
+  .piece:has(.pick:focus-visible) { outline: 2px solid var(--ring); outline-offset: -2px; }
+  @media (forced-colors: active) { .piece:has(.pick:checked) { outline: 2px solid Highlight; } }
+  .piece-name { display: inline-flex; align-items: baseline; gap: 0.5rem; min-width: 0; overflow-wrap: anywhere; }
+  .glyph { flex: none; border-radius: 50%; }
+  .glyph-running { color: var(--success); }
+  .glyph-building { color: var(--warning); }
+  .glyph-paused { color: var(--muted-foreground); }
+
+  /* Question, drawing, answer, name: one subgrid row each, so they line up across the rail. */
+  .piece-front {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0.75rem;
+    padding: 1rem;
+  }
+  .piece-q { order: 1; font: 600 1rem/1.5rem var(--font-sans); text-wrap: pretty; }
+  .piece-front .figure-marks { order: 2; align-self: end; }
+  .piece-answer { order: 3; display: grid; align-content: start; gap: 0.25rem; }
+  .piece-none { order: 3; font: 600 1rem/1.5rem var(--font-sans); color: var(--muted-foreground); }
+  .piece-head { order: 4; display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; font: 500 0.875rem/1.25rem var(--font-sans); }
+  .piece-status { flex: none; font: 500 0.75rem/1rem var(--font-sans); color: var(--muted-foreground); }
+  .piece-unit { min-width: 0; font: 500 0.875rem/1.25rem var(--font-sans); color: var(--muted-foreground); text-wrap: pretty; }
+  .piece .figv, .hand .figv { flex: none; font: 650 2rem/2.25rem var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+  /* A row of the shelf: the name, then the question it answers, in two columns from 760px. */
+  .piece-shelf { display: grid; align-items: baseline; gap: 0.25rem 1rem; padding: 0.75rem 1rem; }
+  .piece-shelf .piece-name { font: 600 0.875rem/1.25rem var(--font-sans); }
+  .piece-ask { padding-left: 1.125rem; font: 400 0.875rem/1.25rem var(--font-sans); color: var(--n11); text-wrap: pretty; }
+  .piece-shelf:has(.pick:checked) .piece-ask { color: var(--foreground); }
+
+  .hand { display: none; grid-column: 1 / -1; min-width: 0; }
+  .thing:has(.pick:checked) .hand { display: block; }
+  .hand-in {
+    --edge: color-mix(in oklab, var(--brand) 24%, var(--border));
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+    background: color-mix(in oklab, var(--brand) 5%, var(--card));
+  }
+  .hand-head > :first-child { flex: 1 1 8rem; }
+  .hand-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 0.5rem; }
+  .hand-acts .key-ghost { padding-inline: 0.625rem; }
+  .hand-head h4 { font: 600 1.25rem/1.75rem var(--font-sans); }
+  /* The longest two-word name stays on one line beside the key on a phone. */
+  @media (max-width: 26rem) {
+    .hand-head h4 { font-size: 1.125rem; }
+    .hand-acts .key { padding-inline: 0.75rem; }
+  }
+  .hand-q { font: 600 1rem/1.5rem var(--font-sans); text-wrap: balance; }
+  .hand-fig { display: flex; align-items: center; gap: 0.75rem; }
+  .hand-unit { font-size: 0.875rem; line-height: 1.25rem; }
+  .hand-none { font: 600 1rem/1.5rem var(--font-sans); color: var(--muted-foreground); }
+  /* The drawing's plate runs edge to edge of the panel, on the page's own tone. */
+  .hand-plate { display: grid; gap: 0.75rem; margin-inline: -1rem; padding: 1rem; border-block: 1px solid var(--edge); background: var(--background); }
+  .hand-kind, .hand-from, .hand dt { font: 500 0.75rem/1rem var(--font-sans); color: var(--muted-foreground); }
+  .hand-from { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+  /* The bank of readings: one row of three cells from 392px, two and one below it. */
+  .hand-reads { --than: var(--muted-foreground); --ghost: var(--ctl-bd); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); gap: 1rem 0.5rem; }
+  .hand-reads > div { display: grid; align-content: start; gap: 0.25rem; min-width: 0; }
+  .hand-reads dd { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.5rem; min-width: 0; font: 500 0.875rem/1.25rem var(--font-sans); overflow-wrap: anywhere; }
+  /* The rack: a front piece's readings on the plate, one row each, labels on the log's column. */
+  .hand-rack { --ghost: var(--ctl-bd); --lit: var(--brand); margin-inline: -1rem; padding-inline: 1rem; border-block: 1px solid var(--edge); background: var(--background); }
+  .hand-rack > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; padding-block: 0.75rem; }
+  .hand-rack > div + div { border-top: 1px solid var(--border); }
+  .hand-rack dt { font-size: 0.875rem; line-height: 1.25rem; }
+  .hand-rack dd { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; min-width: 0; font: 500 0.875rem/1.25rem var(--font-sans); overflow-wrap: anywhere; }
+  .hand-rack dd > span { flex-basis: 100%; color: var(--n11); }
+  .hand-rack dd > span:first-child { font: 600 1rem/1.5rem var(--font-sans); color: var(--foreground); }
+  .hand-rack .read-fig { font-size: 1.5rem; line-height: 2rem; }
+  .read-fig { font: 650 1.25rem/1.5rem var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .hand-log { display: grid; gap: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--edge); }
+  /* No readings: the plate's own edge is the rule. */
+  .hand-plate + .hand-log, .hand-rack + .hand-log { padding-top: 0; border-top: 0; }
+  .hand-log > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.5rem; }
+  .hand-log dt { padding-top: 0.125rem; }
+  /* In full: a source's caveat is often its last words. */
+  .hand-log dd.hand-from { display: block; padding-top: 0.125rem; }
+  .hand-log dt time { display: block; }
+  .hand-log dd:not(.hand-from) { font-size: 0.875rem; line-height: 1.25rem; overflow-wrap: anywhere; text-wrap: pretty; }
+  .hand-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  /* The instruments (FigureMarks). --lit is ink on a piece at rest and the brand
+     on the picked piece and in its hand, which is what ties the two together. */
+  .figure-marks { --lit: var(--foreground); --on-lit: var(--background); --than: var(--input); --ghost: var(--ctl-bd); display: grid; gap: 0.5rem; width: 100%; max-width: 12.5rem; }
+  .piece:has(.pick:checked) .figure-marks, .hand .figure-marks, .answer .figure-marks { --lit: var(--brand); --on-lit: var(--brand-foreground); }
+  .fm-svg { display: block; max-width: 100%; height: auto; fill: none; }
+  .fm-lit { stroke: var(--lit); }
+  .fm-than { stroke: var(--than); }
+  .fm-ghost { stroke: var(--ghost); }
+  .fm-row { display: grid; gap: 0.25rem; }
+  .fm-label, .fm-axis { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .fm-label { font: 500 0.875rem/1.25rem var(--font-sans); }
+  .fm-label b { font: 650 0.875rem/1.25rem var(--font-mono); font-variant-numeric: tabular-nums; }
+  .fm-saved { display: flex; align-items: center; gap: 0.5rem; height: 0.5rem; margin-left: calc(var(--from) * 100%); border-inline: 1px solid var(--lit); }
+  .fm-saved::before, .fm-saved::after { content: ""; flex: 1; height: 1px; background: var(--lit); }
+  .fm-saved:empty { gap: 0; }
+  .fm-saved b { font: 650 0.875rem/1.25rem var(--font-mono); color: var(--foreground); }
+  .fm-axis { font: 500 0.75rem/1rem var(--font-sans); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .fm-cells, .fm-slots { display: grid; grid-auto-flow: column; gap: 0.25rem; }
+  .fm-cells { grid-auto-columns: minmax(0, 3rem); }
+  .fm-slots { grid-auto-columns: minmax(0, 1fr); padding-bottom: 0.75rem; }
+  .fm-cells i, .fm-slots i { display: grid; place-items: center; height: 2rem; border-radius: 2px; font: 500 0.75rem/1rem var(--font-mono); }
+  .fm-cells i { box-shadow: inset 0 0 0 1px var(--than); }
+  .fm-cells .fm-on { background: var(--lit); box-shadow: none; color: var(--on-lit); }
+  .fm-cells .fm-gone { border: 1px dashed var(--than); box-shadow: none; }
+  /* A slot is a framed unit with a head, wired down to the one thing they share. */
+  .fm-slots i { position: relative; height: 2rem; padding-top: 4px; box-shadow: inset 0 0 0 1px var(--lit), inset 0 4px 0 var(--lit); }
+  .fm-slots i::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1px; height: 0.75rem; background: var(--than); }
+  .fm-hub { display: grid; place-items: center; min-height: 0.5rem; margin-top: -0.5rem; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--than); font: 500 0.875rem/1.25rem var(--font-sans); }
+  .fm-frame { display: grid; gap: 0.5rem; padding: 0.5rem; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--than); }
+  .fm-large { max-width: 25rem; }
+  .fm-large .fm-cells i { height: 2.5rem; }
+  .fm-large .fm-slots { gap: 0.5rem; padding-bottom: 1.25rem; }
+  .fm-large .fm-slots i { height: 3rem; }
+  .fm-large .fm-slots i::after { height: 1.25rem; }
+  .fm-large .fm-hub { padding: 0.5rem; }
+
+  @media (min-width: 760px) {
+    .lane-front { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .thing + .thing > .piece-front { border-left: 1px solid var(--border); }
+    .piece-shelf { grid-template-columns: 11rem minmax(0, 1fr); }
+    .piece-ask { padding-left: 0; }
+  }
+  @media (min-width: 1100px) {
+    /* The lanes keep the hand's column free, not .bench's padding: a fieldset's
+       padding is outside the box its absolute descendants are placed in. */
+    .bench {
+      --bench-hand-width: 37.5%;
+      --bench-gap: 1.25rem;
+      /* The hand's column overhangs the bench into the links below it, so a tall
+         hand still fits without pushing the page down. */
+      --bench-hand-overhang: 5.5rem;
+      position: relative;
+      min-height: 45rem;
+      align-content: start;
+    }
+    .lane { margin-right: calc(var(--bench-hand-width) + var(--bench-gap)); }
+    .hand { position: absolute; inset: 0 0 calc(-1 * var(--bench-hand-overhang)) auto; width: var(--bench-hand-width); }
+    /* Arrowing into the last lane scrolls its row far enough up for the tallest hand. */
+    .lane:last-child .lane-shelf .pick { scroll-margin-top: 26rem; }
+    .hand-in {
+      position: sticky;
+      top: 5rem;
+      max-height: calc(100vh - 6rem);
+      overflow-y: auto;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--edge);
+    }
+    .hand-plate { margin-inline: -1.25rem; padding-block: 0.75rem; padding-inline: 1.25rem; }
+    .hand-rack { margin-inline: -1.25rem; padding-inline: 1.25rem; }
+  }
+
+  /* The one authored motion: a live figure landed on this thing. */
+  @media (prefers-reduced-motion: no-preference) {
+    .piece:has([data-live]) .glyph { animation: glyph-pulse 0.6s ease-out 1; }
+  }
+  @keyframes glyph-pulse {
+    0% { box-shadow: 0 0 0 0 currentColor; }
+    100% { box-shadow: 0 0 0 7px transparent; }
   }
 }
 
@@ -2274,6 +2508,7 @@ pre code {
     --input: #14120f;
     --brand: #14120f;              /* no colour on a printed CV */
     --ring: #14120f;
+    --print-rule: #999;
   }
 
   @page {
@@ -2283,7 +2518,7 @@ pre code {
 
   html,
   body {
-    background: #fff;
+    background: var(--background);
     font-size: 10pt;
     line-height: 1.4;
   }
@@ -2334,11 +2569,9 @@ pre code {
     display: block;
     margin: 1.4mm 0 1mm;
     padding-bottom: 0.7mm;
-    border-bottom: 0.75pt solid #000;
-    color: #000;
+    border-bottom: 0.75pt solid var(--foreground);
+    color: var(--foreground);
     font: 700 8pt/1 var(--font-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
   }
   .cv .cv-era:first-of-type .cv-section-label {
     margin-top: 2mm;
@@ -2349,7 +2582,7 @@ pre code {
 
   .cv h1 {
     margin: 0;
-    color: #000;
+    color: var(--foreground);
     font: 600 18pt/1 var(--font-sans);
     letter-spacing: -0.02em;
   }
@@ -2359,7 +2592,7 @@ pre code {
   }
   .cv .masthead {
     padding: 0 0 1.6mm;
-    border-bottom: 1.25pt solid #000;
+    border-bottom: 1.25pt solid var(--foreground);
   }
   .cv .masthead-rail {
     display: flex;
@@ -2391,9 +2624,9 @@ pre code {
   .cv hr { display: none; }
 
   .cv .job + .job { margin-top: 0.8mm; }
-  .cv .job-name { color: #000; font: 600 11.5pt/1.25 var(--font-sans); }
+  .cv .job-name { color: var(--foreground); font: 600 11.5pt/1.25 var(--font-sans); }
   .cv .job-meta { margin-top: 0.4mm; color: var(--muted-foreground); font: 400 8.5pt/1.3 var(--font-mono); }
-  .cv .job ul { margin: 0.8mm 0 0; padding-left: 4.2mm; color: #14120f; font-size: 10pt; line-height: 1.4; }
+  .cv .job ul { margin: 0.8mm 0 0; padding-left: 4.2mm; color: var(--foreground); font-size: 10pt; line-height: 1.4; }
   .cv .job li { margin-top: 0; }
   .cv .job li + li { margin-top: 0.3mm; }
   .cv .job-dates { color: var(--muted-foreground); font: 400 9pt/1 var(--font-mono); font-variant-numeric: tabular-nums; }
@@ -2418,16 +2651,16 @@ pre code {
   .cv .edu .job-meta { margin: 0.2mm 0 0; }
   .cv .edu + .edu { margin-top: 1mm; }
 
-  .cv a { color: #000; text-decoration: none; }
+  .cv a { color: var(--foreground); text-decoration: none; }
 
   /* --- everything else, when printed ---------------------------------------- */
   pre,
   blockquote,
   .job { break-inside: avoid; }
   pre {
-    border: 0.5pt solid #999;
-    border-left: 1.5pt solid #000;
-    background: #fff;
+    border: 0.5pt solid var(--print-rule);
+    border-left: 1.5pt solid var(--foreground);
+    background: var(--background);
     font-size: 8.5pt;
     white-space: pre-wrap;
     word-break: break-word;

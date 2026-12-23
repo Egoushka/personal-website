@@ -2,74 +2,108 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import PageHead from "@/components/PageHead";
-import PostList from "@/components/PostList";
-import { ArrowLeft } from "@/components/ui/icons";
+import AtomFilter, { type AtomGroup } from "@/components/AtomFilter";
+import Lang from "@/components/Lang";
+import AtomSource from "@/components/thing/AtomSource";
 import { pageMetadata } from "@/lib/metadata";
-import { formatDate, getNotes } from "@/lib/posts";
-import { n } from "@/lib/readings";
+import { formatDay } from "@/lib/dates";
+import { getAllPosts } from "@/lib/posts";
+import { PROJECT_THREAD, THREADS } from "@/lib/project-threads";
+import { atomHref, atomLine, compareAtoms, getAllAtoms, getAllThings, type Atom, type AtomType, type Thing } from "@/lib/things";
 
 const description =
-  "One finding each, in a few hundred words: the number or the surprise, the evidence, and what it does not tell you — by Yehor Hrabovskyi.";
+  "Small dated notes from the bench: figures with their source, decisions and what they cost, open questions and changes, by Yehor Hrabovskyi.";
 
-/**
- * The notes on their own. A note is a post (ADR 0009): its page is
- * /writing/<slug>/, and /writing/ and the feeds carry it with the rest, so this
- * is a second view of the same posts, not a section. It sits outside /writing/
- * so no post slug can ever collide with it.
- *
- * Like a topic hub, one note is its own search result, not a list worth one:
- * below two the page is `noindex`, and app/sitemap.ts leaves it out by the same
- * test.
- */
-export async function generateMetadata(): Promise<Metadata> {
-  const metadata = pageMetadata({ title: "Notes", description, path: "/notes/" });
-  return getNotes().length >= 2 ? metadata : { ...metadata, robots: { index: false, follow: true } };
+export const metadata: Metadata = pageMetadata({ title: "Field notes", description, path: "/notes/" });
+
+/** The order of the filter, which is the order of the types on a thing's page. */
+const TYPES: AtomType[] = ["question", "proof", "decision", "update"];
+
+function typeLabel(a: Atom): string {
+  if (a.type === "question") return a.state === "answered" ? "Answered question" : "Open question";
+  if (a.type === "decision") return a.status === "reversed" ? "Reversed decision" : "Decision";
+  return a.type === "proof" ? "Proof" : "Update";
 }
 
-export default function NotesIndex() {
-  const notes = getNotes();
-  const words = notes.reduce((sum, p) => sum + p.wordCount, 0);
+function NoteRow({ atom }: { atom: Atom }) {
+  return (
+    <li
+      data-atom={`${atom.thing}/${atom.slug}`}
+      data-atom-type={atom.type}
+      className="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[8.5rem_minmax(0,1fr)_9.5rem]"
+    >
+      <p className="text-xs leading-6 font-medium text-muted-foreground">{typeLabel(atom)}</p>{" "}
+      <div className="min-w-0">
+        <Link
+          prefetch={false}
+          href={atomHref(atom)}
+          className="inline-block min-h-6 text-base leading-6 text-pretty hover:underline hover:decoration-brand hover:underline-offset-4"
+        >
+          <Lang text={atomLine(atom)} lang={atom.cyrillic} />
+        </Link>
+        <p className="mt-0.5 text-xs leading-6 font-medium text-pretty text-muted-foreground">
+          <AtomSource atom={atom} />
+        </p>
+      </div>{" "}
+      <time dateTime={atom.date} className="text-xs leading-6 font-medium text-muted-foreground tabular-nums sm:text-right">
+        {formatDay(atom.date)}
+      </time>
+    </li>
+  );
+}
+
+/** The projects by lane and then by name, then the methods, which have no lane. */
+function byLane(a: Thing, b: Thing): number {
+  const lane = (t: Thing) => (t.kind === "method" ? THREADS.length : THREADS.findIndex((x) => x.slug === PROJECT_THREAD[t.slug]));
+  return lane(a) - lane(b) || a.name.localeCompare(b.name);
+}
+
+/**
+ * Every atom of every thing, once, under its home (ADR 0015). A row links to the
+ * atom's anchor on its thing's page, which has the rest of it.
+ */
+export default function FieldNotes() {
+  const atoms = getAllAtoms();
+  const groups: AtomGroup[] = getAllThings()
+    .sort(byLane)
+    .map((t) => ({
+      slug: t.slug,
+      name: t.name,
+      href: t.href,
+      rows: atoms
+        .filter((a) => a.thing === t.slug)
+        .sort((a, b) => TYPES.indexOf(a.type) - TYPES.indexOf(b.type) || compareAtoms(a, b))
+        .map((a) => ({ key: a.slug, type: a.type, date: a.date, node: <NoteRow key={a.slug} atom={a} /> })),
+    }))
+    .filter((g) => g.rows.length > 0);
+
+  // "Open questions" only while every one of them is.
+  const allOpen = atoms.every((a) => a.type !== "question" || a.state === "open");
+  const NAME: Record<AtomType, string> = {
+    question: allOpen ? "Open questions" : "Questions",
+    proof: "Proofs",
+    decision: "Decisions",
+    update: "Updates",
+  };
+  const types = TYPES.map((type) => ({ type, name: NAME[type], count: atoms.filter((a) => a.type === type).length })).filter(
+    (t) => t.count > 0,
+  );
 
   return (
-    <Shell current="writing">
-
-      <PageHead
-        title="Notes"
-        eyebrow={
-          <Link
-            prefetch={false}
-            href="/writing/"
-            className="inline-flex min-h-6 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="size-3.5" /> All writing
-          </Link>
-        }
-        lede="One finding each, as short as it can be told: the number or the surprise, the command or the file that shows it, and what it does not tell you."
-        figures={
-          notes.length > 0 && (
-            <>
-              <span>{notes.length} {notes.length === 1 ? "note" : "notes"}</span>{" "}
-              <span>{n(words)} words</span>{" "}
-              <span>latest {formatDate(notes[0].date)}</span>
-            </>
-          )
-        }
-      />
-
-      {notes.length > 0 ? (
-        <section className="border-t py-10" aria-labelledby="notes-list">
-          {/* A running head that states the order, as /writing/ does when sorted by length. */}
-          <h2 id="notes-list" className="text-sm font-medium text-muted-foreground">Newest first</h2>
-          {/* Every row here is a note, so no row says so. */}
-          <PostList posts={notes} kinds={false} className="mt-6" />
-        </section>
-      ) : (
-        <p className="border-t py-10 text-muted-foreground">
-          None yet. Everything so far is under{" "}
-          <Link className="link" prefetch={false} href="/writing/">Writing</Link>.
-        </p>
-      )}
-
+    <Shell current="notes">
+      <div data-pagefind-body>
+        <PageHead
+          title="Field notes"
+          lede="Small dated notes from the bench: figures, decisions, open questions and changes. Longer ones are stories."
+          className="pb-6 md:pb-8"
+        />
+        <AtomFilter groups={groups} types={types} />
+      </div>
+      <p className="border-t py-8 text-base">
+        <Link className="link inline-flex min-h-6 items-center" prefetch={false} href="/writing/">
+          Stories, {getAllPosts().length}
+        </Link>
+      </p>
     </Shell>
   );
 }

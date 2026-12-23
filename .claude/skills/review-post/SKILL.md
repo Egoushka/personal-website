@@ -10,6 +10,12 @@ Adversarial read. The goal is to find what is wrong, not to praise.
 Report findings as a list, most serious first. If something is genuinely fine, say
 so in one line and move on — don't pad.
 
+## 0. Is it an atom?
+
+If the draft is one figure, choice, gap or event of one thing, the first finding is that it
+should be an atom on that thing's page (`npm run atom`), not a post. The test is in
+[docs/writing/README.md](../../../docs/writing/README.md).
+
 ## 1. Factual risk — highest priority
 
 Run `npm run evidence -- <slug> --verify` first and report its result: the summary

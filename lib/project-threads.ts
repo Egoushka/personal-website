@@ -31,13 +31,14 @@ export const THREADS: { slug: ThreadSlug; name: string; blurb: string }[] = [
   },
 ];
 
+/** Which thread each project is in. The order inside a thread is the order of its lane on the bench. */
 export const PROJECT_THREAD: Record<string, ThreadSlug> = {
   // Agents with a boundary
-  chargehand: "agents",
   switchboard: "agents",
+  periscope: "agents",
+  chargehand: "agents",
   "x402-mcp-dotnet": "agents",
   implock: "agents",
-  periscope: "agents",
   handdesk: "agents",
   tin: "agents",
   "agent-checks": "agents",
@@ -46,28 +47,28 @@ export const PROJECT_THREAD: Record<string, ThreadSlug> = {
   ghgate: "agents",
   handrail: "agents",
   // Data on my own box
+  nytka: "personal",
+  "homelab-gitops": "personal",
+  recipes: "personal",
   chronicle: "personal",
   synapse: "personal",
   baseline: "personal",
   "oura-platform": "personal",
   "oura-mcp-app": "personal",
-  "homelab-gitops": "personal",
   "devbox-mcp": "personal",
   senses: "personal",
   jarvis: "personal",
   plainsight: "personal",
-  nytka: "personal",
-  recipes: "personal",
   subgate: "personal",
   oberih: "personal",
   // Small pieces with one job
   attest: "one-job",
-  trader: "one-job",
-  "agent-skills": "one-job",
-  whetstone: "one-job",
-  "warp-swiftbar": "one-job",
   brickyard: "one-job",
   switchknife: "one-job",
+  "agent-skills": "one-job",
+  "warp-swiftbar": "one-job",
+  trader: "one-job",
+  whetstone: "one-job",
 };
 
 export function threadOf(slug: string): (typeof THREADS)[number] | undefined {

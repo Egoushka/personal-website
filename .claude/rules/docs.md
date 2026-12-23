@@ -43,8 +43,8 @@ plus a `docs:pull` source; an archived one sets `archived` and owes nothing.
 
 **What agents read** is generated after `next build` by `npm run agent`
 (`scripts/agent-files.mjs`, pure functions in `lib/agent-docs.mjs`): `/llms.txt`,
-`/llms-full.txt`, a per-product `docs/llms-full.txt`, and a `.md` beside every docs page
-and post. Caddy serves them and negotiates `Accept: text/markdown` on the HTML URL
+`/llms-full.txt`, a per-product `docs/llms-full.txt`, and a `.md` beside every docs page,
+post and project dossier (`/projects/<slug>.md`, `thingMarkdown`). Caddy serves them and negotiates `Accept: text/markdown` on the HTML URL
 (`no-store`, `Vary: Accept`); `check-build` fails when a sitemap page has no `.md` or
 `llms.txt` omits a page or product. `/robots.txt` is a route handler so it can carry
 `Content-Signal`; after a deploy, read the live file: Cloudflare may prepend its own block.

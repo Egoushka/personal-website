@@ -17,7 +17,8 @@ Twenty-three files carry `"use client"` (`grep -rl '"use client"' components lib
 | [PostEnhancements.tsx](components/PostEnhancements.tsx) | code Copy button, contents current-section mark; renders nothing |
 | [FigureEnhancements.tsx](components/FigureEnhancements.tsx) | the shim for the figures' draw-in, hover/focus values and legend toggles (ADR 0010): `import()`s [figure-island.ts](components/figure-island.ts), a lazy chunk, and renders nothing; the post page passes it to `Prose`, which mounts it only when the post has a figure |
 | [Comments.tsx](components/Comments.tsx) | loads Remark42 from `/c/` as the section nears the viewport |
-| [PostFilter.tsx](components/PostFilter.tsx) | multi-select topic and project filter and sort over `/writing/` |
+| [PostFilter.tsx](components/PostFilter.tsx) | multi-select topic and thing filter and sort over `/writing/`, newest first; By thing drops the row's chip, which the heading already says |
+| [AtomFilter.tsx](components/AtomFilter.tsx) | type and thing filters and order over `/notes/`; rows arrive as server-rendered nodes, so no project text enters the chunk |
 | [ProjectFilter.tsx](components/ProjectFilter.tsx) | topic and public-repository filters over `/projects/`; grouping is `lib/project-rows.ts` |
 | [Panel.tsx](components/Panel.tsx) | home instrument panel from `/status.json` |
 | [LabBoard.tsx](components/LabBoard.tsx) | `/lab/` figures from the `lab` block of `/status.json` |

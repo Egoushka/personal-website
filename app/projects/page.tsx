@@ -10,11 +10,12 @@ import { pageMetadata } from "@/lib/metadata";
 import { topicName } from "@/lib/topics";
 import { getAllPosts } from "@/lib/posts";
 import { getDocPages } from "@/lib/docs";
+import { getThing } from "@/lib/things";
 
 const description =
-  "Projects in three threads: agent tools with a boundary, personal data on a box I run, and small pieces with one job. Each page says what it does, where it stands, and what has not been built.";
+  "Everything on the bench, in three threads: agent tools with a boundary, personal data on a box I run, and small pieces with one job. Each thing opens with the question it asks, then the answer today and what is still open.";
 
-export const metadata: Metadata = pageMetadata({ title: "Projects", description, path: "/projects/" });
+export const metadata: Metadata = pageMetadata({ title: "Things", description, path: "/projects/" });
 
 export default function Projects() {
   // Chips only for topics at least two projects carry: a chip that filters to
@@ -32,6 +33,7 @@ export default function Projects() {
     lang: p.lang,
     shape: p.shape,
     status: p.status,
+    question: getThing(p.slug)?.question ?? p.summary,
     summary: p.summary,
     visibility: p.visibility,
     repo: p.visibility === "public" && p.href ? p.href : undefined,
@@ -52,11 +54,11 @@ export default function Projects() {
     <Shell current="projects">
 
       <PageHead
-        title="Projects"
+        title="Things"
         lede={description}
         figures={
           <>
-            <span>{projects.length} projects</span>{" "}
+            <span>{projects.length} things</span>{" "}
             <span>{running} still running</span>{" "}
             <span>{open} with public code</span>{" "}
             <span>{THREADS.length} threads</span>{" "}
@@ -70,8 +72,8 @@ export default function Projects() {
       <p className="mt-12 border-t pt-6 text-sm text-muted-foreground">
         <Link prefetch={false} href="/kb/" className="link font-medium text-foreground">
           Knowledge base
-        </Link>{" "}
-        — reference pages generated from public data, with sources, verdicts and known gaps.
+        </Link>
+        : reference pages generated from public data, with sources, verdicts and known gaps.
       </p>
 
     </Shell>

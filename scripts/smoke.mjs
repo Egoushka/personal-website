@@ -45,9 +45,9 @@ const POST = "/writing/silent-deploys/";
 // A chart and a diagram (ADR 0010): axe runs over both, in both widths and both themes.
 const CHART_POST = "/writing/chronicle-vs-grep/";
 const DIAGRAM_POST = "/writing/homelab/";
-const SMOKE_SET = ["/", "/writing/", POST, "/projects/", "/projects/attest/", "/about/", "/shop/", "/partner/", "/journey/", "/shipped/", "/404.html", CHART_POST, DIAGRAM_POST];
+const SMOKE_SET = ["/", "/writing/", "/notes/", POST, "/projects/", "/projects/attest/", "/about/", "/shop/", "/partner/", "/journey/", "/shipped/", "/404.html", CHART_POST, DIAGRAM_POST];
 // CLS below 0.01 on the pages people land on, below 0.1 everywhere else (BRIEF §16).
-const STRICT_CLS = new Set(["/", "/writing/", POST, "/about/"]);
+const STRICT_CLS = new Set(["/", "/writing/", "/notes/", POST, "/about/"]);
 // Local servers have no Waymark tracker, no status cron and no Remark42; their 404s are expected.
 const EXPECTED_404 = /^\/(?:track\.js|status\.json|c\/.*)$/;
 
@@ -59,6 +59,7 @@ const EXPECTED_404 = /^\/(?:track\.js|status\.json|c\/.*)$/;
 const JS_BUDGET = {
   "/": 152579,
   "/writing/": 152371,
+  "/notes/": 152371,
   "/projects/": 152028,
   "/skills/": 177579,
   "/journey/": 179013,
@@ -449,7 +450,13 @@ console.log("\n6. JavaScript disabled");
   await page.goto(`${BASE}/`);
   if (await visible(".search-trigger")) fail("R-18", "/", "the search trigger is visible with JavaScript off");
   if (await visible(".theme-toggle")) fail("R-05", "/", "the theme toggle is visible with JavaScript off");
-  for (const route of ["/writing/", "/projects/"]) {
+  const hand = (slug) => page.locator(`.hand[aria-labelledby="hand-${slug}"]`).isVisible();
+  if (!(await hand("switchboard"))) fail("WB-1", "/", "no thing is in hand before a pick with JavaScript off");
+  await page.locator('label[for="pick-periscope"]').click();
+  if (!(await hand("periscope")) || (await hand("switchboard"))) {
+    fail("WB-1", "/", "picking periscope does not swap the hand with JavaScript off");
+  }
+  for (const route of ["/writing/", "/notes/", "/projects/"]) {
     await page.goto(`${BASE}${route}`);
     if (await visible(".filter-chip")) fail("R-36", route, "filter chips are visible with JavaScript off");
     if (await visible(".sort-btn")) fail("R-36", route, "sort buttons are visible with JavaScript off");

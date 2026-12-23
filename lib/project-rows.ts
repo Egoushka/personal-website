@@ -10,6 +10,9 @@ export type ProjectRow = {
   lang: string;
   shape: string;
   status: "running" | "building" | "paused";
+  /** What the thing asks (content/things/<slug>/index.md). */
+  question: string;
+  /** What it does, in one line (`Project.summary`). */
   summary: string;
   visibility: "public" | "private";
   /** The public repository, when there is one. */

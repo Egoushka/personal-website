@@ -10,12 +10,13 @@ state the current constraint and why; history belongs in commits and [ADRs](docs
 ```bash
 npm ci
 npm run dev          # http://localhost:3000 — no search: /pagefind/ exists only after a build
-npm run validate     # frontmatter, topics, internal and #fragment links in content/posts and content/methods
+npm run validate     # frontmatter, topics, internal and #fragment links in content/posts, content/methods and content/things
 npm run validate -- --drafts   # the same over content/drafts (local: drafts are gitignored)
 npm run new -- <kind> <slug>   # a draft from its skeleton, and its evidence pack
+npm run atom -- <type> <thing> <slug>   # a draft update, proof, decision or question on a project or method (ADR 0015)
 npm run evidence -- <slug>     # every figure the post states has a source in its pack
 npm run evidence -- <slug> --verify   # and each source a machine can open bears out its row (network)
-npm run readings               # each reading's `ref` holds its value at its commit; `-- --latest` warns on drift (network)
+npm run readings               # each reading's and atom's `ref` holds its value at its commit; `-- --latest` warns on drift (network)
 npm run docs:pull -- <project> [ref]   # copy a tool's docs from its repo at a commit (ADR 0006)
 npm run docs:verify            # the copies match their commits byte for byte (network; CI runs it)
 npm run docs:check -- <dir>    # a tool's docs directory against the contract, before it is pushed

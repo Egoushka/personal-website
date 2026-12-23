@@ -20,7 +20,8 @@ paths:
   served as `image/png`; missing chunks pinned `immutable` for a year). `@html` matches
   directories and is the exception. OG cards are extensionless, so a new card route needs
   its path in `@ogimages`; `lib/og.tsx` colours are hard-coded copies of the tokens.
-- **Redirects** (`/posts/*`, `/tags/*`, `/blog/`, `/resume/`, `/now/`, `/uses/`, `/links/`)
+- **Redirects** (`/posts/*`, `/tags/*`, `/blog/`, `/resume/`, `/now/`, `/uses/`, `/links/`,
+  `/things/*`, `/field-notes/`, `/stories/*`)
   are `handle` blocks with `redir * <to> permanent`: bare `redir` sorts after `try_files`,
   and without `*` the target parses as a matcher.
 - **Prelive** ([prelive.yml](.github/workflows/prelive.yml)), every same-repo PR: builds with

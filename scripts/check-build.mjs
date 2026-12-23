@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { runKbChecks } from "./kb-checks.mjs";
+import { runThingChecks } from "./thing-checks.mjs";
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, "out");
@@ -269,10 +270,17 @@ if (/not reporting/i.test(text(read(at("index.html"))))) {
 // Blocks that only report on the owner live elsewhere or nowhere: the coding time and the box
 // are gone, and the download counts sit on /stats/ with what each one does and does not show.
 {
-  const home = text(read(at("index.html")));
-  for (const gone of ["Coding time", "What people pull", "The box", "Shipping, from GitHub", "lines of code"]) {
-    if (home.includes(gone)) fail("R-43", at("index.html"), `the home page still has "${gone}"`);
+  const homeHtml = read(at("index.html"));
+  const home = text(homeHtml);
+  // The removed panels were <h2> heads; the same words in a thing's living
+  // paragraph ("The box has been rebuilt…") are content, not a panel.
+  const homeHeads = [...homeHtml.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)]
+    .map((m) => m[1].replace(/<[^>]*>/g, ""))
+    .join(" ");
+  for (const gone of ["Coding time", "What people pull", "The box", "Shipping, from GitHub"]) {
+    if (homeHeads.includes(gone)) fail("R-43", at("index.html"), `the home page still has the "${gone}" panel`);
   }
+  if (home.includes("lines of code")) fail("R-43", at("index.html"), 'the home page still has "lines of code"');
   if (!text(read(at("stats", "index.html"))).includes("What people pull")) {
     fail("R-43", at("stats", "index.html"), 'the "What people pull" panel is missing from /stats/');
   }
@@ -309,7 +317,7 @@ if (ORIGIN === PRODUCTION_URL) {
   else if (/^\s*Disallow:\s*\/\s*$/im.test(read(robots))) fail("R-15", robots, "production build disallows everything");
 }
 
-// ── What agents read (A-01..A-04) ────────────────────────────────────────────
+// ── What agents read (A-01..A-05) ────────────────────────────────────────────
 // scripts/agent-files.mjs writes /llms.txt and a Markdown file beside every docs
 // page and post. The sitemap is the list of pages that exist, so it is the oracle:
 // a docs page the index omits, or one with no Markdown, fails here.
@@ -334,10 +342,16 @@ if (ORIGIN === PRODUCTION_URL) {
     const publicSlugs = siteTs
       .split(/\n\s*slug: "/)
       .slice(1)
-      .filter((chunk) => chunk.slice(0, 500).match(/visibility: "(public|private)"/)?.[1] === "public")
+      .filter((chunk) => chunk.match(/visibility: "(public|private)"/)?.[1] === "public")
       .map((chunk) => chunk.slice(0, chunk.indexOf('"')));
     for (const slug of publicSlugs) {
       if (!text.includes(`${ORIGIN}/projects/${slug}/)`)) fail("A-04", llms, `does not list the public product ${slug}`);
+    }
+    const dossierMd = fs.readdirSync(at("projects")).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3));
+    for (const slug of publicSlugs) if (!dossierMd.includes(slug)) fail("A-05", at(`projects/${slug}.md`), "a public project has no Markdown dossier");
+    for (const slug of dossierMd) if (!publicSlugs.includes(slug)) fail("A-05", at(`projects/${slug}.md`), "a private project has a Markdown dossier");
+    for (const [, slug] of text.matchAll(/\/projects\/([^/)\s]+)\.md\b/g)) {
+      if (!publicSlugs.includes(slug)) fail("A-05", llms, `lists the Markdown dossier of ${slug}, which is not public`);
     }
   }
 }
@@ -515,6 +529,9 @@ for (const { file, html } of pages) {
 // Page-level checks stay pending until app/kb exists; KB_STRICT=1 enforces them now.
 const kbPending = runKbChecks({ root: ROOT, out: OUT, origin: ORIGIN, pages, fail });
 if (kbPending.length) console.log(`kb: pending until app/kb exists (KB_STRICT=1 enforces now): ${kbPending.join(", ")}`);
+
+// ── Things and atoms (WB-1 to WB-5), scripts/thing-checks.mjs ────────────
+runThingChecks({ root: ROOT, out: OUT, fail });
 
 for (const f of failures) console.log(f);
 const byReq = failures.reduce((acc, f) => ((acc[f.split(" ")[0]] = (acc[f.split(" ")[0]] ?? 0) + 1), acc), {});

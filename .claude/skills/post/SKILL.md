@@ -10,6 +10,12 @@ first, every time; this file is the procedure, not the rules. Write to
 `content/drafts/`, **never** `content/posts/` — moving a file there is the user's
 decision, not yours.
 
+## 0. Ask first whether it is an atom
+
+One figure, choice, gap or event of one thing is an atom, not a post: it goes on that
+thing's page with `npm run atom -- <update|proof|decision|question> <thing> <slug>`. Say so
+and stop here. A post is earned when an atom cannot hold the idea and the idea has a thesis.
+
 ## 1. Agree the post before writing it
 
 Settle three things with the user and say each back in one line:

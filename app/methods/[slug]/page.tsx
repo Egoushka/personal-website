@@ -5,6 +5,7 @@ import Byline from "@/components/Byline";
 import PostEnhancements from "@/components/PostEnhancements";
 import PostList from "@/components/PostList";
 import ProjectCard from "@/components/ProjectCard";
+import AtomSection from "@/components/thing/AtomSection";
 import Prose from "@/components/Prose";
 import { TocDisclosure, TocRail } from "@/components/Toc";
 import { ArrowLeft, Calendar } from "@/components/ui/icons";
@@ -13,6 +14,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { formatDate, getAllPosts, tableOfContents } from "@/lib/posts";
 import { getMethod, getMethodSlugs } from "@/lib/methods";
 import { getTopicUsage } from "@/lib/readings";
+import { getThing, getAtoms, getSideProofs } from "@/lib/things";
 import { TOPICS, isTopic, topicName } from "@/lib/topics";
 
 type Params = { slug: string };
@@ -44,6 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function MethodPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const method = getMethod(slug);
+  const atoms = getAtoms(slug);
   const toc = tableOfContents(method.content);
   const followed = method.projects.flatMap((s) => projects.filter((p) => p.slug === s));
   const stories = getAllPosts().filter((p) => method.posts.includes(p.slug));
@@ -93,6 +96,15 @@ export default async function MethodPage({ params }: { params: Promise<Params> }
         </div>
 
         <div className="max-w-[46rem]">
+          {atoms.length > 0 && (
+            <div className="mt-16 space-y-10" data-pagefind-body>
+              <AtomSection type="question" on={slug} atoms={atoms} />
+              <AtomSection type="proof" on={slug} proofs={getSideProofs(slug)} />
+              <AtomSection type="decision" on={slug} atoms={atoms} />
+              <AtomSection type="update" on={slug} atoms={atoms} />
+            </div>
+          )}
+
           <section className="mt-16" aria-labelledby="followed-in" data-pagefind-ignore>
             <h2 id="followed-in" className="text-sm font-medium text-muted-foreground">
               Followed in
@@ -107,6 +119,7 @@ export default async function MethodPage({ params }: { params: Promise<Params> }
                     lang: p.lang,
                     shape: p.shape,
                     status: p.status,
+                    question: getThing(p.slug)?.question ?? p.summary,
                     summary: p.summary,
                     repo: p.visibility === "public" && p.href ? p.href : undefined,
                   }}

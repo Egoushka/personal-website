@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { site, projects } from "@/lib/site";
-import { getAllPosts, getNotes } from "@/lib/posts";
+import { getAllPosts } from "@/lib/posts";
 import { getTopicUsage } from "@/lib/readings";
 import { getDocPages, getDocSources } from "@/lib/docs";
 import { getAllMethods } from "@/lib/methods";
+import { getAllAtoms, lastChange } from "@/lib/things";
 import { getChangelog, entries } from "@/lib/changelog";
 import { getShipped } from "@/lib/live";
 import { THREADS, threadHref } from "@/lib/project-threads";
@@ -26,8 +27,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((t) => t.total >= 2)
     .map((t) => t.slug);
 
-  // /notes/ by the same rule: below two notes it is `noindex` (app/notes/page.tsx).
-  const notes = getNotes();
+  // A dossier is as new as the newest dated thing on it. No live commits: they
+  // change with every build and the page does not show them.
+  const changelog = getChangelog();
+  const changed = (slug: string) => lastChange(slug, { changelog, live: null })?.date;
 
   return [
     { url: `${base}/`, lastModified: newest, changeFrequency: "monthly", priority: 1 },
@@ -52,16 +55,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
           })),
       ];
     })(),
-    ...(notes.length >= 2
-      ? [
-          {
-            url: `${base}/notes/`,
-            lastModified: notes.map((p) => p.updated ?? p.date).sort().at(-1),
-            changeFrequency: "weekly" as const,
-            priority: 0.6,
-          },
-        ]
-      : []),
+    {
+      url: `${base}/notes/`,
+      lastModified: getAllAtoms().map((a) => a.date).sort().at(-1),
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
     { url: `${base}/projects/`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/docs/`, changeFrequency: "monthly", priority: 0.7 },
     // Methods are not posts and stay out of the feeds, but not out of search (ADR 0008).
@@ -76,6 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/about/`, changeFrequency: "monthly", priority: 0.8 },
     ...projects.map((p) => ({
       url: `${base}/projects/${p.slug}/`,
+      lastModified: changed(p.slug),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),

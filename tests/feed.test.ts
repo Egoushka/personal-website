@@ -6,7 +6,9 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { xml2js } from "xml-js"; // feed's own dependency: a real, strict (sax) XML parser
 import { buildFeed } from "../lib/feed";
-import { getAllPosts, getNotes } from "../lib/posts";
+import { getAllPosts } from "../lib/posts";
+import { getAllAtoms, lastChange } from "../lib/things";
+import { getChangelog } from "../lib/changelog";
 import { getTopicUsage } from "../lib/readings";
 import { site } from "../lib/site";
 import { topicName } from "../lib/topics";
@@ -64,7 +66,7 @@ test("the sitemap lists no thin hub and no /links/", () => {
     assert.equal(urls.includes(`/topics/${t.slug}/`), t.total >= 2, t.slug);
   }
   for (const p of posts) assert.ok(urls.includes(`/writing/${p.slug}/`), p.slug);
-  assert.equal(urls.includes("/notes/"), getNotes().length >= 2, "/notes/ is a hub like a topic's");
+  assert.ok(urls.includes("/notes/"), "Field notes is listed whatever the number of notes");
 });
 
 // ── notes (ADR 0009), over fixture trees ────────────────────────────────────
@@ -91,6 +93,8 @@ function withPosts(extra: Record<string, string>) {
     for (const [slug, text] of Object.entries(extra)) fs.writeFileSync(path.join(into, `${slug}.md`), text);
     // The sitemap lists the changelog pages from this file.
     fs.cpSync("content/changelog", path.join(dir, "content", "changelog"), { recursive: true });
+    // And Field notes and the dossiers, dated by their atoms.
+    for (const d of ["things", "methods"]) fs.cpSync(path.join("content", d), path.join(dir, "content", d), { recursive: true });
     const load = (file: string) => `require(${JSON.stringify(path.resolve(file))})`;
     const run = spawnSync(
       process.execPath,
@@ -101,7 +105,7 @@ function withPosts(extra: Record<string, string>) {
         `process.chdir(${JSON.stringify(dir)});
         const feed = ${load("lib/feed.ts")}.buildFeed();
         console.log(JSON.stringify({
-          notes: ${load("lib/posts.ts")}.getNotes().map((p) => p.slug),
+          notes: ${load("lib/posts.ts")}.getAllPosts().filter((p) => p.kind === "note").map((p) => p.slug),
           sitemap: ${load("app/sitemap.ts")}.default(),
           json: JSON.parse(feed.json1()).items,
           rss: feed.rss2(),
@@ -124,12 +128,19 @@ function withPosts(extra: Record<string, string>) {
 const twoNotes = withPosts({ "first-note": note("2026-01-10"), "second-note": note("2026-02-01") });
 const listed = (r: ReturnType<typeof withPosts>) => r.sitemap.find((e) => e.url === `${site.url}/notes/`);
 
-test("notes: /notes/ lists the notes alone, newest first, and the sitemap lists it from two", () => {
-  const one = withPosts({ "first-note": note("2026-01-10") });
-  assert.deepEqual(one.notes, ["first-note"]);
-  assert.equal(listed(one), undefined, "one note is its own search result, as one post is a topic's");
+test("field notes: the sitemap lists /notes/ with no note post, dated by the newest atom", () => {
+  const newest = getAllAtoms().map((a) => a.date).sort().at(-1);
+  const none = withPosts({});
+  assert.deepEqual(none.notes, []);
+  assert.equal(listed(none)?.lastModified, newest);
   assert.deepEqual(twoNotes.notes, ["second-note", "first-note"]);
-  assert.equal(listed(twoNotes)?.lastModified, "2026-02-01", "dated by the newest note");
+  assert.equal(listed(twoNotes)?.lastModified, newest, "a note is a story: it does not date Field notes");
+});
+
+test("the sitemap dates a dossier by its newest atom, story or release", () => {
+  const entry = sitemap().find((e) => e.url === `${site.url}/projects/chronicle/`);
+  assert.ok(entry?.lastModified);
+  assert.equal(entry.lastModified, lastChange("chronicle", { changelog: getChangelog(), live: null })?.date);
 });
 
 test("notes: every feed carries a note with its kind as a category", () => {
@@ -225,7 +236,7 @@ test("shipped feed: getShipped reads public/live.json and adds the site's posts"
   }
 });
 
-test("shipped feed: the generator is wired, home and /shipped/ read it, old pages are gone", () => {
+test("shipped feed: the generator is wired, /shipped/ reads it, old pages are gone", () => {
   const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
   assert.equal(pkg.scripts.live, "node scripts/live.mjs");
   assert.match(pkg.scripts.build, /npm run live/);
@@ -233,8 +244,10 @@ test("shipped feed: the generator is wired, home and /shipped/ read it, old page
   assert.match(gen, /api\.github\.com/);
   assert.match(gen, /releases: true/);
   assert.match(gen, /"live\.json"/);
-  assert.match(fs.readFileSync("app/page.tsx", "utf8"), /ShippedFeed/);
-  assert.match(fs.readFileSync("app/shipped/page.tsx", "utf8"), /getShipped/);
+  const shipped = fs.readFileSync("app/shipped/page.tsx", "utf8");
+  assert.match(shipped, /getShipped/);
+  assert.match(shipped, /ShippedFeed/);
+  assert.match(fs.readFileSync("app/page.tsx", "utf8"), /<Bench \/>/);
   for (const old of ["app/now/page.tsx", "app/lab/page.tsx", "app/changelog/page.tsx", "scripts/now.mjs"]) {
     assert.equal(fs.existsSync(old), false, `${old} is gone`);
   }
@@ -249,3 +262,22 @@ test("shipped feed: /now, /changelog and /lab redirect to /shipped/ at the edge"
   for (const from of ["/now/", "/changelog/", "/lab/"]) assert.ok(ctest.includes(`moved ${from} /shipped/`));
 });
 
+test("the names on the page redirect to the addresses that hold them", () => {
+  const caddy = fs.readFileSync("deploy/Caddyfile", "utf8");
+  const ctest = fs.readFileSync("scripts/caddy-test.sh", "utf8");
+  for (const [names, to] of [
+    ["/things /things/", "/projects/"],
+    ["/field-notes /field-notes/", "/notes/"],
+    ["/stories /stories/", "/writing/"],
+  ]) {
+    assert.match(caddy, new RegExp(`(@\\w+) path ${names}\\s*handle \\1 \\{\\s*redir \\* ${to} permanent\\s*\\}`));
+    for (const from of names.split(" ")) assert.ok(ctest.includes(`moved ${from} ${to}`), from);
+  }
+  for (const [from, to] of [["things", "projects"], ["stories", "writing"]]) {
+    assert.match(
+      caddy,
+      new RegExp(`@(\\w+) path_regexp \\1 \\^/${from}/\\(\\.\\+\\)\\$\\s*handle @\\1 \\{\\s*redir \\* /${to}/\\{re\\.\\1\\.1\\} permanent\\s*\\}`),
+    );
+    assert.match(ctest, new RegExp(`moved /${from}/[\\w-]+/ /${to}/`));
+  }
+});

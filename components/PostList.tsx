@@ -6,8 +6,8 @@ import KindLabel from "@/components/KindLabel";
 import { cn } from "@/lib/utils";
 
 /**
- * The post row, shared by the home page, /notes/, a project's page and a
- * topic page: date, title, the one-line description, reading time, and "Note"
+ * The post row, shared by the home page, a method's page and a topic
+ * page: date, title, the one-line description, reading time, and "Note"
  * on a note. The whole row is the link's target; the title is the only link in it.
  */
 export default function PostList({
@@ -43,7 +43,7 @@ export default function PostList({
                   <Lang text={p.title} lang={p.cyrillic} />
                 </Link>
               </h3>
-              <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted-foreground">{p.description}</p>
+              <p className="mt-1 text-note leading-relaxed text-muted-foreground">{p.description}</p>
               <p className="mt-2 text-xs text-muted-foreground">
                 {kinds && <KindLabel kind={p.kind} />}{" "}
                 {!dates && (

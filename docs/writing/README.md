@@ -6,12 +6,13 @@ one thing here that never expires (ADR 0002): what ships is what stays. Most of
 it is enforced — by `npm run validate`, `npm run evidence` and the `/post` and
 `/review-post` skills — and the rest is what `/review-post` reads for.
 
-## Three kinds of page
+## What goes where
 
 | | What it is | Where | Changes |
 |---|---|---|---|
 | **Post** | A dated story with a finding | `/writing/<slug>/` | Only by correction (`updated` + `correction`) |
 | **Docs** | How to use one tool, versioned with it | `/projects/<slug>/docs/` | With each release of the tool |
+| **Atoms** | One figure, choice, gap or event of one thing | On the thing's own page | An answer or a reversal is a new atom |
 | **Methods** | How I work, where two or more projects do it the same way | `/methods/<slug>/` | Kept current, dated "last reviewed" |
 
 Docs are written in the tool's own repository and the site renders a copy at a
@@ -68,6 +69,52 @@ post has that slug.
 lists the methods that name it, and a post in `posts` ends with one line
 linking the method.
 
+## Atoms
+
+An atom is one small piece attached to a project or a method
+([ADR 0015](../adr/0015-things-and-atoms.md)): `content/things/<thing>/<slug>.md`.
+Try an atom first. A post is earned when an atom cannot hold the idea and the idea
+has a thesis.
+
+`npm run atom -- <type> <thing> <slug>` writes the skeleton into
+`content/drafts/things/<thing>/`, and `npm run validate -- --draft <thing>/<slug>`
+checks it. Publishing is a move into `content/things/<thing>/`.
+
+| Type | Its fields | Its body |
+|---|---|---|
+| `update` | none | what happened: five lines, 60 words at most |
+| `proof` | `label` (48 characters), `value` (24) | what the figure means and where it stops: one to three sentences |
+| `decision` | `choice`, `over`, `cost`, `status` | why |
+| `question` | `question`, `settles`, `state` | what I know so far |
+
+- `status` is `standing` or `reversed`, and a reversed one names the decision that
+  replaced it in `reversedBy`. `state` is `open` or `answered`, and an answered one
+  names the proof or decision in `answeredBy`.
+- Every atom has a `type` and a `date`: the day it was true, asked or decided. `also`
+  lists other things whose pages show it too. No title, topics or heading.
+- **Evidence.** A proof always names its evidence, and any other atom does when it
+  states a figure. `story` is a post slug, and every number in the atom must be in
+  that post. `ref` is a file at a commit, which `npm run readings` opens. `source` is
+  an `https` URL, a file at a commit, `= a formula` over literal numbers (a proof's
+  value only), or a named command with its date.
+- A private project's atom has no `ref`, repository URL, path or commit.
+- A figure already in the project's `readings` stays there. When its value next
+  changes, it moves to a proof atom. One label is never both.
+
+A project's own file is `content/things/<slug>/index.md`: the `question` it asks (90
+characters), `bench: true` for the three in front of each thread, where it stands in
+one to four sentences, and an optional `headline`:
+
+```yaml
+headline:
+  from: "proof:recall-at-the-cut"   # or reading:<label>, live:containers, live:downloads
+  figure: "0.75"                    # 9 characters, and in the target's value
+  unit: "recall at the cut, over 16 cases"
+```
+
+A `live:` headline leaves out `figure` and has a `fallback` with the `value` last read
+and the day in `read`. A method has no `index.md`; its own file is its body.
+
 ## A post starts as one sentence
 
 Before any prose: the thesis, one sentence, in the evidence pack's `Thesis:`
@@ -108,8 +155,8 @@ ships without padding. It opens on the number or the surprise, with what I expec
 does not tell you, in a paragraph or one short section. It owes the same evidence
 pack and validator as any post; past 800 words the validator warns that it has
 outgrown the kind. No `##` heading, or one over that last part: two draw a
-contents list. Lists and feeds label it "Note", [`/notes/`](../../app/notes/page.tsx)
-lists the notes alone, and its address is `/writing/<slug>/` like every post
+contents list. Lists and feeds label it "Note", it sits with the
+other stories on `/writing/`, and its address is `/writing/<slug>/` like every post
 ([ADR 0009](../adr/0009-a-note-is-a-short-post.md)).
 
 Every kind ends its story by saying what it does not know or has not built — "What
@@ -353,8 +400,8 @@ reference, not this list.
 6. Move the file to `content/posts/` on a branch and open a pull request: CI runs
    every gate, and prelive publishes a preview on the tailnet.
 7. Merge. The deploy is the merge.
-8. If the post changes what a project page says, change `lib/site.ts` in the same
-   pull request.
+8. If the post changes what a project page says, change `lib/site.ts` or the
+   project's `content/things/<slug>/` in the same pull request.
 9. A LinkedIn version with `linkedin-post`, from the same pack, linking the post.
 
 ## Several posts at once

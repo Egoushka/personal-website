@@ -330,6 +330,22 @@ test("readings: a reading's ref is opened at its commit, and --latest warns wher
     const past = run();
     assert.equal(past.status, 1, past.stdout + past.stderr);
     assert.match(past.stderr, /ERROR lib\/site\.ts:6: FETCH FAILED README\.md ends at line 1, before #L2/);
+
+    fs.writeFileSync(path.join(dir, "lib", "site.ts"), site(`o/r@${old}:README.md`));
+    fs.mkdirSync(path.join(dir, "content", "things", "attest"), { recursive: true });
+    const proof = (value: string) =>
+      fs.writeFileSync(
+        path.join(dir, "content", "things", "attest", "countries.md"),
+        `---\ntype: proof\ndate: "2026-12-01"\nlabel: Countries checked\nvalue: "${value}"\nref: o/r@${old}:README.md\n---\n`,
+      );
+    proof("87");
+    const atom = run();
+    assert.equal(atom.status, 0, atom.stdout + atom.stderr);
+    assert.match(atom.stdout, /\n2 reading\(s\) and 1 atom\(s\) with a ref — 0 error\(s\)/);
+    proof("88");
+    const wrong = run();
+    assert.equal(wrong.status, 1, wrong.stdout + wrong.stderr);
+    assert.match(wrong.stderr, /ERROR content\/things\/attest\/countries\.md: .*"Countries checked": "88"/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
     fs.rmSync(clone.dir, { recursive: true, force: true });

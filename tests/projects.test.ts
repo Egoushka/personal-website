@@ -4,7 +4,7 @@ import { figuresOf, groupProjects, type ProjectRow } from "../lib/project-rows";
 import { projects } from "../lib/site";
 
 const row = (slug: string, over: Partial<ProjectRow> = {}): ProjectRow => ({
-  slug, name: slug, lang: "C#", shape: "library", status: "running", summary: "s",
+  slug, name: slug, lang: "C#", shape: "library", status: "running", question: "q", summary: "s",
   visibility: "public", posts: 0, featured: false, topics: [], ...over,
 });
 const slugs = (rows: ProjectRow[]) => rows.map((r) => r.slug);

@@ -33,7 +33,7 @@ function Section({ id, label, note, rows, wide }: { id: string; label: string; n
           {label}
         </h2>
         <p className="text-sm text-muted-foreground tabular-nums">
-          {plural(rows.length, "project", "projects")}
+          {plural(rows.length, "thing", "things")}
           {note && <> · {note}</>}
         </p>
       </div>
@@ -87,34 +87,37 @@ export default function ProjectFilter({
           </ul>
         </div>
 
-        <ul className="filter-bar flex flex-wrap gap-2" aria-label="Filter by topic">
-          <li>
-            <button
-              type="button"
-              className={chip}
-              aria-pressed={!filtered}
-              data-umami-event="filter-projects-clear"
-              onClick={() => { setTopic(null); setPublicOnly(false); setThread(null); }}
-            >
-              All <span className={chipCount}>{projects.length}</span>
-            </button>
-          </li>
-          {topics.map((t) => (
-            <li key={t.slug}>
+        <div className="filter-row flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-sm text-muted-foreground" id="filter-topic">Topic</span>
+          <ul className="filter-bar flex flex-wrap gap-2" aria-labelledby="filter-topic">
+            <li>
               <button
                 type="button"
                 className={chip}
-                aria-pressed={topic === t.slug}
-                data-umami-event="filter-projects"
-                data-umami-event-topic={t.slug}
-                data-umami-event-on={topic === t.slug ? "off" : "on"}
-                onClick={() => setTopic((a) => (a === t.slug ? null : t.slug))}
+                aria-pressed={!filtered}
+                data-umami-event="filter-projects-clear"
+                onClick={() => { setTopic(null); setPublicOnly(false); setThread(null); }}
               >
-                {t.name}
+                All <span className={chipCount}>{projects.length}</span>
               </button>
             </li>
-          ))}
-        </ul>
+            {topics.map((t) => (
+              <li key={t.slug}>
+                <button
+                  type="button"
+                  className={chip}
+                  aria-pressed={topic === t.slug}
+                  data-umami-event="filter-projects"
+                  data-umami-event-topic={t.slug}
+                  data-umami-event-on={topic === t.slug ? "off" : "on"}
+                  onClick={() => setTopic((a) => (a === t.slug ? null : t.slug))}
+                >
+                  {t.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="filter-row flex flex-wrap items-center gap-2">
           <span className="mr-1 text-sm text-muted-foreground" id="filter-code">Code</span>
@@ -128,7 +131,7 @@ export default function ProjectFilter({
                 data-umami-event-to={publicOnly ? "all" : "public"}
                 onClick={() => setPublicOnly((v) => !v)}
               >
-                Public repository <span className={chipCount}>{publicTotal}<span className="visually-hidden"> projects</span></span>
+                Public repository <span className={chipCount}>{publicTotal}<span className="visually-hidden"> things</span></span>
               </button>
             </li>
           </ul>
@@ -138,8 +141,8 @@ export default function ProjectFilter({
       {/* Announces the count after a filter; the page figures already show it. */}
       <span className="sort-count visually-hidden" aria-live="polite">
         {shown.length === projects.length
-          ? plural(projects.length, "project", "projects")
-          : `${shown.length} of ${projects.length} projects`}
+          ? plural(projects.length, "thing", "things")
+          : `${shown.length} of ${projects.length} things`}
       </span>
 
       <Section id="pj-featured" label="Built for other people" note="you can run these" rows={featured} wide />

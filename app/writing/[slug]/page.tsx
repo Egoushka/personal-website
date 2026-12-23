@@ -74,7 +74,7 @@ export default async function PostPage(
   const methods = getPostMethods(slug);
 
   return (
-    <Shell current="writing">
+    <Shell>
       <BlogPostingLd post={post} />
       <PostEnhancements key={slug} />
 

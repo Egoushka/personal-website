@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Bricolage_Grotesque } from "next/font/google";
+import { Inter, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import { site, feedTypes, isPrelive } from "@/lib/site";
 import { WAYMARK_REMEMBER } from "@/lib/waymark";
 import { FLYING_LOADER } from "@/lib/flying";
@@ -34,6 +34,14 @@ const display = Bricolage_Grotesque({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-bricolage",
+});
+
+// Figures, paths, hashes and code. Self-hosted so the loud figures read the
+// same on Linux and Windows as they do on a Mac, where the system mono is SF Mono.
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains",
 });
 
 export const metadata: Metadata = {
@@ -75,7 +83,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${prose.variable} ${display.variable}`}
+      className={`${prose.variable} ${display.variable} ${mono.variable}`}
     >
       <body>
         {/*

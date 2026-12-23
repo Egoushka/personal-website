@@ -11,22 +11,18 @@ const STRETCH = "after:absolute after:inset-0 after:rounded-xl";
 /**
  * The end of a post: one post to read and one thing to try. Each link carries a
  * `data-umami-event`, so a click is counted without script (the Waymark tracker reads
- * the attribute). `from` is the page that showed it; `event` is `next` at the
- * end of a post and `home` on the home page, giving next-read, next-try,
- * home-read and home-try.
+ * the attribute). `from` is the page that showed it.
  */
-export default function NextStep(
-  { step, from, event = "next", heading = "Next" }: { step: Step; from: string; event?: "next" | "home"; heading?: string },
-) {
+export default function NextStep({ step, from }: { step: Step; from: string }) {
   const { read, tryIt } = step;
   if (!read && !tryIt) return null;
   return (
-    <section className="mt-14" aria-labelledby={`${event}-step`} data-pagefind-ignore>
-      <h2 id={`${event}-step`} className="text-sm font-medium text-muted-foreground">
-        {heading}
+    <section className="mt-14" aria-labelledby="next-step" data-pagefind-ignore>
+      <h2 id="next-step" className="text-sm font-medium text-muted-foreground">
+        Next
       </h2>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        {read && <ReadCard post={read} from={from} event={event} />}
+        {read && <ReadCard post={read} from={from} />}
         {tryIt && (
           <div className={CARD}>
             <div className="min-w-0">
@@ -36,7 +32,7 @@ export default function NextStep(
                     href={tryIt.href}
                     rel="noopener"
                     className={STRETCH}
-                    data-umami-event={`${event}-try`}
+                    data-umami-event="next-try"
                     data-umami-event-from={from}
                     data-umami-event-target={tryIt.href}
                   >
@@ -47,7 +43,7 @@ export default function NextStep(
                     prefetch={false}
                     href={tryIt.href}
                     className={STRETCH}
-                    data-umami-event={`${event}-try`}
+                    data-umami-event="next-try"
                     data-umami-event-from={from}
                     data-umami-event-target={tryIt.href}
                   >
@@ -65,7 +61,7 @@ export default function NextStep(
   );
 }
 
-function ReadCard({ post, from, event }: { post: PostMeta; from: string; event: string }) {
+function ReadCard({ post, from }: { post: PostMeta; from: string }) {
   return (
     <div className={CARD}>
       <div className="min-w-0">
@@ -74,7 +70,7 @@ function ReadCard({ post, from, event }: { post: PostMeta; from: string; event: 
             prefetch={false}
             href={`/writing/${post.slug}/`}
             className={STRETCH}
-            data-umami-event={`${event}-read`}
+            data-umami-event="next-read"
             data-umami-event-from={from}
             data-umami-event-target={post.slug}
           >
