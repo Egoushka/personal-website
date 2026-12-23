@@ -26,8 +26,8 @@ test("new: a draft from the kind's skeleton, dated today, and an empty evidence 
     assert.match(fs.readFileSync(path.join(dir, "content", "drafts", "a-post.evidence.md"), "utf8"), /^Thesis: TODO/m);
 
     const note = run("note", "a-note");
-    assert.equal(note.status, 0, note.stderr);
-    assert.equal(matter(fs.readFileSync(path.join(dir, "content", "drafts", "a-note.md"), "utf8")).data.kind, "note");
+    assert.equal(note.status, 2, "note stays valid for old files but is no longer offered");
+    assert.match(note.stderr, /usage: npm run new -- <finding\|incident\|build> <slug>/);
 
     assert.equal(run("finding", "a-post").status, 1, "an existing draft is never overwritten");
     fs.mkdirSync(path.join(dir, "content", "posts"));

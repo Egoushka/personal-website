@@ -49,6 +49,7 @@ const context = (): AtomContext => ({
     parseAtom("open-thing/recall", file(VALID.proof.data, VALID.proof.body)),
     parseAtom("open-thing/other-choice", file(VALID.decision.data, VALID.decision.body)),
     parseAtom("a-method/shared", file({ ...VALID.update.data, also: ["open-thing"] }, VALID.update.body)),
+    parseAtom("a-method/answer", file({ ...VALID.proof.data, label: "Reply", value: "yes", also: ["open-thing"] }, "One run.")),
   ],
   readings: [{ project: "open-thing", label: "Tests", value: "97, 0 failed", source: "dotnet test, 12 projects" }],
   stories: new Map([["measured", "Recall was 0.75 over 16 cases, 0.8125 across candidates."]]),
@@ -137,9 +138,32 @@ test("atoms: a question ends in a question mark, says what settles it, and an an
   fails(/state must be/, "question", { state: "closed" });
   passes("question", { state: "answered", answeredBy: "recall" });
   passes("question", { state: "answered", answeredBy: "other-choice" });
+  passes("question", { state: "answered", answeredBy: "answer" }, undefined, "open-thing/mine");
+  passes("question", { state: "answered", answeredBy: "a-method/answer" }, undefined, "a-method/mine");
   fails(/answeredBy is required/, "question", { state: "answered" });
   fails(/answeredBy "shared" is not a proof or decision/, "question", { state: "answered", answeredBy: "shared" });
+  fails(/answeredBy "nowhere\/answer" is not a proof or decision/, "question", { state: "answered", answeredBy: "nowhere/answer" });
   fails(/answeredBy is only for/, "question", { answeredBy: "recall" });
+});
+
+test("atoms: a private thing's question and unit are checked for repository traces too", () => {
+  const ctx = {
+    ...context(),
+    atoms: [
+      ...context().atoms,
+      parseAtom("shut-thing/mine", file({ ...VALID.proof.data, source: "https://example.com/run" }, "One run.")),
+    ],
+  };
+  const question = parseThing(
+    "shut-thing",
+    `---\nquestion: "Does it name o/tool.cs?"\nheadline:\n  from: "proof:mine"\n  figure: "1"\n  unit: "one run"\n---\nIt waits.\n`,
+  );
+  assert.ok(thingProblems(question, ctx).some((p) => p.includes("repository path")));
+  const unit = parseThing(
+    "shut-thing",
+    `---\nquestion: "Does it work?"\nheadline:\n  from: "proof:mine"\n  figure: "1"\n  unit: "in o/tool.cs"\n---\nIt waits.\n`,
+  );
+  assert.ok(thingProblems(unit, ctx).some((p) => p.includes("repository path")));
 });
 
 test("atoms: Cyrillic text declares its language", () => {

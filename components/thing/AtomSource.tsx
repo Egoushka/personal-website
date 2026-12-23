@@ -3,7 +3,7 @@ import Link from "next/link";
 import { repoOf } from "@/lib/changelog";
 import { getAllPosts } from "@/lib/posts";
 import { projects } from "@/lib/site";
-import { sourceParts } from "@/lib/source-parts.mjs";
+import { sourceParts, sourceText } from "@/lib/source-parts.mjs";
 import type { Atom } from "@/lib/things";
 import Lang from "@/components/Lang";
 
@@ -27,7 +27,7 @@ export function Source({ source, refText }: { source?: string; refText?: string 
   const file = refText && !source?.includes(refText) ? refText : undefined;
   return (
     <span data-source="">
-      {source && <SourceText source={source.replace(/^=\s*/, "computed as ")} />}
+      {source && <SourceText source={sourceText(source)} />}
       {source && file && ", "}
       {file && <SourceText source={file} />}
     </span>

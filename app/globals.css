@@ -244,8 +244,8 @@
   --radius-2xl: calc(var(--radius) + 8px);
 
   /* Inter reads everything; Bricolage Grotesque sets display titles only, never
-     below ~26px; code and figures use the system monospace. All self-hosted
-     through next/font (app/layout.tsx). */
+     below ~26px; code and figures use JetBrains Mono. All self-hosted through
+     next/font (app/layout.tsx). */
   --color-good: var(--good);
   --color-good-bg: var(--good-bg);
   --color-warn: var(--warn);

@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { atomAnchor, type Atom as ParsedAtom } from "@/lib/atoms.mjs";
+import { atomAnchor, successorAtom, type Atom as ParsedAtom } from "@/lib/atoms.mjs";
 import { formatDay } from "@/lib/dates";
 import { atomHref, getAllAtoms, getThing, type Atom, type Proof } from "@/lib/things";
 import { cn } from "@/lib/utils";
@@ -58,8 +58,7 @@ const Term = ({ name, children }: { name: string; children: React.ReactNode }) =
 
 /** The atom that answered or reversed this one, written `slug` or `thing/slug`. */
 function Successor({ of, to, label }: { of: Atom; to: string; label: string }) {
-  const [slug, thing = of.thing] = to.split("/").reverse();
-  const hit = getAllAtoms().find((a) => a.slug === slug && a.thing === thing);
+  const hit = successorAtom(getAllAtoms() as ParsedAtom[], of.thing, to);
   if (!hit) return <span>{label}</span>;
   return (
     <Link className="link" prefetch={false} href={atomHref(hit)}>

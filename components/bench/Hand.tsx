@@ -6,7 +6,7 @@ import Lang from "@/components/Lang";
 import { formatDay } from "@/lib/dates";
 import { getAllPosts } from "@/lib/posts";
 import type { Project } from "@/lib/site";
-import { sourceParts } from "@/lib/source-parts.mjs";
+import { sourceParts, sourceText } from "@/lib/source-parts.mjs";
 import type { Atom, LastChange, ResolvedHeadline, Thing } from "@/lib/things";
 
 const KIND: Record<LastChange["kind"], string> = {
@@ -34,7 +34,7 @@ function From({ headline }: { headline: ResolvedHeadline }) {
     );
   }
   const text = (source?: string) =>
-    source && sourceParts(source.replace(/^=\s*/, "computed as "), () => false).map((p) => p.text).join("");
+    source && sourceParts(sourceText(source), () => false).map((p) => p.text).join("");
   if (from.kind === "reading") return text(from.source);
   const story = getAllPosts().find((p) => p.slug === from.atom.story);
   return (

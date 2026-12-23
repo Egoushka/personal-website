@@ -119,6 +119,7 @@ Decisions Yehor approved. A refinement may not weaken any of them (`ui-design` c
 - ADR 0007: shadcn/ui on Tailwind v4, with tokens in `app/globals.css`.
 - `.claude/rules/styling.md`: dark is the default; the green-teal `brand` is the one colour; Inter for text and Bricolage Grotesque for titles only.
 - 2026-12-23 (Workbench): the 2026-11-11 status pill holds on every page but the bench: 26 px, bordered, semibold, now with the state's shape inside (`StatusBadge`). The bench keeps the bare shape and word on its rows. No new surface names a city, so the 2026-11-11 location entry needs no exception.
+- 2026-12-23 (Workbench): figures, paths and hashes use the self-hosted JetBrains Mono in place of system mono, so the loud figures read the same on every platform. Inter for text and Bricolage Grotesque for titles only are unchanged.
 
 ## Changelog
 

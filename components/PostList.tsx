@@ -6,7 +6,7 @@ import KindLabel from "@/components/KindLabel";
 import { cn } from "@/lib/utils";
 
 /**
- * The post row, shared by the home page, a method's page and a topic
+ * The post row, shared by Stories, a method's page and a topic
  * page: date, title, the one-line description, reading time, and "Note"
  * on a note. The whole row is the link's target; the title is the only link in it.
  */

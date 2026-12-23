@@ -10,9 +10,12 @@ import { POST_KINDS } from "../lib/post-kinds.mjs";
 import { initPack } from "../lib/evidence.mjs";
 import { draftsDir } from "../lib/drafts.mjs";
 
+// `note` stays valid for existing posts, but new writing is a story with room
+// for its evidence, so the script does not offer it.
+const NEW_KINDS = POST_KINDS.filter((kind) => kind !== "note");
 const [kind, slug] = process.argv.slice(2);
-if (!POST_KINDS.includes(kind) || !slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
-  console.error(`usage: npm run new -- <${POST_KINDS.join("|")}> <slug>  (lowercase kebab-case; it becomes the URL)`);
+if (!NEW_KINDS.includes(kind) || !slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+  console.error(`usage: npm run new -- <${NEW_KINDS.join("|")}> <slug>  (lowercase kebab-case; it becomes the URL)`);
   process.exit(2);
 }
 

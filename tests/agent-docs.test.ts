@@ -89,7 +89,17 @@ test("doc set: a waiver covers a real gap with a reason and an issue, and a clos
 
 test("agent docs: a dossier's Markdown has the question, the answer, every atom with its evidence, and the stories", () => {
   const sha = "abc1234def";
-  const proof = { slug: "p", thing: "tool", type: "proof", date: "2026-12-01", label: "Score", value: "9 of 10", source: `o/tool@${sha}:EVAL.md#L3-5`, body: "" };
+  const proof = {
+    slug: "p",
+    thing: "tool",
+    type: "proof",
+    date: "2026-12-01",
+    label: "Score",
+    value: "9 of 10",
+    source: `o/tool@${sha}:EVAL.md#L3-5`,
+    body: "Over one run. It says nothing about another repository.",
+    story: "s",
+  };
   const md = thingMarkdown({
     origin,
     project: { slug: "tool", name: "Tool", status: "running", summary: "Sums.", description: "Long." },
@@ -100,16 +110,19 @@ test("agent docs: a dossier's Markdown has the question, the answer, every atom 
       { slug: "d", thing: "tool", type: "decision", date: "2026-12-03", choice: "One file", over: "Two", cost: "Size", status: "reversed", story: "s", body: "See [it](/about/)." },
       proof,
     ],
-    proofs: [
-      { kind: "proof", label: "Score", value: "9 of 10", atom: proof },
-      { kind: "reading", label: "Size", value: "2 MB", source: "the release", ref: `o/hidden@${sha}:SIZE.md` },
-    ],
+    // Production passes getSideProofs(): the headline proof is already in Answer today.
+    proofs: [{ kind: "reading", label: "Size", value: "2 MB", source: "the release", ref: `o/hidden@${sha}:SIZE.md` }],
     stories: [{ slug: "s", title: "The story", date: "2026-12-03" }],
     isPublic: (repo: string) => repo === "o/tool",
   });
   assert.match(md, /^# Tool\n\n> Does it work\?\n/);
   assert.ok(md.includes(`- Page: ${origin}/projects/tool/`));
-  assert.ok(md.includes("9 of 10\n\nSource: [EVAL.md at abc1234](https://github.com/o/tool/blob/abc1234def/EVAL.md#L3-L5)"));
+  assert.ok(
+    md.includes(
+      "9 of 10\n\nOver one run. It says nothing about another repository.\n\nSource: 2026-12-01, [EVAL.md at abc1234](https://github.com/o/tool/blob/abc1234def/EVAL.md#L3-L5), [The story](https://example.test/writing/s.md)",
+    ),
+  );
+  assert.ok(!md.includes("## Proofs\n\n- **2026-12-01**"), "the headline proof is not repeated under Proofs");
   assert.match(md, /## Open questions\n\n- \*\*2026-12-02\*\* On Windows\?\n  - Settled by: A run there/);
   assert.match(md, /\*\*2026-12-03\*\* \(reversed\) One file\n  - Over: Two\n  - Cost: Size\n  - See \[it\]\(https:\/\/example\.test\/about\/\)\./);
   assert.ok(md.includes(`- [The story](${origin}/writing/s.md), 2026-12-03`));
