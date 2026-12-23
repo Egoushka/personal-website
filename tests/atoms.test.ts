@@ -164,6 +164,23 @@ test("atoms: a private thing's question and unit are checked for repository trac
     `---\nquestion: "Does it work?"\nheadline:\n  from: "proof:mine"\n  figure: "1"\n  unit: "in o/tool.cs"\n---\nIt waits.\n`,
   );
   assert.ok(thingProblems(unit, ctx).some((p) => p.includes("repository path")));
+  const linked = parseThing(
+    "shut-thing",
+    `---\nquestion: "Does it work?"\nheadline:\n  from: "proof:mine"\n  figure: "1"\n  unit: "one run"\n---\nSee [the repo](https://github.com/o/tool).\n`,
+  );
+  assert.ok(thingProblems(linked, ctx).some((p) => p.includes("repository URL")));
+});
+
+test("atoms: successor pointers resolve by allowed type even when slugs repeat across things", () => {
+  const question = parseAtom(
+    "open-thing/speed",
+    file({ ...VALID.question.data, state: "answered", answeredBy: "speed" }, "Mine."),
+  );
+  const proof = parseAtom(
+    "a-method/speed",
+    file({ ...VALID.proof.data, label: "Reply", value: "1", also: ["open-thing"] }, "One run."),
+  );
+  assert.deepEqual(atomProblems(question, { ...context(), atoms: [proof, question] }), []);
 });
 
 test("atoms: Cyrillic text declares its language", () => {

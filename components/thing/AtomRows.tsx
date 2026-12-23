@@ -57,8 +57,8 @@ const Term = ({ name, children }: { name: string; children: React.ReactNode }) =
 );
 
 /** The atom that answered or reversed this one, written `slug` or `thing/slug`. */
-function Successor({ of, to, label }: { of: Atom; to: string; label: string }) {
-  const hit = successorAtom(getAllAtoms() as ParsedAtom[], of.thing, to);
+function Successor({ of, to, label, types }: { of: Atom; to: string; label: string; types: ("proof" | "decision")[] }) {
+  const hit = successorAtom(getAllAtoms() as ParsedAtom[], of.thing, to, types);
   if (!hit) return <span>{label}</span>;
   return (
     <Link className="link" prefetch={false} href={atomHref(hit)}>
@@ -115,7 +115,7 @@ export function DecisionRow({ atom, on }: { atom: Atom; on: string }) {
         {reversed && (
           <>
             <span className="text-muted-foreground">
-              {atom.reversedBy ? <Successor of={atom} to={atom.reversedBy} label="Reversed" /> : "Reversed"}:
+              {atom.reversedBy ? <Successor of={atom} to={atom.reversedBy} label="Reversed" types={["decision"]} /> : "Reversed"}:
             </span>{" "}
           </>
         )}
@@ -146,7 +146,7 @@ export function QuestionRow({ atom, on }: { atom: Atom; on: string }) {
         {atom.state === "answered" && (
           <>
             <span className="text-muted-foreground">
-              {atom.answeredBy ? <Successor of={atom} to={atom.answeredBy} label="Answered" /> : "Answered"}:
+              {atom.answeredBy ? <Successor of={atom} to={atom.answeredBy} label="Answered" types={["proof", "decision"]} /> : "Answered"}:
             </span>{" "}
           </>
         )}
