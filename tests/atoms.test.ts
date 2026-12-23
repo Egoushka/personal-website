@@ -180,6 +180,7 @@ test("atoms: successor pointers resolve by allowed type even when slugs repeat a
     "a-method/speed",
     file({ ...VALID.proof.data, label: "Reply", value: "1", also: ["open-thing"] }, "One run."),
   );
+  assert.deepEqual(atomProblems(question, { ...context(), atoms: [question, proof] }), []);
   assert.deepEqual(atomProblems(question, { ...context(), atoms: [proof, question] }), []);
 });
 
