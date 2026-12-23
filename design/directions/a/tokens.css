@@ -6,7 +6,7 @@
   --s-1: .25rem; --s-2: .5rem; --s-3: 1rem; --s-4: 1.5rem; --s-5: 2.5rem; --s-6: 4rem; --s-7: clamp(4rem, 9vw, 8rem);
   --gutter: clamp(1.25rem, 5vw, 5rem); --wide: 74rem; --read: 40rem; --r-btn: 99px; --r-pic: 1.25rem;
   --ink: oklch(.27 .05 265); --ink-2: oklch(.4 .05 265); --ground: oklch(.975 .012 85); --edge: oklch(.55 .05 265);
-  --dawn: oklch(.86 .085 48); --early: oklch(.94 .06 88); --noon: oklch(.89 .055 230); --after: oklch(.92 .07 95); --gold: oklch(.85 .105 68); --dusk: oklch(.72 .125 30); --night: oklch(.27 .075 275); --deep: oklch(.2 .055 275);
+  --dawn: oklch(.86 .085 48); --early: oklch(.94 .06 88); --noon: oklch(.89 .055 230); --after: oklch(.92 .07 95); --gold: oklch(.85 .105 68); --dusk: oklch(.785 .105 32); --night: oklch(.27 .075 275); --deep: oklch(.2 .055 275);
   --sun: oklch(.985 .025 95); --sun-ink: oklch(.36 .09 265); --glyph-2: oklch(.83 .13 75); --moon: oklch(.93 .02 260); --hill: oklch(.36 .06 225); --hill-2: oklch(.46 .065 215); --window: oklch(.88 .15 85);
   --night-ink: oklch(.96 .012 260); --night-ink-2: oklch(.84 .03 265);
   --btn: var(--ink); --on-btn: oklch(.98 .01 90); --btn-hover: oklch(.36 .07 265); --focus: oklch(.45 .2 265); --mark: var(--ink); --on-mark: var(--ground);
