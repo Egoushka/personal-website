@@ -17,8 +17,9 @@ what must stay true and how each point is checked.
 
 Verified live on Umami on 2026-11-30: named events arrived, consented sessions carried `distinct_id` and `/` set no
 cookie. Moved to Waymark on 2026-12-20 with the same cookie contract; the tracker reads `visitor-id` on ingest and
-`identify(uuid)` joins earlier cookieless visits. `node scripts/weekly-report.mjs` prints the current counts (it needs
-`WAYMARK_MCP_TOKEN`).
+`identify(uuid)` joins earlier cookieless visits. `node scripts/weekly-report.mjs` prints current Waymark traffic,
+action and business figures (it needs `WAYMARK_MCP_TOKEN`); it does not re-check the `distinct_id` or cookie points
+above.
 
 ## Compliance notes
 
