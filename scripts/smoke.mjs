@@ -26,8 +26,9 @@ import { spawnSync } from "node:child_process";
 
 // A run launches its own Chromium and takes a core or more, and sharded runs were started 15 at once from a shell (load 64 on 24
 // cores, 2026-12-23, inc-mxzewi9z-niok). On a host with `heavy-slot` each run first waits there for room; CI and an outer gate run as before.
-if (!process.env.HEAVY_SLOT_HELD && !process.env.CI) {
-  const gated = spawnSync("heavy-slot", ["--name", "website-smoke", "--", process.execPath, ...process.execArgv, ...process.argv.slice(1)], { stdio: "inherit" });
+// SMOKE_GATED is our own mark: heavy-slot sets none when it is bypassed (HEAVY_SLOT=off), and the re-run would ask again for ever.
+if (!process.env.SMOKE_GATED && !process.env.HEAVY_SLOT_HELD && !process.env.CI) {
+  const gated = spawnSync("heavy-slot", ["--name", "website-smoke", "--", process.execPath, ...process.execArgv, ...process.argv.slice(1)], { stdio: "inherit", env: { ...process.env, SMOKE_GATED: "1" } });
   if (gated.error?.code !== "ENOENT") process.exit(gated.status ?? 1);
 }
 
