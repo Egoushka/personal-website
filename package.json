@@ -32,7 +32,7 @@
     "serve:prod": "bash scripts/serve-prod.sh"
   },
   "dependencies": {
-    "@shikijs/rehype": "^4.6.0",
+    "@shikijs/rehype": "^4.6.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "elkjs": "^0.12.2",
@@ -50,8 +50,8 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "sharp": "^0.35.6",
-    "shiki": "^4.3.1",
-    "tailwind-merge": "^3.7.2",
+    "shiki": "^4.6.1",
+    "tailwind-merge": "^3.7.3",
     "unified": "^11.0.5"
   },
   "devDependencies": {
@@ -59,12 +59,12 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^22.20.7",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "pagefind": "^1.6.0",
-    "playwright": "1.65.1",
+    "playwright": "1.66.1",
     "tailwindcss": "^4.3.3",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }
