@@ -101,7 +101,7 @@ jobs:
       - name: Agent readiness (levelset)
         id: levelset
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        uses: Egoushka/levelset@7a6dec6e9485e0995778c983744e5c697959e9c6 # main
+        uses: Egoushka/levelset@f5fd3768a2173f31418239ec1b62884fdfd6f53b # main
         with:
           url: http://127.0.0.1:8080
           fail-below: "85"
