@@ -53,7 +53,7 @@ export function waitlistProduct(slug: WaitlistProduct["slug"]): WaitlistProduct 
 }
 
 /** The optional "what would you pay" answer: control characters and anything shaped like an email out, trimmed and capped before it is sent to Waymark. */
-export const PAY_MAX = 200;
+export const PAY_MAX = 200; // derive: the field asks for "a number, a range, or why not" (WaitlistForm), so a sentence or two
 export function cleanPay(raw: string): string {
   return raw.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\S+@\S+/g, "[email removed]").trim().slice(0, PAY_MAX);
 }

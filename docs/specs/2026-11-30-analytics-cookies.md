@@ -15,9 +15,11 @@ what must stay true and how each point is checked.
 | 6 | `/privacy/` names `visitor-id` and its life | same test on `app/privacy/page.tsx` |
 | 7 | Events arrive live, and consented visitors join across days | Waymark: overview/list_events via MCP or dashboard show events and one person for a remembered browser |
 
-Verified live 2026-11-30 on Umami: 41 events in 24 h (8 named: scroll, time, outbound and more), 4 sessions in
-14 days with `distinct_id`, `/` sets no cookie. Moved to Waymark on 2026-12-20 with the same cookie contract; the
-tracker reads `visitor-id` on ingest and `identify(uuid)` joins earlier cookieless visits.
+Verified live on Umami on 2026-11-30: named events arrived, consented sessions carried `distinct_id` and `/` set no
+cookie. Moved to Waymark on 2026-12-20 with the same cookie contract; the tracker reads `visitor-id` on ingest and
+`identify(uuid)` joins earlier cookieless visits. `node scripts/weekly-report.mjs` prints current Waymark traffic,
+action and business figures (it needs `WAYMARK_MCP_TOKEN`); it does not re-check the `distinct_id` or cookie points
+above.
 
 ## Compliance notes
 
