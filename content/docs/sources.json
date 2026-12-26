@@ -121,9 +121,9 @@
   "recipes": {
     "repo": "Egoushka/recipes",
     "path": "docs/guide",
-    "ref": "main",
-    "commit": "25aea71413bd0e7b33d4f0badb7b52447109400d",
-    "pulled": "2026-12-08"
+    "ref": "5edea71d679f3e6ee8814054dee0f0a81ae51dfd",
+    "commit": "5edea71d679f3e6ee8814054dee0f0a81ae51dfd",
+    "pulled": "2026-12-26"
   },
   "subgate": {
     "repo": "Egoushka/subgate",
