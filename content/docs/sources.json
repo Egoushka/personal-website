@@ -121,7 +121,7 @@
   "recipes": {
     "repo": "Egoushka/recipes",
     "path": "docs/guide",
-    "ref": "5edea71d679f3e6ee8814054dee0f0a81ae51dfd",
+    "ref": "main",
     "commit": "5edea71d679f3e6ee8814054dee0f0a81ae51dfd",
     "pulled": "2026-12-26"
   },
@@ -149,7 +149,7 @@
   "tin": {
     "repo": "Egoushka/tin",
     "path": "docs/guide",
-    "ref": "fc40a518405f8efdf91cfb09cf418640e34ea4e5",
+    "ref": "main",
     "commit": "fc40a518405f8efdf91cfb09cf418640e34ea4e5",
     "pulled": "2026-12-26"
   },
