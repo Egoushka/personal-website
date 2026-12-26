@@ -165,6 +165,6 @@ names what's missing.
 
 ## Where things are
 
-- Dashboard: `https://listmonk.lab.hrabovskyi.online` — **tailnet only**, not public.
+- Dashboard: `https://<your-host>` — **tailnet only**, not public.
 - Public paths: `/subscription/*` on the main site, nothing else.
 - Admin credentials: `listmonk/.env` on the box (SOPS-encrypted at rest in `.env.enc`).

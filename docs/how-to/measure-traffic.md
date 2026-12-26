@@ -1,7 +1,7 @@
 # Measure traffic: Waymark and Search Console
 
 Analytics live in self-hosted [Waymark](https://github.com/Egoushka/waymark), served first-party on this origin at
-`/track.js` and `/api/track` and proxied to the tailnet-only dashboard `https://waymark.lab.hrabovskyi.online`. Read
+`/track.js` and `/api/track` and proxied to the tailnet-only dashboard `https://<your-host>`. Read
 [human-visitor.md](../explanation/human-visitor.md) for why raw counts mislead; Waymark drops bots and the owner's
 browsers at ingest, so the dashboard counts are the numbers to read.
 
@@ -24,7 +24,7 @@ the legacy `/umami-off/` name is gone; Waymark's ingest still ignores an old `um
 - **Business** builds the waitlist, newsletter and lead funnels from those events.
 - **Content** and **Site** read the mounted site repo and the live public site.
 
-GTM/MCP: read tools are available at `https://waymark.lab.hrabovskyi.online/api/mcp` with `MCP_TOKEN`; write tools
+GTM/MCP: read tools are available at `https://<your-host>/api/mcp` with `MCP_TOKEN`; write tools
 need `MCP_WRITE_TOKEN` and `confirm: true`.
 
 ## Google Search Console (one click after the sign-in)

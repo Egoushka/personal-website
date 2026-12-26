@@ -30,7 +30,9 @@ defaults:
     shell: bash
 
 env:
-  PRELIVE_ORIGIN: ${{ vars.PRELIVE_ORIGIN || 'http://localhost:8091' }}
+  # A made-up origin (.invalid never resolves): it only has to differ from production. The box's real address
+  # stays out of this public repo, its run logs and the release archive.
+  PRELIVE_ORIGIN: http://prelive.invalid
   CADDY_IMAGE: caddy:2-alpine
 
 jobs:
@@ -116,5 +118,5 @@ jobs:
           {
             echo "### Prelive updated"
             echo ""
-            echo "<$PRELIVE_ORIGIN/> — tailnet only, from \`${GITHUB_REF_NAME}\`, within about 2 minutes (the box pulls \`deploy-prelive\`)"
+            echo "Tailnet only, on the box's prelive port, from \`${GITHUB_REF_NAME}\`, within about 2 minutes (the box pulls \`deploy-prelive\`)"
           } >> "$GITHUB_STEP_SUMMARY"

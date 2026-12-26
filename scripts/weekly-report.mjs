@@ -4,7 +4,7 @@
 // Analytics come from Waymark's read-only MCP endpoint; bot dropping and owner exclusion happen
 // at ingest (see docs/explanation/human-visitor.md for the old Umami history).
 //   node scripts/weekly-report.mjs [--days 30] [--weeks 4] [--json] [--nuget-state FILE] [--no-github]
-// Env: WAYMARK_MCP_URL (default https://waymark.lab.hrabovskyi.online/api/mcp),
+// Env: WAYMARK_MCP_URL (your Waymark, https://<your-host>/api/mcp; required unless --no-waymark),
 //      WAYMARK_MCP_TOKEN (read token; required unless --no-waymark).
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -44,9 +44,9 @@ async function mcpCall(url, token, name, args) {
 }
 
 async function waymark(days) {
-  const url = process.env.WAYMARK_MCP_URL || "https://waymark.lab.hrabovskyi.online/api/mcp";
+  const url = process.env.WAYMARK_MCP_URL;
   const token = process.env.WAYMARK_MCP_TOKEN;
-  if (!token) throw new Error("WAYMARK_MCP_TOKEN is required (or pass --no-waymark)");
+  if (!url || !token) throw new Error("WAYMARK_MCP_URL and WAYMARK_MCP_TOKEN are required (or pass --no-waymark)");
   const [overview, events, business] = await Promise.all([
     mcpCall(url, token, "overview", { days }),
     mcpCall(url, token, "list_events", { days }),

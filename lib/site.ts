@@ -188,8 +188,8 @@ export type Project = {
   lang: string;
   shape: string;
   /**
-   * Must be a PUBLIC URL. `*.lab.hrabovskyi.online` is a tailnet-only namespace
-   * (100.64/10), so a Forgejo link there is a dead link for every visitor. Leave
+   * Must be a PUBLIC URL. A tailnet-only name (100.64/10) is a private
+   * namespace, so a Forgejo link there is a dead link for every visitor. Leave
    * this empty rather than emit one — the templates omit the link when it is.
    */
   href: string;

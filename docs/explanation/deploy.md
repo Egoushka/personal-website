@@ -144,7 +144,7 @@ The box pulls it within two minutes and mirrors it into `/opt/stacks/website/pre
 The runner cannot reach the tailnet, so there is no live check; `build.txt` on prelive
 names the commit.
 
-- **`SITE_URL`.** The build sets it to the prelive origin, and `lib/site.ts` reads it once.
+- **`SITE_URL`.** The build sets it to a made-up origin (`http://prelive.invalid`, so no private address ships), and `lib/site.ts` reads it once.
   Canonicals, feeds, the sitemap, the OG cards and the URL each comment thread is keyed by
   follow it — a prelive build with the production URL would post test comments into the
   live thread.
