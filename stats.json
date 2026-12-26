@@ -1,0 +1,528 @@
+{
+ "generated": "2026-12-26T10:06:45Z",
+ "repos": 33,
+ "stars": 4,
+ "release_downloads": 689,
+ "package_downloads": 28643,
+ "top_repos": [
+  {
+   "name": "brickyard",
+   "stars": 1
+  },
+  {
+   "name": "chargehand",
+   "stars": 1
+  },
+  {
+   "name": "oura-platform",
+   "stars": 1
+  },
+  {
+   "name": "switchboard",
+   "stars": 1
+  }
+ ],
+ "packages": [
+  {
+   "id": "Chargehand",
+   "downloads": 14508,
+   "repo": "chargehand"
+  },
+  {
+   "id": "Switchknife.Journal",
+   "downloads": 5959,
+   "repo": "switchknife"
+  },
+  {
+   "id": "Switchknife.McpGuard",
+   "downloads": 1947,
+   "repo": "switchknife"
+  },
+  {
+   "id": "Switchknife.Migrations",
+   "downloads": 1379,
+   "repo": "switchknife"
+  },
+  {
+   "id": "Attest",
+   "downloads": 875,
+   "repo": "attest"
+  },
+  {
+   "id": "Attest.DataAnnotations",
+   "downloads": 839,
+   "repo": "attest"
+  },
+  {
+   "id": "Switchknife.Testing.Http",
+   "downloads": 793,
+   "repo": "switchknife"
+  },
+  {
+   "id": "Switchknife.Hosting",
+   "downloads": 730,
+   "repo": "switchknife"
+  }
+ ],
+ "views": 340,
+ "visitors": 247,
+ "clones": 21217,
+ "since": "2026-12-12",
+ "all_repos": [
+  {
+   "name": "chargehand",
+   "stars": 1,
+   "forks": 1,
+   "release_downloads": 0,
+   "packages": [
+    {
+     "id": "Chargehand",
+     "registry": "nuget",
+     "downloads": 14508
+    }
+   ],
+   "views": 127,
+   "visitors": 68,
+   "clones": 8805,
+   "cloners": 1268,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "periscope",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 40,
+   "visitors": 35,
+   "clones": 2465,
+   "cloners": 235,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "tin",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 155,
+   "packages": [],
+   "views": 21,
+   "visitors": 21,
+   "clones": 379,
+   "cloners": 150,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "chronicle",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 20,
+   "visitors": 16,
+   "clones": 373,
+   "cloners": 132,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "loom",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 59,
+   "packages": [],
+   "views": 14,
+   "visitors": 10,
+   "clones": 196,
+   "cloners": 101,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "switchboard",
+   "stars": 1,
+   "forks": 0,
+   "release_downloads": 8,
+   "packages": [],
+   "views": 13,
+   "visitors": 7,
+   "clones": 73,
+   "cloners": 48,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "agent-skills",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 13,
+   "visitors": 11,
+   "clones": 206,
+   "cloners": 120,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "attest",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 4,
+   "packages": [
+    {
+     "id": "Attest",
+     "registry": "nuget",
+     "downloads": 875
+    },
+    {
+     "id": "Attest.DataAnnotations",
+     "registry": "nuget",
+     "downloads": 839
+    }
+   ],
+   "views": 13,
+   "visitors": 5,
+   "clones": 1789,
+   "cloners": 134,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "handrail",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 7,
+   "packages": [],
+   "views": 11,
+   "visitors": 11,
+   "clones": 250,
+   "cloners": 97,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "subgate",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 11,
+   "visitors": 11,
+   "clones": 174,
+   "cloners": 88,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "ghgate",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 86,
+   "packages": [],
+   "views": 10,
+   "visitors": 10,
+   "clones": 186,
+   "cloners": 99,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "brickyard",
+   "stars": 1,
+   "forks": 0,
+   "release_downloads": 154,
+   "packages": [],
+   "views": 8,
+   "visitors": 8,
+   "clones": 552,
+   "cloners": 240,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "levelset",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 32,
+   "packages": [],
+   "views": 8,
+   "visitors": 3,
+   "clones": 168,
+   "cloners": 84,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "handdesk",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 34,
+   "packages": [],
+   "views": 7,
+   "visitors": 7,
+   "clones": 117,
+   "cloners": 74,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "oura-mcp-app",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 4,
+   "visitors": 4,
+   "clones": 180,
+   "cloners": 95,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "personal-website",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 31,
+   "packages": [],
+   "views": 4,
+   "visitors": 4,
+   "clones": 517,
+   "cloners": 190,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "agent-checks",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 24,
+   "packages": [],
+   "views": 3,
+   "visitors": 3,
+   "clones": 597,
+   "cloners": 146,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "claude-mods",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 3,
+   "visitors": 3,
+   "clones": 130,
+   "cloners": 95,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "oura-platform",
+   "stars": 1,
+   "forks": 1,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 2,
+   "visitors": 2,
+   "clones": 101,
+   "cloners": 59,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "gifbox",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 2,
+   "visitors": 2,
+   "clones": 304,
+   "cloners": 81,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "switchknife",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [
+    {
+     "id": "Switchknife.Facts",
+     "registry": "nuget",
+     "downloads": 453
+    },
+    {
+     "id": "Switchknife.Facts.Testing",
+     "registry": "nuget",
+     "downloads": 283
+    },
+    {
+     "id": "Switchknife.Hosting",
+     "registry": "nuget",
+     "downloads": 730
+    },
+    {
+     "id": "Switchknife.Journal",
+     "registry": "nuget",
+     "downloads": 5959
+    },
+    {
+     "id": "Switchknife.McpGuard",
+     "registry": "nuget",
+     "downloads": 1947
+    },
+    {
+     "id": "Switchknife.Migrations",
+     "registry": "nuget",
+     "downloads": 1379
+    },
+    {
+     "id": "Switchknife.Testing.Http",
+     "registry": "nuget",
+     "downloads": 793
+    },
+    {
+     "id": "Switchknife.Testing.Postgres",
+     "registry": "nuget",
+     "downloads": 153
+    }
+   ],
+   "views": 2,
+   "visitors": 2,
+   "clones": 259,
+   "cloners": 126,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "Egoushka",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 1,
+   "visitors": 1,
+   "clones": 279,
+   "cloners": 178,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "recipes",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 1,
+   "visitors": 1,
+   "clones": 104,
+   "cloners": 52,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "warp-swiftbar",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 9,
+   "packages": [],
+   "views": 1,
+   "visitors": 1,
+   "clones": 37,
+   "cloners": 31,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "weft",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 51,
+   "packages": [],
+   "views": 1,
+   "visitors": 1,
+   "clones": 228,
+   "cloners": 119,
+   "since": "2026-12-12"
+  },
+  {
+   "name": ".github",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 0,
+   "visitors": 0,
+   "clones": 21,
+   "cloners": 18,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "ci",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 0,
+   "visitors": 0,
+   "clones": 1761,
+   "cloners": 108,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "farhand",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 6,
+   "packages": [],
+   "views": 0,
+   "visitors": 0,
+   "clones": 46,
+   "cloners": 20,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "implock",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 11,
+   "packages": [],
+   "views": 0,
+   "visitors": 0,
+   "clones": 180,
+   "cloners": 95,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "keel",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 18,
+   "packages": [],
+   "views": 0,
+   "visitors": 0,
+   "clones": 160,
+   "cloners": 88,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "lab",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 0,
+   "visitors": 0,
+   "clones": 237,
+   "cloners": 113,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "waymark",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 0,
+   "visitors": 0,
+   "clones": 125,
+   "cloners": 76,
+   "since": "2026-12-12"
+  },
+  {
+   "name": "x402-mcp-dotnet",
+   "stars": 0,
+   "forks": 0,
+   "release_downloads": 0,
+   "packages": [],
+   "views": 0,
+   "visitors": 0,
+   "clones": 218,
+   "cloners": 112,
+   "since": "2026-12-12"
+  }
+ ],
+ "forks": []
+}
