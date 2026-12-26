@@ -17,10 +17,11 @@ You run an MCP client (a coding agent, a chat client) on a computer. You want it
 - **Android system tools.** Notifications, usage, the foreground app, screen text, a screenshot with numbered boxes, battery and connectivity, plus write verbs such as `tap`, `swipe`, `type_text`, `key`, `launch` and `settings_put`. See [Tools](tools.md).
 - **macOS App Intents and system tools.** The intents that installed apps publish become tools, next to memory, process and launch-agent tools.
 - **Speech to text on the phone** (off by default): `speech__transcribe` and `speech__push_to_talk`.
+- **Presence on the phone** (off by default): `presence__show` renders presets, small templates or bounded declarative scenes with the Living Bento palette; `presence__wait` holds a prompt until the owner taps, chooses or answers by voice.
 
 ## How it works
 
-`tin` is one binary. On Android it runs as the shell user (the user `adb shell` runs as), started by the tin app through [Shizuku](https://github.com/RikkaApps/Shizuku). It serves MCP over HTTP on an abstract Unix socket named `@tin`, and your computer reaches it with `adb forward`. Each tool call is checked against the policy first. A call that changes state is held until you tap Run in the [approvals](https://github.com/Egoushka/approvals) app. The call arguments never pass through a shell. The code is in [core/src](../../core/src).
+`tin` is one binary. On Android it runs as the shell user (the user `adb shell` runs as), started by the tin app through [Shizuku](https://github.com/RikkaApps/Shizuku). It serves MCP over HTTP on an abstract Unix socket named `@tin`, and your computer reaches it with `adb forward`. Each tool call is checked against the policy first. A call that changes state is held until you tap Run on an approvals server that you run ([settings](configuration.md#approvals)). The call arguments never pass through a shell. The code is in [core/src](../../core/src).
 
 ## What it does not do
 

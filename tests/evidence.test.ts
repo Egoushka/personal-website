@@ -14,7 +14,7 @@ const values = (text: string) => figures(text).map((f) => f.value);
 test("evidence: figures as prose writes them, one spelling each", () => {
   assert.deepEqual(values("It lost 48.2% to 62.8% on 37 questions."), ["48.2", "62.8", "37"]);
   assert.deepEqual(values("1,217 trades, $0.237 a night, 13.4× smaller, 2–4 nodes"), ["1217", "0.237", "13.4", "2", "4"]);
-  assert.deepEqual(values("version 0.2.0 on 100.64.0.2"), ["0.2.0", "100.64.0.2"]);
+  assert.deepEqual(values("version 0.2.0 on 10.1.2.3"), ["0.2.0", "10.1.2.3"]);
   assert.equal(normalize("0.20"), normalize("0.2"));
   assert.equal(normalize("1,217"), normalize("1217"));
 });

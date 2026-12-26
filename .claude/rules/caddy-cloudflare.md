@@ -24,7 +24,7 @@ paths:
   are `handle` blocks with `redir * <to> permanent`: bare `redir` sorts after `try_files`,
   and without `*` the target parses as a matcher.
 - **Prelive** ([prelive.yml](.github/workflows/prelive.yml)), every same-repo PR: builds with
-  `SITE_URL=http://100.64.0.2:8091` and publishes `out/` to the `deploy-prelive` release,
+  a made-up `SITE_URL` (`PRELIVE_ORIGIN` in the workflow) and publishes `out/` to the `deploy-prelive` release,
   which the box mirrors into the prelive root; never ships the Caddyfile. `probe.yml`
   checks the live site and `/status.json` every 6 h. The manual path is re-running
   `deploy.yml` from the Actions tab. Compose, cron, the pull script and the Remark42

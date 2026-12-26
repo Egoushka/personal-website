@@ -122,8 +122,8 @@
     "repo": "Egoushka/recipes",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "25aea71413bd0e7b33d4f0badb7b52447109400d",
-    "pulled": "2026-12-08"
+    "commit": "5edea71d679f3e6ee8814054dee0f0a81ae51dfd",
+    "pulled": "2026-12-26"
   },
   "subgate": {
     "repo": "Egoushka/subgate",
@@ -150,8 +150,8 @@
     "repo": "Egoushka/tin",
     "path": "docs/guide",
     "ref": "main",
-    "commit": "13b98bede9b8ebf4c8d7c718eac4bef65bf348c9",
-    "pulled": "2026-12-08"
+    "commit": "fc40a518405f8efdf91cfb09cf418640e34ea4e5",
+    "pulled": "2026-12-26"
   },
   "warp-swiftbar": {
     "repo": "Egoushka/warp-swiftbar",
