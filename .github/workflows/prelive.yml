@@ -30,7 +30,7 @@ defaults:
     shell: bash
 
 env:
-  PRELIVE_ORIGIN: http://100.64.0.2:8091
+  PRELIVE_ORIGIN: ${{ vars.PRELIVE_ORIGIN || 'http://localhost:8091' }}
   CADDY_IMAGE: caddy:2-alpine
 
 jobs:

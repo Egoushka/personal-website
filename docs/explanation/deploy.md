@@ -57,7 +57,7 @@ secrets.
 ### Hosting and DNS
 
 The container Caddy (`/opt/stacks/website`) serves `:80` on the tailnet at
-`100.64.0.2:8090` and prelive's `:81` at `100.64.0.2:8091`. It is plain HTTP; nothing
+`<your-host>:8090` and prelive's `:81` at `<your-host>:8091`. It is plain HTTP; nothing
 here issues a certificate.
 
 **The public edge is Traefik, not Caddy.** `/opt/stacks/headscale/Caddyfile` is dead
@@ -68,7 +68,7 @@ live):
 ```yaml
 website-router:
   rule: "Host(`hrabovskyi.online`) || Host(`www.hrabovskyi.online`)"
-  service: website-service      # -> http://100.64.0.2:8090
+  service: website-service      # -> http://<your-host>:8090
 ```
 
 Waymark is routed from the same file (`/track.js` and `/api/track` to `waymark:3000`), so
@@ -134,7 +134,7 @@ tests and the smoke run.
 
 A full build on the same box and the same Caddy container as production, served from a
 second root (`/srv-prelive`, the `:81` block) and published to the **tailnet only**: no
-public DNS, no edge route, nothing to crawl. Open <http://100.64.0.2:8091/> from a
+public DNS, no edge route, nothing to crawl. Open `http://<your-host>:8091/` from a
 tailnet device.
 
 [.github/workflows/prelive.yml](../../.github/workflows/prelive.yml) runs on manual dispatch
@@ -155,5 +155,5 @@ names the commit.
   validates it; it reaches the box with the next production deploy.
 
 The mount and the published port are in homelab-gitops `website/compose.yaml`
-(`./prelive:/srv-prelive:ro`, `100.64.0.2:8091:81`), which this repo does not own.
+(`./prelive:/srv-prelive:ro`, `<your-host>:8091:81`), which this repo does not own.
 
