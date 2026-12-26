@@ -149,9 +149,9 @@
   "tin": {
     "repo": "Egoushka/tin",
     "path": "docs/guide",
-    "ref": "main",
-    "commit": "13b98bede9b8ebf4c8d7c718eac4bef65bf348c9",
-    "pulled": "2026-12-08"
+    "ref": "fc40a518405f8efdf91cfb09cf418640e34ea4e5",
+    "commit": "fc40a518405f8efdf91cfb09cf418640e34ea4e5",
+    "pulled": "2026-12-26"
   },
   "warp-swiftbar": {
     "repo": "Egoushka/warp-swiftbar",
