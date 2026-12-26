@@ -104,7 +104,7 @@ export default function JourneyPage() {
 
       <div className="masthead-rail mb-6 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm" data-pagefind-body>
         <a className="link" href={`mailto:${site.email}`}>{site.email}</a>
-        <a className="link" href={site.url}>{site.domain}</a>
+        <a className="link" href={`https://${site.domain}`}>{site.domain}</a>
         <a className="link" href={site.github} rel="noopener">github.com/{site.githubHandle}</a>
         <a className="link" href={site.linkedin} rel="noopener">linkedin.com/in/{site.linkedinHandle}</a>
         <span className="text-muted-foreground">{site.location}</span>
