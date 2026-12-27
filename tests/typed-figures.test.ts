@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import * as shop from "../lib/shop";
 
 /**
  * The fixture detector. A figure about the world that moves (commits, pull
@@ -9,14 +10,21 @@ import path from "node:path";
  * time; lib/shop.ts may hold products, states and copy, not these. The names
  * below are the ones that were typed by hand until 2026-12-14.
  */
-const SHOP = fs.readFileSync(path.join(process.cwd(), "lib", "shop.ts"), "utf8");
+/** Every string lib/shop.ts exports, however deep. */
+function strings(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  return value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
+}
 
 test("lib/shop.ts holds no hand-typed feed, pull-request count or download count", () => {
   for (const name of ["FEED", "CHARGEHAND", "ATTEST_FALLBACK", "SELF_CHECK"]) {
-    assert.doesNotMatch(SHOP, new RegExp(`export const ${name}\\b`), `${name} is a typed figure; read it in lib/live.mjs`);
+    assert.ok(!(name in shop), `${name} is a typed figure; read it in lib/live.mjs`);
   }
-  assert.doesNotMatch(SHOP, /commitUrl\("[a-z0-9-]+", "[0-9a-f]{7}"\)/, "a product's last commit is typed; it comes from live.json");
-  assert.doesNotMatch(SHOP, /usage: "\d[\d,]* NuGet downloads/, "a download count is typed in a product's usage line");
+  assert.ok(shop.PRODUCTS.length > 0, "the products are read");
+  for (const text of strings({ ...shop })) {
+    assert.doesNotMatch(text, /\/commit\/[0-9a-f]{7,40}\b/, "a product's last commit is typed; it comes from live.json");
+    assert.doesNotMatch(text, /\d[\d,]* NuGet downloads/, "a download count is typed; it comes from live.json");
+  }
 });
 
 test("no page or component imports a typed figure", () => {

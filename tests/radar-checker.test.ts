@@ -5,6 +5,9 @@ import { checkAgainstSchema, loadRadarSchema } from "../lib/radar-schema.mjs";
 import { getRadar, parseRadar, type RadarEntry } from "../lib/radar";
 import { checkManifest, checkStack, parseManifest, satisfies } from "../lib/radar-check";
 import { buildRadarAtom, buildRadarJson } from "../lib/radar-feed";
+import RadarPage from "../app/radar/page";
+import RadarChecker from "../components/RadarChecker";
+import { findElement, mountChecker, recordNetwork } from "./radar-checker-mount";
 
 const NUGET_AFFECT = {
   ecosystem: "nuget" as const,
@@ -163,11 +166,33 @@ test("the radar feed carries every entry, its range and its fix", () => {
   assert.match(atom, /fixed in 18\.7\.0/);
 });
 
-test("the radar checker makes no network call and the CSP stays self-only", () => {
-  const checker = fs.readFileSync("components/RadarChecker.tsx", "utf8");
-  assert.doesNotMatch(checker, /\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon/);
-  const page = fs.readFileSync("app/radar/page.tsx", "utf8");
-  assert.match(page, /<RadarChecker entries=\{entries\} \/>/);
+test("the radar checker makes no network call and the CSP stays self-only", async () => {
+  const onPage = findElement(RadarPage(), (e) => e.type === RadarChecker);
+  assert.deepEqual(onPage?.props.entries, getRadar(), "the radar page gives the checker every entry");
+
+  // Every way in (paste, file, clear) on the real component, with every way out replaced by a recorder.
+  const { calls, tracked, restore } = recordNetwork();
+  try {
+    const checker = await mountChecker();
+    const secret = "Internal.Secret.Feed";
+    const manifest = PACKAGE_LOCK.replace("{", `{"name": "${secret}",`);
+    let tree = checker.render({ entries: [AFFECT_ENTRY] });
+    findElement(tree, (e) => e.type === "textarea")!.props.onChange({ target: { value: manifest } });
+    tree = checker.render({ entries: [AFFECT_ENTRY] });
+    assert.ok(findElement(tree, (e) => e.type === "li"), "the pasted manifest was matched");
+    findElement(tree, (e) => e.type === "button")!.props.onClick();
+    tree = checker.render({ entries: [AFFECT_ENTRY] });
+    assert.equal(findElement(tree, (e) => e.type === "li"), undefined, "Clear empties the result");
+    const file = { name: "package-lock.json", text: async () => manifest };
+    findElement(tree, (e) => e.type === "input")!.props.onChange({ target: { files: [file] } });
+    await new Promise((done) => setImmediate(done));
+    tree = checker.render({ entries: [AFFECT_ENTRY] });
+    assert.ok(findElement(tree, (e) => e.type === "li"), "the chosen file was matched");
+  } finally {
+    restore();
+  }
+  assert.deepEqual(calls, [], "the checker made a network call");
+  assert.deepEqual(tracked, [["radar-check", { kind: "npm", packages: 2, hits: 1 }]], "only counts are reported");
   const caddy = fs.readFileSync("deploy/Caddyfile", "utf8");
   const notpack = caddy.match(/header @notpack Content-Security-Policy "([^"]+)"/)?.[1] ?? "";
   assert.match(notpack, /connect-src 'self'/);

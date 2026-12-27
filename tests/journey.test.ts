@@ -2,7 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { buildCvPdf } from "../lib/cv-pdf";
+import { createElement, Fragment } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { GET } from "../app/cv.pdf/route";
+import JourneyPage from "../app/journey/page";
+import sitemap from "../app/sitemap";
+import { education, eras, experience, projects, site, skills } from "../lib/site";
 
 test("the CV PDF is a valid document with the record's sections", () => {
   const pdf = buildCvPdf();
@@ -36,10 +41,18 @@ test("/cv.pdf answers as a PDF", async () => {
 
 test("the CV page is merged into Journey and its old route is gone", () => {
   assert.equal(fs.existsSync("app/cv/page.tsx"), false, "the old /cv/ page is removed");
-  const journey = fs.readFileSync("app/journey/page.tsx", "utf8");
-  for (const part of ["eras", "experience", "projects", "skills", "education", "era.obstacle", "job.points", "cv.pdf"]) {
-    assert.ok(journey.includes(part), `Journey carries ${part}`);
+  const html = renderToStaticMarkup(createElement(JourneyPage));
+  const carries = (what: string, text: string) =>
+    assert.ok(html.includes(renderToStaticMarkup(createElement(Fragment, null, text))), `Journey carries the ${what} "${text}"`);
+  for (const era of eras) {
+    carries("era", era.title);
+    if (era.obstacle) carries("obstacle", era.obstacle);
   }
+  for (const job of experience) for (const point of job.points) carries("job point", point.text);
+  for (const project of projects) carries("project", project.name);
+  for (const group of skills) for (const skill of group.items) carries("skill", skill.name);
+  for (const school of education) carries("school", school.school);
+  assert.match(html, /<a [^>]*href="\/cv\.pdf"/, "Journey links the PDF");
 });
 
 test("/cv and /cv/ redirect to /journey/ while /cv.pdf stays a file", () => {
@@ -52,7 +65,7 @@ test("/cv and /cv/ redirect to /journey/ while /cv.pdf stays a file", () => {
 });
 
 test("the sitemap lists Journey, not the redirected CV route", () => {
-  const sitemap = fs.readFileSync("app/sitemap.ts", "utf8");
-  assert.ok(sitemap.includes("/journey/"));
-  assert.ok(!sitemap.includes("${base}/cv/"));
+  const urls = sitemap().map((entry) => entry.url);
+  assert.ok(urls.includes(`${site.url}/journey/`));
+  assert.ok(!urls.includes(`${site.url}/cv/`));
 });
