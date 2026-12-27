@@ -12,6 +12,7 @@ import { site } from "../lib/site";
 import { topicName } from "../lib/topics";
 import sitemap from "../app/sitemap";
 import { buildShipped } from "../lib/live";
+import { runCaddyTestOffline } from "./caddy-test-run";
 
 /** Every href/src in an HTML body that a feed reader could not resolve on its own. */
 function relativeLinks(html: string): string[] {
@@ -245,7 +246,11 @@ test("shipped feed: /now, /changelog and /lab redirect to /shipped/ at the edge"
   assert.match(caddy, /handle \/now\* \{\s*redir \* \/shipped\/ permanent\s*\}/);
   assert.match(caddy, /@oldchangelog path \/changelog \/changelog\/\s*handle @oldchangelog \{\s*redir \* \/shipped\/ permanent\s*\}/);
   assert.match(caddy, /handle \/lab\* \{\s*redir \* \/shipped\/ permanent\s*\}/);
-  const ctest = fs.readFileSync("scripts/caddy-test.sh", "utf8");
-  for (const from of ["/now/", "/changelog/", "/lab/"]) assert.ok(ctest.includes(`moved ${from} /shipped/`));
+  // The live check really asks for each old address and wants the redirect.
+  const { base, status, out } = runCaddyTestOffline();
+  assert.equal(status, 1, "caddy-test fails when nothing redirects");
+  for (const from of ["/now/", "/changelog/", "/lab/"]) {
+    assert.ok(out.includes(`FAIL  ${from} redirects to /shipped/\n      expected: 301 ${base}/shipped/\n`), `caddy-test checks ${from}`);
+  }
 });
 
